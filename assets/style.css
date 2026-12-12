@@ -354,3 +354,61 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
   .ind-table td:nth-child(2) { white-space: normal; }
   .ind-table .code { display: block; font-size: 0.64rem; overflow-wrap: anywhere; }
 }
+
+/* drill-down actions + print/PDF export of one country */
+.detail-actions { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  html, body { background: #fff !important; }
+  body { font-size: 9pt; line-height: 1.35; }
+  .no-print { display: none !important; }
+
+  /* With a country selected, print only its drill-down. */
+  body.has-country .masthead,
+  body.has-country .sub-nav,
+  body.has-country .page-intro,
+  body.has-country .disclaimer,
+  body.has-country #notices,
+  body.has-country section[aria-labelledby="heatmap-title"],
+  body.has-country .side-col,
+  body.has-country .site-footer,
+  body.has-country .tooltip { display: none !important; }
+  body.has-country main.wrap { max-width: none; padding: 0; margin: 0; }
+  body.has-country .layout { display: block; }
+  body.has-country #detail { margin: 0; padding: 0; border: 0; background: none; animation: none; box-shadow: none; }
+  body.has-country .print-only { display: block; }
+
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; border: 0; }
+
+  .print-head { display: flex !important; justify-content: space-between; gap: 12px; font-family: var(--sans); font-size: 7.5pt; color: var(--text-2); border-bottom: 1.5pt solid var(--navy); padding-bottom: 4pt; margin-bottom: 8pt; }
+  .print-brand { color: var(--navy); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  #detail h2 { font-size: 18pt; margin: 0 0 2pt !important; color: var(--navy); }
+  #detail .facts { margin: 0 0 6pt; font-size: 8pt; }
+
+  .print-summary { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 4pt; margin: 0 0 8pt; font-family: var(--sans); }
+  .ps-item { border: 0.75pt solid #1e2430; border-radius: 2pt; padding: 4pt 6pt; break-inside: avoid; }
+  .ps-item.gap { background: var(--gap); color: var(--gap-ink); }
+  .ps-peril { display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85; }
+  .ps-band { display: block; font-size: 12pt; font-weight: 700; line-height: 1.2; }
+  .ps-score { display: block; font-size: 7.5pt; font-variant-numeric: tabular-nums; }
+
+  .peril-detail { padding: 5pt 0; break-inside: avoid; }
+  .peril-detail h3 { font-size: 10.5pt; margin: 0 0 1pt; }
+  .peril-detail p { margin: 1pt 0 2pt; }
+  #detail .small, #detail .muted.small { font-size: 7.5pt; }
+  .badge { font-size: 7.5pt; padding: 0 5pt; border: 0.75pt solid #1e2430; }
+  .overlay-note { font-size: 7.5pt; padding: 2pt 6pt; margin: 2pt 0 3pt; background: none; border-left-width: 2pt; }
+  .table-wrap { overflow: visible; }
+  .ind-table { font-size: 7.5pt; }
+  .ind-table th, .ind-table td { padding: 1.5pt 4pt; }
+  .ind-table th { font-size: 7pt; }
+  .ind-table .code { font-size: 6.5pt; }
+
+  .print-foot { font-family: var(--sans); font-size: 7pt; color: var(--text-2); border-top: 0.75pt solid var(--border); margin-top: 6pt; padding-top: 4pt; break-inside: avoid; }
+  .print-foot p { margin: 0 0 2pt; }
+  .print-foot strong { color: var(--text); }
+  .print-url { color: var(--navy); font-weight: 600; }
+}
