@@ -51,6 +51,10 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 | `overlay.json` | Analyst overlay (see below) |
 | `.github/workflows/refresh-data.yml` | Runs `fetch_data.py` quarterly and on demand, and commits `data.json` |
 
+## Updating CSS or JS
+
+Browsers cache `assets/style.css` and `assets/app.js`, so a returning visitor can see new HTML with old styling. After changing either file, bump the `?v=` value on its `<link>`/`<script>` tag in `index.html` and `methodology.html` (e.g. `?v=20270115-1`).
+
 ## Refreshing the data
 
 The **Refresh data** workflow runs at 06:00 UTC on 1 January, April, July and October. To run it now: **Actions → Refresh data → Run workflow**.
