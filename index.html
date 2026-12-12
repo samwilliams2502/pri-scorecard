@@ -12,21 +12,34 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="https://samuelcwilliams.co.uk">
+    <div class="wrap wide header-inner">
+      <a class="brand" href="https://samuelcwilliams.co.uk/index.html">
         <span class="brand-name">Samuel Williams</span>
         <span class="brand-sub">Politics &amp; International Relations, University of Bath</span>
       </a>
-      <nav class="site-nav" aria-label="Site">
-        <a href="./" aria-current="page">Scorecard</a>
-        <a href="methodology.html">Methodology</a>
-        <a href="https://github.com/samwilliams2502/pri-scorecard">Source</a>
-        <a href="https://samuelcwilliams.co.uk">Main site</a>
+      <nav class="site-nav" aria-label="samuelcwilliams.co.uk">
+        <a href="https://samuelcwilliams.co.uk/index.html">Home</a>
+        <a href="https://samuelcwilliams.co.uk/published.html">Published work</a>
+        <a href="https://samuelcwilliams.co.uk/briefs.html">Weekly series</a>
+        <a href="https://samuelcwilliams.co.uk/scorecard.html">Scorecard</a>
+        <a href="https://samuelcwilliams.co.uk/tools.html">Tools</a>
+        <a href="https://samuelcwilliams.co.uk/cv.html">CV &amp; contact</a>
+        <a href="./" aria-current="page">PRI scorecard</a>
       </nav>
     </div>
   </header>
+  <nav class="sub-nav" aria-label="PRI Peril Scorecard">
+    <div class="wrap wide sub-nav-inner">
+      <a class="sub-back" href="https://samuelcwilliams.co.uk/index.html">← samuelcwilliams.co.uk</a>
+      <span class="sub-sep" aria-hidden="true">/</span>
+      <span class="sub-title">PRI Peril Scorecard</span>
+      <a href="./" aria-current="page">Heatmap</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="https://github.com/samwilliams2502/pri-scorecard">Source on GitHub</a>
+    </div>
+  </nav>
 
-  <main class="wrap">
+  <main class="wrap wide">
     <div class="page-intro">
       <p class="kicker">Political risk insurance · peril screening</p>
       <h1>PRI Peril Scorecard</h1>
@@ -40,59 +53,66 @@
 
     <div id="notices"></div>
 
-    <section aria-labelledby="heatmap-title">
-      <div class="section-head">
-        <h2 id="heatmap-title">Heatmap</h2>
-        <div class="legend" id="legend" aria-label="Band legend"></div>
-      </div>
-      <p class="muted small" id="data-meta"></p>
-      <div class="controls-inline">
-        <label class="toggle">
-          <input type="checkbox" id="partial-toggle">
-          Score perils with partial data <span class="muted">(marked †; missing indicators are excluded, never filled)</span>
-        </label>
-      </div>
-      <div class="toolbar" role="search" aria-label="Filter countries">
-        <label class="field grow">
-          <span class="field-label">Search</span>
-          <input type="search" id="f-search" placeholder="Country name or ISO code" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">Region</span>
-          <select id="f-region"><option value="">All regions</option></select>
-        </label>
-        <label class="field">
-          <span class="field-label">Income group</span>
-          <select id="f-income"><option value="">All income groups</option></select>
-        </label>
-        <label class="toggle field-check">
-          <input type="checkbox" id="f-overlay"> Analyst overlay only <span class="muted" id="f-overlay-count"></span>
-        </label>
-        <button type="button" class="btn" id="f-clear">Clear</button>
-      </div>
-      <p class="small muted" id="f-count" aria-live="polite"></p>
-      <div class="table-wrap heatmap-scroll">
-        <table id="heatmap" class="heatmap"></table>
-      </div>
-      <p class="muted small">Select a country or cell for the drill-down. Countries with an analyst overlay are tagged “overlay”; ▲/▼ on a cell shows the overlay moving that band by one step, with the model score unchanged. Click a column header to sort.</p>
-    </section>
+    <div class="layout">
+      <div class="main-col">
+        <section aria-labelledby="heatmap-title">
+          <div class="section-head">
+            <h2 id="heatmap-title">Heatmap</h2>
+            <div class="legend" id="legend" aria-label="Band legend"></div>
+          </div>
+          <p class="muted small" id="data-meta"></p>
+          <div class="controls-inline">
+            <label class="toggle">
+              <input type="checkbox" id="partial-toggle">
+              Score perils with partial data <span class="muted">(marked †; missing indicators are excluded, never filled)</span>
+            </label>
+          </div>
+          <div class="toolbar" role="search" aria-label="Filter countries">
+            <label class="field grow">
+              <span class="field-label">Search</span>
+              <input type="search" id="f-search" placeholder="Country name or ISO code" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">Region</span>
+              <select id="f-region"><option value="">All regions</option></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Income group</span>
+              <select id="f-income"><option value="">All income groups</option></select>
+            </label>
+            <label class="toggle field-check">
+              <input type="checkbox" id="f-overlay"> Analyst overlay only <span class="muted" id="f-overlay-count"></span>
+            </label>
+            <button type="button" class="btn" id="f-clear">Clear</button>
+          </div>
+          <div class="count-row">
+            <p class="small muted" id="f-count" aria-live="polite"></p>
+            <a href="#detail" class="detail-cue" id="detail-cue" hidden>Details for <span></span> below ↓</a>
+          </div>
+          <div class="table-wrap heatmap-scroll">
+            <table id="heatmap" class="heatmap"></table>
+          </div>
+          <p class="muted small">Select a country or cell to jump to its drill-down below the table. Countries with an analyst overlay are tagged “overlay”; ▲/▼ on a cell shows the overlay moving that band by one step, with the model score unchanged. Click a column header to sort.</p>
+        </section>
 
-    <div class="two-col">
-      <section id="detail" class="panel" aria-live="polite"></section>
+        <section id="detail" class="panel" aria-live="polite"></section>
+      </div>
 
-      <section class="panel" aria-labelledby="weights-title">
-        <div class="section-head">
-          <h2 id="weights-title">Indicator weights</h2>
-          <button type="button" id="reset-weights" class="btn">Reset</button>
-        </div>
-        <p class="small" id="weights-status" role="status"></p>
-        <div id="weights"></div>
-      </section>
+      <aside class="side-col" aria-labelledby="weights-title">
+        <section class="panel sticky-panel">
+          <div class="section-head">
+            <h2 id="weights-title">Indicator weights</h2>
+            <button type="button" id="reset-weights" class="btn">Reset</button>
+          </div>
+          <p class="small" id="weights-status" role="status"></p>
+          <div id="weights"></div>
+        </section>
+      </aside>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap small muted">
+    <div class="wrap wide small muted">
       <p>Data: World Bank Open Data (Worldwide Governance Indicators, World Development Indicators, International Debt Statistics), CC BY 4.0. Built by Samuel Williams.</p>
     </div>
   </footer>
