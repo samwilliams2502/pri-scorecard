@@ -169,3 +169,25 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 @media (forced-colors: active) {
   .cell, .swatch, .badge { border: 1px solid CanvasText; }
 }
+
+/* toolbar + large-table usability */
+.toolbar { font-family: var(--sans); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 4px 0 6px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; }
+.field.grow { flex: 1 1 220px; }
+#f-region { max-width: 260px; }
+#f-income { max-width: 200px; }
+.field-label { color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.66rem; }
+.toolbar input[type="search"], .toolbar select {
+  font: inherit; font-size: 0.88rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: #fff; color: var(--text); min-width: 0;
+}
+.toolbar input[type="search"]:focus-visible, .toolbar select:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+.field-check { font-size: 0.85rem; padding-bottom: 7px; }
+.heatmap-scroll { max-height: 75vh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+.heatmap thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); box-shadow: 0 2px 0 var(--bg), 0 3px 0 var(--border); }
+.heatmap tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-left: 8px; }
+.heatmap thead th:first-child { left: 0; z-index: 3; padding-left: 8px; }
+.heatmap .cell-btn { padding: 6px 10px; min-height: 32px; }
+.ov-badge { font-family: var(--sans); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 0 6px; margin-left: 8px; vertical-align: 2px; }
+.heatmap td.empty { padding: 24px; text-align: center; color: var(--text-2); font-size: 0.9rem; }
+.facts { margin: -6px 0 10px; }
