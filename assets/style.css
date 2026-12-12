@@ -209,6 +209,23 @@ p.small, p.muted { font-family: var(--sans); }
 .cell.gap .score { font-size: 0.75rem; }
 tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #fff; }
 
+/* borderline: model score within scoring.json borderline.margin of a band cut-off.
+   Shown as a small corner notch (shape and position, not colour), in an ink that
+   contrasts with each band fill. */
+.band-low, .band-medium { --bl-ink: var(--navy); }
+.band-high, .band-severe { --bl-ink: #ffffff; }
+.cell.borderline .cell-btn { position: relative; }
+.bl-mark, .cell.borderline .cell-btn::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-style: solid; border-width: 0 10px 10px 0;
+  border-color: transparent var(--bl-ink, var(--navy)) transparent transparent;
+  border-top-right-radius: 4px;
+}
+.swatch.legend-bl { position: relative; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.swatch.legend-bl .bl-mark { border-width: 0 7px 7px 0; border-top-right-radius: 3px; }
+.bl-mark.inline { position: relative; display: inline-block; vertical-align: 1px; margin-right: 6px; border-width: 0 9px 9px 0; border-radius: 0; }
+.borderline-note { font-family: var(--sans); margin: 4px 0; }
+
 /* panels */
 .two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; margin-top: 32px; align-items: start; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
@@ -266,6 +283,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 
 @media (forced-colors: active) {
   .cell, .swatch, .badge { border: 1px solid CanvasText; }
+  .bl-mark, .cell.borderline .cell-btn::after { border-right-color: CanvasText; forced-color-adjust: none; }
 }
 
 /* toolbar + large-table usability */
@@ -345,6 +363,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
   .cell .band-label { font-size: 0.66rem; line-height: 1.2; }
   .cell .score { font-size: 0.85rem; line-height: 1.2; }
   .cell.gap .score { display: none; }
+  .cell.borderline .cell-btn::after { border-width: 0 8px 8px 0; }
   .prose table { font-size: 0.8rem; }
   .prose th, .prose td { padding: 5px 6px; }
   .prose .code { overflow-wrap: anywhere; }

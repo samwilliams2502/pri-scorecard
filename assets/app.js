@@ -121,13 +121,38 @@
     return idx;
   }
 
+  // Borderline: the model score sits within `borderline.margin` points of a band
+  // cut-off (scoring.json "borderline"), so a small change in data, bounds or
+  // weights could move it into the next band. Uses the model score, before any overlay.
+  const borderMargin = () => Number(state.config.borderline?.margin ?? 2);
+  function borderline(score) {
+    const margin = borderMargin();
+    if (score == null || !(margin > 0)) return null;
+    let best = null;
+    state.config.bands.forEach((b, i) => {
+      if (i === 0) return;
+      const dist = Math.abs(score - b.min);
+      if (dist <= margin && (!best || dist < best.dist)) {
+        best = { dist, cut: b.min, above: score >= b.min, upper: b, lower: state.config.bands[i - 1] };
+      }
+    });
+    return best;
+  }
+  const pts = (d) => { const r = Math.round(d * 10) / 10; return r === 0 ? "less than 0.1 points" : `${fmt(r)} point${r === 1 ? "" : "s"}`; };
+  function borderlineText(bl) {
+    const side = bl.above ? "above" : "below";
+    const other = bl.above ? bl.lower.label : bl.upper.label;
+    return `Borderline: ${pts(bl.dist)} ${side} the ${bl.upper.label} cut-off (${bl.cut}). A small change in data, bounds or weights could move it to ${other}.`;
+  }
+  const blMark = (cls = "") => el("span", { class: `bl-mark ${cls}`.trim(), "aria-hidden": "true" });
+
   function evaluate(iso, peril) {
     const r = perilScore(iso, peril);
     const ov = state.overlays.get(`${iso}|${peril.id}`) || null;
-    if (r.score == null) return { ...r, base: null, final: null, overlay: ov };
+    if (r.score == null) return { ...r, base: null, final: null, overlay: ov, borderline: null };
     const base = bandIndex(r.score);
     const final = ov ? clamp(base + ov.adjustment, 0, state.config.bands.length - 1) : base;
-    return { ...r, base, final, overlay: ov };
+    return { ...r, base, final, overlay: ov, borderline: borderline(r.score) };
   }
 
   // ---------- overlay validation ----------
@@ -284,14 +309,19 @@
       `${row.name} · ${peril.label}`,
       `Model score ${fmt(ev.score)} → ${bands[ev.base].label}`,
     ];
+    if (ev.borderline) tipLines.push(borderlineText(ev.borderline));
     if (ev.partial) tipLines.push(`Partial data: ${Math.round(ev.coverage * 100)}% of weight covered`);
     if (ev.structural) tipLines.push(`${ev.structural.marker} ${ev.structural.note} ${comparabilityText(ev.structural)}`);
     const yrs = perilYears(ev.parts);
     if (yrs) tipLines.push(`Data years ${yearsText(yrs)}${yrs.mixed ? " (mixed)" : ""}${yrs.stale ? " · includes a value older than " + state.config.stale_after_years + " years" : ""}`);
     if (ev.overlay) tipLines.push(`Overlay ${ev.overlay.adjustment > 0 ? "+1" : "−1"} → ${band.label}: ${ev.overlay.rationale}`);
 
-    return el("td", { class: `cell band-${band.id}`, "data-tip": tipLines.join("\n") },
-      el("button", { type: "button", class: "cell-btn", onclick: () => select(row.iso3) },
+    const bl = ev.borderline;
+    return el("td", { class: `cell band-${band.id}${bl ? " borderline" : ""}`, "data-tip": tipLines.join("\n") },
+      el("button", {
+        type: "button", class: "cell-btn", onclick: () => select(row.iso3),
+        "aria-label": `${row.name}, ${peril.label}: ${band.label}, score ${fmt(ev.score, 0)}${bl ? `, borderline, ${pts(bl.dist)} ${bl.above ? "above" : "below"} the ${bl.upper.label} cut-off` : ""}`,
+      },
         el("span", { class: "band-label" },
           band.label,
           ev.overlay ? el("span", { class: "ov-mark", title: "Analyst overlay applied", text: ev.overlay.adjustment > 0 ? " ▲" : " ▼" }) : null),
@@ -367,6 +397,10 @@
             : `${bands[ev.base].label} → ${bands[ev.final].label}. `,
           el("span", { text: ev.overlay.rationale }),
           el("span", { class: "muted small", text: ` (${[ev.overlay.author, ev.overlay.date].filter(Boolean).join(", ")})` })));
+      }
+      if (ev.borderline) {
+        section.append(el("p", { class: "borderline-note small" }, blMark("inline"),
+          `${borderlineText(ev.borderline)} Model score ${fmt(ev.score)}${ev.overlay ? ", before the analyst overlay" : ""}.`));
       }
       if (ev.structural) {
         section.append(el("p", { class: "partial-note small" }, `${ev.structural.marker} ${ev.structural.label}: ${ev.structural.note} Weights are rescaled across the indicators that are reported. `,
@@ -513,6 +547,11 @@
         el("span", { class: `swatch band-${b.id}`, "aria-hidden": "true" }), `${b.label} ${b.min}–${hi}`));
     });
     box.append(el("span", { class: "legend-item" }, el("span", { class: "swatch gap", "aria-hidden": "true" }), "No score"));
+    const m = borderMargin();
+    if (m > 0) {
+      box.append(el("span", { class: "legend-item", title: `Model score within ${m} points of a band cut-off (${bands.slice(1).map((b) => b.min).join(", ")}). Recalculated when the weights change.` },
+        el("span", { class: "swatch legend-bl", "aria-hidden": "true" }, blMark()), `Borderline (±${m})`));
+    }
     const foot = [];
     for (const r of state.config.structural_gaps || []) {
       box.append(el("span", { class: "legend-item", title: `${r.note} ${comparabilityText(r)}` }, el("span", { class: "legend-mark", "aria-hidden": "true", text: r.marker }), r.label));
