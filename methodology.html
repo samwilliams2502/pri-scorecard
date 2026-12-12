@@ -26,6 +26,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css?v=20261212-9">
+  <link rel="stylesheet" href="assets/methodology.css?v=20261212-1">
 </head>
 <body>
   <header class="masthead">
@@ -63,103 +64,391 @@
     </div>
   </nav>
 
-  <main class="wrap wide prose">
-    <div class="page-intro">
+  <main class="wrap wide method">
+    <header class="page-intro m-intro">
       <p class="kicker">PRI Peril Scorecard</p>
       <h1>Methodology</h1>
+      <div class="todo m-standfirst">
+        <p class="todo-label">To write: standfirst</p>
+        <ul>
+          <li>In two or three sentences, what does the scorecard do and how, for a reader who will read nothing else on this page?</li>
+        </ul>
+      </div>
+      <p class="m-meta" id="cfg-meta">The side panels on this page are read live from <code>scoring.json</code> and <code>data.json</code>, so the figures always match the heatmap.</p>
+    </header>
+
+    <div class="m-layout">
+      <nav class="m-toc" aria-label="On this page">
+        <details id="toc-details" open>
+          <summary>Contents</summary>
+          <ol>
+            <li><a href="#purpose">Purpose and scope</a></li>
+            <li><a href="#universe">Country universe</a></li>
+            <li><a href="#perils">The four perils</a></li>
+            <li><a href="#indicators">Indicator selection</a></li>
+            <li><a href="#weighting">Weighting</a></li>
+            <li><a href="#formula">Scoring formula</a></li>
+            <li><a href="#bounds">Bounds</a></li>
+            <li><a href="#bands">Bands</a></li>
+            <li><a href="#gaps">Missing data and the ◇ rule</a></li>
+            <li><a href="#overlays">Analyst overlays</a></li>
+            <li><a href="#limitations">Limitations</a></li>
+            <li><a href="#transaction">Country score vs transaction risk</a></li>
+            <li><a href="#sources">Sources and update frequency</a></li>
+            <li><a href="#built">How it was built</a></li>
+            <li><a href="#changelog">Version history</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <article class="m-article">
+
+        <section class="m-sec" id="purpose" aria-labelledby="h-purpose">
+          <div class="m-text">
+            <p class="m-num">01</p>
+            <h2 id="h-purpose">Purpose and scope</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What decision is the scorecard meant to support, and at what stage of the work?</li>
+                <li>Who is it for: an underwriter, a broker, a corporate risk team, a general reader?</li>
+                <li>What does it deliberately not do? Say plainly that it is a screening tool, not a pricing model, and what else it is not.</li>
+                <li>What does a reader get here that they could not get from the source data directly?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="The scorecard at a glance">
+            <p class="m-aside-label">At a glance · live</p>
+            <dl class="m-facts" id="cfg-glance"></dl>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="universe" aria-labelledby="h-universe">
+          <div class="m-text">
+            <p class="m-num">02</p>
+            <h2 id="h-universe">Country universe</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>Why start from World Bank income groups rather than a market index or an insurer's list of markets?</li>
+                <li>Why these population and data-coverage floors (see the panel)? What would change if either moved?</li>
+                <li>What test must a strategic addition outside the rule pass, and why do the current additions pass it?</li>
+                <li>Is any country excluded by hand? If not, why keep in countries such as those at war or under sanctions?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Universe rule and counts">
+            <p class="m-aside-label">Universe rule · live</p>
+            <dl class="m-facts" id="cfg-universe"></dl>
+            <details class="m-more" id="cfg-include-wrap">
+              <summary>Always-include list</summary>
+              <p id="cfg-include"></p>
+            </details>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="perils" aria-labelledby="h-perils">
+          <div class="m-text">
+            <p class="m-num">03</p>
+            <h2 id="h-perils">The four perils</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>How do the four perils map onto the cover in a standard political risk insurance or political violence wording?</li>
+                <li>Why four separate scores and no single composite?</li>
+                <li>Across all four: the indicators measure conditions, not incidence. Where does that gap matter most?</li>
+              </ul>
+            </div>
+
+            <h3 id="peril-cend">Confiscation, expropriation, nationalisation and deprivation (CEND)</h3>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What losses does CEND cover in practice? Is there a real case you have in mind?</li>
+                <li>Why are Rule of Law and Regulatory Quality the right proxies for a state's willingness to take or impair foreign assets? What do they miss (creeping expropriation, sector-specific moves)?</li>
+              </ul>
+            </div>
+
+            <h3 id="peril-pv">Political violence</h3>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>Which events does this peril cover (war, civil war, terrorism, strikes, riots, civil commotion), and which of them does the indicator capture best and worst?</li>
+                <li>Why a single indicator for now, and what would event data (for example ACLED) add in a later version?</li>
+              </ul>
+            </div>
+
+            <h3 id="peril-ccy">Currency inconvertibility and transfer restriction</h3>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>How do inconvertibility and transfer restriction losses arise in practice?</li>
+                <li>Why reserves, inflation and the current account? What do they miss (capital controls already in place, parallel exchange rates, currency unions, dollarised economies)?</li>
+              </ul>
+            </div>
+
+            <h3 id="peril-cf">Contract frustration and sovereign non-payment</h3>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What is the difference between a government that can't pay and one that won't, and which indicators speak to each?</li>
+                <li>Why mix debt-burden and governance indicators in one peril?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Perils and their indicators">
+            <p class="m-aside-label">Perils · live</p>
+            <div id="cfg-perils"></div>
+          </aside>
+        </section>
+
+        <section class="m-sec m-sec-wide" id="indicators" aria-labelledby="h-indicators">
+          <div class="m-text">
+            <p class="m-num">04</p>
+            <h2 id="h-indicators">Indicator selection</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What did an indicator have to be to qualify (free, public, annual, wide coverage, comparable across countries)?</li>
+                <li>Which alternatives did you consider and reject, and why?</li>
+                <li>The governance indicators are perception-based composite estimates. What are their known weaknesses, and how much do they matter here?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Indicators and coverage">
+            <p class="m-aside-label">Indicators and coverage · live</p>
+            <table class="m-table stack" id="cfg-indicators"></table>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="weighting" aria-labelledby="h-weighting">
+          <div class="m-text">
+            <p class="m-num">05</p>
+            <h2 id="h-weighting">Weighting</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>For each peril, why these weights? What is the reasoning behind the largest one?</li>
+                <li>How much do the bands move when the weights move? (Your sensitivity analysis fits here.)</li>
+                <li>Why let readers change the weights on the heatmap, and what should they take from doing so?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Default weights">
+            <p class="m-aside-label">Default weights · live</p>
+            <div id="cfg-weights"></div>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="formula" aria-labelledby="h-formula">
+          <div class="m-text">
+            <p class="m-num">06</p>
+            <h2 id="h-formula">Scoring formula</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>Why a linear scale between fixed bounds rather than ranking countries against each other?</li>
+                <li>What does clamping at 0 and 100 hide, and why is that acceptable for screening?</li>
+                <li>Why does a peril with an incomplete set of indicators show “No score” by default?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="How a score is calculated">
+            <p class="m-aside-label">As calculated on the heatmap</p>
+            <ol class="m-steps">
+              <li><span class="m-step-head">Indicator score</span>
+                <span class="m-formula">100 × (good − value) ÷ (good − bad)</span>
+                clamped to 0–100. 0 is the “good” bound, 100 the “bad” bound.</li>
+              <li><span class="m-step-head">Peril score</span>
+                <span class="m-formula">Σ (weight × indicator score) ÷ Σ weight</span>
+                over the peril's indicators.</li>
+              <li><span class="m-step-head">Band</span>
+                The peril score is placed in a band by the cut-offs in section 8.</li>
+              <li><span class="m-step-head">Overlay</span>
+                An analyst overlay, if there is one, moves the band by one step. The score itself is never changed.</li>
+            </ol>
+            <p class="m-note">If any indicator is missing, the peril shows “No score”, unless the ◇ rule in section 9 applies or the reader turns on partial-data mode, which scores the indicators available (marked †).</p>
+          </aside>
+        </section>
+
+        <section class="m-sec m-sec-wide" id="bounds" aria-labelledby="h-bounds">
+          <div class="m-text">
+            <p class="m-num">07</p>
+            <h2 id="h-bounds">Bounds</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>How was each “good” and “bad” bound chosen: from theory, from published thresholds (for example reserve adequacy rules of thumb), or from the spread of the data?</li>
+                <li>Why symmetric bounds for the governance indicators, and what does that do to the spread of CEND and political violence scores?</li>
+                <li>Which bounds are you least sure of, and what evidence would make you move them?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Bounds and the observed range">
+            <p class="m-aside-label">Bounds vs observed range · live</p>
+            <table class="m-table stack" id="cfg-bounds"></table>
+            <p class="m-note">Observed range is across countries in the current universe with a value. “At a bound” counts values beyond a bound, which are clamped to 0 or 100.</p>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="bands" aria-labelledby="h-bands">
+          <div class="m-text">
+            <p class="m-num">08</p>
+            <h2 id="h-bands">Bands</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What should a reader do differently with a country in each band?</li>
+                <li>Why equal-width bands, and why these cut-offs?</li>
+                <li>How should a reader treat a score sitting just either side of a cut-off?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Band cut-offs">
+            <p class="m-aside-label">Band cut-offs · live</p>
+            <table class="m-table" id="cfg-bands"></table>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="gaps" aria-labelledby="h-gaps">
+          <div class="m-text">
+            <p class="m-num">09</p>
+            <h2 id="h-gaps">Missing data and the ◇ rule</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>Why show gaps rather than fill them from an earlier year, a regional average or a proxy?</li>
+                <li>Why does the ◇ rule apply only to high-income economies missing only debt data, and why is a governance-only score better than no score there?</li>
+                <li>Why are countries that pool reserves in a currency union (such as the CFA franc zones) left without a currency score rather than given the regional figure?</li>
+                <li>How should a reader treat a score built on mixed or old data years?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Data gaps">
+            <p class="m-aside-label">Gaps in the current data · live</p>
+            <table class="m-table" id="cfg-missing"></table>
+            <p class="m-note" id="cfg-structural"></p>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="overlays" aria-labelledby="h-overlays">
+          <div class="m-text">
+            <p class="m-num">10</p>
+            <h2 id="h-overlays">Analyst overlays</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>When is an overlay justified? What does the model have to be missing?</li>
+                <li>Why limit an overlay to one band, and why keep the model band visible beside it?</li>
+                <li>What evidence must a rationale rest on, and how often are overlays reviewed?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Overlay rules and current overlays">
+            <p class="m-aside-label">Overlay rules · live from overlay.json</p>
+            <ul class="m-list" id="cfg-overlay-rules"></ul>
+            <p class="m-aside-label m-gap-top">Current overlays</p>
+            <div id="cfg-overlays"></div>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="limitations" aria-labelledby="h-limitations">
+          <div class="m-text">
+            <p class="m-num">11</p>
+            <h2 id="h-limitations">Limitations</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What are the biggest ways the scorecard could mislead someone?</li>
+                <li>Where is the data lag longest, and what kind of event since the last data year would it miss?</li>
+                <li>What would you change first with more time or with paid data?</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="m-sec" id="transaction" aria-labelledby="h-transaction">
+          <div class="m-text">
+            <p class="m-num">12</p>
+            <h2 id="h-transaction">Country score vs transaction risk</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What separates a country score from the risk on a specific deal (sector, counterparty, structure, tenor, how close the investor is to the host government)?</li>
+                <li>How would an underwriter use a country score alongside deal-level work?</li>
+                <li>Give an example where the country band and the risk on a deal would point in different directions.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="m-sec" id="sources" aria-labelledby="h-sources">
+          <div class="m-text">
+            <p class="m-num">13</p>
+            <h2 id="h-sources">Sources and update frequency</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>Full citations for each source, in the referencing style you want to use.</li>
+                <li>How often does each source publish new figures, and what does that mean for how current a score is?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Sources and refresh dates">
+            <p class="m-aside-label">Sources · live</p>
+            <div id="cfg-sources"></div>
+            <dl class="m-facts" id="cfg-refresh"></dl>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="built" aria-labelledby="h-built">
+          <div class="m-text">
+            <p class="m-num">14</p>
+            <h2 id="h-built">How it was built</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What did you design and decide yourself, and what did the tooling do?</li>
+                <li>How would you describe the build to an interviewer in two or three sentences?</li>
+                <li>How can a reader check or reproduce a score?</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="m-aside" aria-label="Technical facts">
+            <p class="m-aside-label">Build</p>
+            <dl class="m-facts">
+              <div><dt>Data</dt><dd>Python script calling the World Bank Open Data API, saved as <code>data.json</code></dd></div>
+              <div><dt>Model</dt><dd>Rules, bounds, weights and bands in <code>scoring.json</code>; overlays in <code>overlay.json</code></dd></div>
+              <div><dt>Page</dt><dd>Plain HTML, CSS and JavaScript, scored in the browser</dd></div>
+              <div><dt>Refresh</dt><dd>GitHub Actions</dd></div>
+              <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+              <div><dt>Source</dt><dd><a href="https://github.com/samwilliams2502/pri-scorecard">github.com/samwilliams2502/pri-scorecard</a></dd></div>
+            </dl>
+          </aside>
+        </section>
+
+        <section class="m-sec" id="changelog" aria-labelledby="h-changelog">
+          <div class="m-text">
+            <p class="m-num">15</p>
+            <h2 id="h-changelog">Version history</h2>
+            <div class="todo">
+              <p class="todo-label">To write</p>
+              <ul>
+                <li>What changed in each version, with dates: indicators, weights, bounds, the universe rule, the gap and overlay rules?</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </article>
     </div>
-    <h2 id="purpose">Purpose and scope</h2>
-    <p class="todo">TODO (Sam): what the scorecard is for, who it is for, and what it is not (screening, not pricing).</p>
-
-    <h2 id="countries">Country selection</h2>
-    <p class="todo">TODO (Sam): why this universe rule (income groups, population floor, coverage floor, always-include list), and what it lets in or leaves out.</p>
-    <p class="small muted" id="cfg-universe"></p>
-
-    <h2 id="perils">Perils</h2>
-    <p class="todo">TODO (Sam): how the four perils map to standard PRI cover, and why there is no composite score.</p>
-
-    <h3 id="peril-cend">Confiscation, expropriation, nationalisation and deprivation (CEND)</h3>
-    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
-
-    <h3 id="peril-pv">Political violence</h3>
-    <p class="todo">TODO (Sam): indicator choice; any plans for event data in a later version.</p>
-
-    <h3 id="peril-ccy">Currency inconvertibility and transfer restriction</h3>
-    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
-
-    <h3 id="peril-cf">Contract frustration and sovereign non-payment</h3>
-    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
-
-    <h2 id="scoring">Scoring</h2>
-    <p class="todo">TODO (Sam): why fixed thresholds rather than peer-relative scaling, and how the bounds below were chosen.</p>
-    <p class="small muted">Current configuration, read live from <code>scoring.json</code>. Each indicator is scored linearly between its “good” bound (0) and “bad” bound (100), clamped at both ends.</p>
-    <div class="table-wrap"><table id="cfg-indicators"></table></div>
-
-    <h3 id="bands">Bands</h3>
-    <p class="todo">TODO (Sam): band cut-offs and what each band means in practice.</p>
-    <div class="table-wrap"><table id="cfg-bands"></table></div>
-
-    <h3 id="weights">Default weights</h3>
-    <div class="table-wrap"><table id="cfg-weights"></table></div>
-
-    <h2 id="gaps">Missing and stale data</h2>
-    <p class="todo">TODO (Sam): gap policy (shown, never imputed), the optional partial-data mode, and the staleness flag, and the structural-gap rule below.</p>
-    <p class="small muted" id="cfg-structural"></p>
-
-    <h2 id="overlay">Analyst overlay</h2>
-    <p class="todo">TODO (Sam): when an overlay is used, the one-band limit, and the rationale requirement.</p>
-
-    <h2 id="limitations">Limitations</h2>
-    <p class="todo">TODO (Sam).</p>
-
-    <h2 id="sources">Data sources</h2>
-    <p class="todo">TODO (Sam): source descriptions and citations.</p>
-    <ul class="small">
-      <li>World Bank, Worldwide Governance Indicators</li>
-      <li>World Bank, World Development Indicators</li>
-      <li>World Bank, International Debt Statistics</li>
-    </ul>
-
-    <h2 id="changelog">Changelog</h2>
-    <p class="todo">TODO (Sam).</p>
   </main>
 
   <footer class="site-footer">
     <div class="wrap wide small muted"><p>Screening tool, not a pricing model. Built by Samuel Williams.</p></div>
   </footer>
 
-  <script>
-    (async () => {
-      try {
-        const cfg = await (await fetch("scoring.json", { cache: "no-cache" })).json();
-        const mk = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
-        const fill = (id, head, rows) => {
-          const t = document.getElementById(id);
-          const tr = document.createElement("tr");
-          head.forEach((h) => tr.append(mk("th", h)));
-          t.append(tr);
-          rows.forEach((r) => { const row = document.createElement("tr"); r.forEach((c) => row.append(mk("td", c))); t.append(row); });
-        };
-        const u = cfg.universe;
-        let added = "";
-        try {
-          const data = await (await fetch("data.json", { cache: "no-cache" })).json();
-          const out = (data.countries || []).filter((c) => c.income && !u.income_levels.includes(c.income));
-          if (out.length) added = ` After the latest refresh, ${(data.countries.length - out.length)} countries come from the rule and ${out.length} are selected strategic additions outside it: ${out.map((c) => c.name).join(", ")}.`;
-        } catch (e) { /* breakdown omitted if data.json cannot load */ }
-        document.getElementById("cfg-universe").textContent =
-          `Current rule, read live from scoring.json. Rule-based core: World Bank income groups ${u.income_levels.join(", ")}; population at least ${u.min_population.toLocaleString("en-GB")}; data for at least ${Math.round(u.min_indicator_share * 100)}% of indicators. Always included (whatever their income group or coverage): ${u.include.map((c) => c.name).join(", ")}${u.exclude.length ? "; always excluded: " + u.exclude.join(", ") : ""}.${added}`;
-        document.getElementById("cfg-structural").textContent = (cfg.structural_gaps || []).map((r) =>
-          `Structural-gap rule, read live from scoring.json: for ${cfg.perils.find((p) => p.id === r.peril).label}, countries in income group(s) ${r.income_groups.join(", ")} whose only missing indicators are ${r.indicators.map((k) => cfg.indicators[k].label).join(" and ")} are scored on the remaining indicators and marked ${r.marker} (“${r.label}”).`).join(" ");
-        fill("cfg-indicators", ["Indicator", "World Bank code", "Good (0)", "Bad (100)"],
-          Object.values(cfg.indicators).map((i) => [i.label, i.candidates[0][0], `${i.good} ${i.unit}`.trim(), `${i.bad} ${i.unit}`.trim()]));
-        fill("cfg-bands", ["Band", "Score range"],
-          cfg.bands.map((b, i) => [b.label, `${b.min}–${i + 1 < cfg.bands.length ? cfg.bands[i + 1].min : 100}`]));
-        fill("cfg-weights", ["Peril", "Indicator", "Weight"],
-          cfg.perils.flatMap((p) => Object.entries(p.weights).map(([k, w]) => [p.label, cfg.indicators[k].label, String(w)])));
-      } catch (e) { /* tables stay empty if scoring.json cannot load */ }
-    })();
-  </script>
+  <script src="assets/methodology.js?v=20261212-1" defer></script>
   <script src="assets/nav.js?v=20261212-1" defer></script>
 </body>
 </html>

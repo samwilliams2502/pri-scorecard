@@ -55,7 +55,7 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 | File | Purpose |
 |---|---|
 | `index.html`, `assets/` | The scorecard (vanilla HTML/CSS/JS, no build step) |
-| `methodology.html` | Methodology page |
+| `methodology.html` | Methodology page. Each section has a yellow “To write” box of questions; replace the box with the text once written. The side panels are filled live from `scoring.json`, `data.json` and `overlay.json` by `assets/methodology.js`, styled by `assets/methodology.css` |
 | `scoring.json` | Country universe rule, indicator codes, bounds, default weights and bands. Single source of truth for the page and the fetch script |
 | `fetch_data.py` | Pulls indicators from the World Bank API and writes `data.json` (standard library only, no API key) |
 | `data.json` | Generated. Do not edit by hand |
@@ -64,7 +64,7 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 
 ## Updating CSS or JS
 
-Browsers cache `assets/style.css` and `assets/app.js`, so a returning visitor can see new HTML with old styling. After changing either file, bump the `?v=` value on its `<link>`/`<script>` tag in `index.html` and `methodology.html` (e.g. `?v=20270115-1`).
+Browsers cache `assets/style.css` and `assets/app.js`, so a returning visitor can see new HTML with old styling. The same applies to `assets/methodology.css` and `assets/methodology.js` (linked from `methodology.html` only). After changing any of them, bump the `?v=` value on its `<link>`/`<script>` tag in `index.html` and `methodology.html` (e.g. `?v=20270115-1`).
 
 ## Refreshing the data
 
