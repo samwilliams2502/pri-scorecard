@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T18:27:13+00:00",
+  "generated_utc": "2026-12-12T18:34:57+00:00",
   "source": "World Bank Open Data API (WDI, WGI, IDS)",
   "universe": {
     "income_levels": [
@@ -74,6 +74,15 @@
       "income_label": "Upper middle income",
       "population": 10246996.0,
       "always_included": false
+    },
+    {
+      "iso3": "BHR",
+      "name": "Bahrain",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 1600366.0,
+      "always_included": true
     },
     {
       "iso3": "BGD",
@@ -191,6 +200,15 @@
       "income_label": "Low income",
       "population": 21003705.0,
       "always_included": false
+    },
+    {
+      "iso3": "CHL",
+      "name": "Chile",
+      "region": "Latin America & Caribbean",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 19859921.0,
+      "always_included": true
     },
     {
       "iso3": "CHN",
@@ -472,6 +490,15 @@
       "always_included": false
     },
     {
+      "iso3": "KWT",
+      "name": "Kuwait",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 4865298.0,
+      "always_included": true
+    },
+    {
       "iso3": "KGZ",
       "name": "Kyrgyzstan",
       "region": "Europe & Central Asia",
@@ -697,12 +724,30 @@
       "always_included": false
     },
     {
+      "iso3": "OMN",
+      "name": "Oman",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 5494691.0,
+      "always_included": true
+    },
+    {
       "iso3": "PAK",
       "name": "Pakistan",
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
       "income": "LMC",
       "income_label": "Lower middle income",
       "population": 255219554.0,
+      "always_included": true
+    },
+    {
+      "iso3": "PAN",
+      "name": "Panama",
+      "region": "Latin America & Caribbean",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 4571189.0,
       "always_included": true
     },
     {
@@ -739,6 +784,15 @@
       "income": "UMC",
       "income_label": "Upper middle income",
       "population": 116786962.0,
+      "always_included": true
+    },
+    {
+      "iso3": "QAT",
+      "name": "Qatar",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 2972215.0,
       "always_included": true
     },
     {
@@ -946,6 +1000,24 @@
       "income": "UMC",
       "income_label": "Upper middle income",
       "population": 38980376.0,
+      "always_included": true
+    },
+    {
+      "iso3": "ARE",
+      "name": "United Arab Emirates",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 11513149.0,
+      "always_included": true
+    },
+    {
+      "iso3": "URY",
+      "name": "Uruguay",
+      "region": "Latin America & Caribbean",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 3384688.0,
       "always_included": true
     },
     {
@@ -1190,6 +1262,42 @@
         "value": 39.9053,
         "year": 2025
       }
+    },
+    "ARE": {
+      "rl": {
+        "value": 0.5434,
+        "year": 2025
+      },
+      "rq": {
+        "value": 1.1743,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.8255,
+        "year": 2025
+      },
+      "ge": {
+        "value": 1.1286,
+        "year": 2025
+      },
+      "cc": {
+        "value": 1.1523,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.2341,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.2509,
+        "year": 2025
+      },
+      "ca": {
+        "value": 15.7261,
+        "year": 2024
+      },
+      "tds": null,
+      "ext": null
     },
     "ARG": {
       "rl": {
@@ -1479,6 +1587,42 @@
         "year": 2025
       }
     },
+    "BHR": {
+      "rl": {
+        "value": 0.1798,
+        "year": 2025
+      },
+      "rq": {
+        "value": 1.0027,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3332,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.4206,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.2813,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.4357,
+        "year": 2025
+      },
+      "inf": {
+        "value": -0.1377,
+        "year": 2025
+      },
+      "ca": {
+        "value": 5.7639,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
     "BIH": {
       "rl": {
         "value": -0.3397,
@@ -1724,6 +1868,42 @@
         "value": 34.3397,
         "year": 2025
       }
+    },
+    "CHL": {
+      "rl": {
+        "value": 0.6805,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.6359,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.1706,
+        "year": 2025
+      },
+      "ge": {
+        "value": 1.0425,
+        "year": 2025
+      },
+      "cc": {
+        "value": 1.0993,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.2174,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.2129,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.2169,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
     },
     "CHN": {
       "rl": {
@@ -3108,6 +3288,42 @@
         "year": 2025
       }
     },
+    "KWT": {
+      "rl": {
+        "value": 0.1967,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.3581,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.4227,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.2561,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.2831,
+        "year": 2025
+      },
+      "res": {
+        "value": 8.4056,
+        "year": 2025
+      },
+      "inf": {
+        "value": 2.362,
+        "year": 2025
+      },
+      "ca": {
+        "value": 22.6972,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
     "LAO": {
       "rl": {
         "value": -0.6402,
@@ -4092,6 +4308,42 @@
         "year": 2025
       }
     },
+    "OMN": {
+      "rl": {
+        "value": 0.5019,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.6927,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.5951,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.3805,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.503,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.7437,
+        "year": 2024
+      },
+      "inf": {
+        "value": 0.9677,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.093,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
     "PAK": {
       "rl": {
         "value": -1.0666,
@@ -4133,6 +4385,42 @@
         "value": 33.9288,
         "year": 2025
       }
+    },
+    "PAN": {
+      "rl": {
+        "value": -0.3031,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1213,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.2434,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.2168,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5575,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.7434,
+        "year": 2025
+      },
+      "inf": {
+        "value": -0.188,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.1869,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
     },
     "PER": {
       "rl": {
@@ -4360,6 +4648,42 @@
       },
       "ca": {
         "value": -15.8216,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
+    "QAT": {
+      "rl": {
+        "value": 0.5631,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.9978,
+        "year": 2025
+      },
+      "pv": {
+        "value": 1.0414,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.9959,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.8809,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.4526,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.2673,
+        "year": 2024
+      },
+      "ca": {
+        "value": 14.8112,
         "year": 2025
       },
       "tds": null,
@@ -5234,6 +5558,42 @@
         "value": 117.8082,
         "year": 2025
       }
+    },
+    "URY": {
+      "rl": {
+        "value": 0.9395,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.5522,
+        "year": 2025
+      },
+      "pv": {
+        "value": 1.3003,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.8625,
+        "year": 2025
+      },
+      "cc": {
+        "value": 1.5562,
+        "year": 2025
+      },
+      "res": {
+        "value": 8.6339,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.6503,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.4786,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
     },
     "UZB": {
       "rl": {
