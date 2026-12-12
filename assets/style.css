@@ -270,3 +270,26 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 .sub-sep { color: var(--text-2); margin: 0 -6px; }
 .sub-title { color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; margin-right: 6px; }
 .page-intro { padding-top: 28px; }
+
+/* phones: fit all four peril columns on screen without sideways scrolling */
+@media (max-width: 640px) {
+  .heatmap { min-width: 0; border-spacing: 2px; }
+  .heatmap thead th { font-size: 0.72rem; padding: 4px 2px 6px; }
+  .heatmap button.sort { padding: 4px 3px 6px; }
+  .heatmap .th-label { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+  .heatmap .th-sub { display: none; }
+  .heatmap tbody th { white-space: normal; font-size: 0.82rem; line-height: 1.25; padding: 2px 6px 2px 6px; max-width: 6.5rem; }
+  .heatmap .cell { width: auto; }
+  .heatmap .cell-btn { flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 2px; min-height: 40px; text-align: center; }
+  .cell .band-label { font-size: 0.66rem; line-height: 1.2; }
+  .cell .score { font-size: 0.85rem; line-height: 1.2; }
+  .cell.gap .score { display: none; }
+  .prose table { font-size: 0.8rem; }
+  .prose th, .prose td { padding: 5px 6px; }
+  .prose .code { overflow-wrap: anywhere; }
+  .ind-table { font-size: 0.8rem; }
+  .ind-table th, .ind-table td { padding: 5px 3px; }
+  .ind-table th.num { white-space: normal; }
+  .ind-table td:nth-child(2) { white-space: normal; }
+  .ind-table .code { display: block; font-size: 0.64rem; overflow-wrap: anywhere; }
+}
