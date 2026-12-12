@@ -27,14 +27,20 @@ jobs:
       - name: Fetch World Bank indicators
         run: python fetch_data.py
 
-      - name: Commit data.json if it changed
+      - name: Rebuild link preview image from the new data
+        # Chrome is preinstalled on GitHub's Ubuntu runners. If this step fails,
+        # the data is still committed and the old image stays in place.
+        continue-on-error: true
+        run: python make_og_card.py
+
+      - name: Commit data.json and preview image if they changed
         run: |
-          if git diff --quiet --exit-code -- data.json 2>/dev/null && git ls-files --error-unmatch data.json >/dev/null 2>&1; then
-            echo "No change to data.json"
+          git add data.json assets/og-card.png
+          if git diff --cached --quiet; then
+            echo "No change to data.json or the preview image"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
           git commit -m "Refresh World Bank data ($(date -u +%Y-%m-%d))"
           git push
