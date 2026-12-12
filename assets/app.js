@@ -303,6 +303,8 @@
   // ---------- rendering: drill-down ----------
   function select(iso) {
     state.selected = iso;
+    document.body.classList.add("has-country");
+    history.replaceState(null, "", `#${iso}`);
     renderTable();
     renderDetail();
     const box = $("#detail");
@@ -337,12 +339,30 @@
     const thisYear = new Date().getFullYear();
     const staleAfter = state.config.stale_after_years;
 
+    const refreshed = state.data?.generated_utc?.slice(0, 10);
+    box.append(el("div", { class: "print-only print-head" },
+      el("span", { class: "print-brand", text: "PRI Peril Scorecard · samuelcwilliams.co.uk" }),
+      el("span", { text: `Country sheet${refreshed ? ` · data refreshed ${refreshed}` : ""}` })));
     box.append(el("div", { class: "detail-head" },
       el("h2", { id: "detail-title", tabindex: "-1" }, country.name),
-      el("a", { href: "#heatmap-title", class: "back-link", onclick: (e) => { e.preventDefault(); backToTable(); } }, "↑ Back to table")));
+      el("div", { class: "detail-actions no-print" },
+        el("button", { type: "button", class: "btn print-btn", onclick: () => window.print() }, "Print / save as PDF"),
+        el("a", { href: "#heatmap-title", class: "back-link", onclick: (e) => { e.preventDefault(); backToTable(); } }, "↑ Back to table"))));
     const facts = [country.region, country.income_label,
       country.population ? `population ${(country.population / 1e6).toFixed(1)}m` : null].filter(Boolean);
     if (facts.length) box.append(el("p", { class: "muted small facts", text: facts.join(" · ") }));
+
+    // Print-only summary: the four perils side by side, band names as text so it reads in black and white.
+    box.append(el("div", { class: "print-only print-summary" },
+      state.config.perils.map((p) => {
+        const ev = evaluate(country.iso3, p);
+        const marks = [ev.partial ? "†" : null, ev.structural ? ev.structural.marker : null,
+          ev.overlay && ev.final != null ? (ev.overlay.adjustment > 0 ? "▲ overlay" : "▼ overlay") : null].filter(Boolean).join(" ");
+        return el("div", { class: `ps-item${ev.final == null ? " gap" : ` band-${bands[ev.final].id}`}` },
+          el("span", { class: "ps-peril", text: p.label }),
+          el("span", { class: "ps-band", text: ev.final == null ? "No score" : bands[ev.final].label }),
+          el("span", { class: "ps-score", text: ev.final == null ? ev.reason : `${fmt(ev.score, 0)} / 100${marks ? "  " + marks : ""}` }));
+      })));
 
     for (const p of state.config.perils) {
       const ev = evaluate(country.iso3, p);
@@ -414,6 +434,29 @@
       section.append(el("div", { class: "table-wrap" }, tbl));
       box.append(section);
     }
+
+    // Print-only footer: custom weights (if any), refresh date, disclaimer, link back.
+    const defaults = defaultWeights();
+    const custom = state.config.perils.filter((p) => JSON.stringify(state.weights[p.id]) !== JSON.stringify(defaults[p.id]));
+    const shares = (w) => {
+      const total = Object.values(w).reduce((a, b) => a + b, 0);
+      return Object.entries(w).map(([k, v]) => `${state.config.indicators[k].label} ${total ? Math.round((v / total) * 100) : 0}%`).join(", ");
+    };
+    const foot = el("div", { class: "print-only print-foot" });
+    if (custom.length) {
+      foot.append(el("p", { class: "print-weights" }, el("strong", { text: "Custom weights in use (scores differ from the published defaults). " }),
+        custom.map((p) => `${p.label}: ${shares(state.weights[p.id])} (default ${shares(defaults[p.id])}).`).join(" ")));
+    } else {
+      foot.append(el("p", { text: "Published default weights." }));
+    }
+    if (!state.allowPartial) foot.append(el("p", { text: "Perils with incomplete data are shown as No score; missing indicators are never filled." }));
+    foot.append(el("p", {}, el("strong", { text: "Screening tool, not a pricing model. " }),
+      "Scores indicate relative exposure to each peril from public indicators; they are not premium rates, underwriting decisions or investment advice. ",
+      el("strong", { text: "Country score ≠ transaction risk: " }),
+      "the risk of a particular deal also depends on the sector, investor, asset location, state counterparty, policy wording and mitigants."));
+    foot.append(el("p", {}, `Data: World Bank Open Data (WGI, WDI, IDS), CC BY 4.0${refreshed ? `, refreshed ${refreshed}` : ""}. Method and source: `,
+      el("span", { class: "print-url", text: `pri.samuelcwilliams.co.uk/#${country.iso3}` }), ". Built by Samuel Williams."));
+    box.append(foot);
   }
 
   // ---------- rendering: weight sliders ----------
@@ -559,6 +602,14 @@
     renderTable();
     renderDetail();
     setupTooltip();
+
+    // Deep link to a country drill-down, e.g. /#ARG (used on the printed sheet).
+    const fromHash = () => {
+      const iso = location.hash.slice(1).toUpperCase();
+      if (iso !== state.selected && state.countries.some((c) => c.iso3 === iso)) select(iso);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
   }
 
   init();
