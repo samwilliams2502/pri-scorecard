@@ -74,7 +74,7 @@ To run it locally:
 
 ```bash
 python fetch_data.py
-python -m http.server 8000   # then open http://localhost:8000
+python serve.py   # then open http://localhost:8000 (serves /methodology like GitHub Pages does)
 ```
 
 ## Analyst overlay
