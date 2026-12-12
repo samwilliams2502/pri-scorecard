@@ -17,11 +17,13 @@
   --err-bg: #f6dede;
   --err-border: #b54848;
 
-  /* Ordinal risk bands: one blue hue, light -> dark (validated ordinal ramp) */
-  --band-low: #84b9f3;      --band-low-ink: #0e2340;
-  --band-medium: #338ced;   --band-medium-ink: #ffffff;
-  --band-high: #1b64be;     --band-high-ink: #ffffff;
-  --band-severe: #0e3d7e;   --band-severe-ink: #ffffff;
+  /* Ordinal risk bands: green (low) -> dark red (severe). Lightness falls
+     monotonically so the order still reads for colour-blind visitors; every
+     cell also carries its band name as text. */
+  --band-low: #a3d993;      --band-low-ink: #1e2430;
+  --band-medium: #e39a34;   --band-medium-ink: #1e2430;
+  --band-high: #c8432a;     --band-high-ink: #ffffff;
+  --band-severe: #741212;   --band-severe-ink: #ffffff;
   --gap: #e6e3da;           --gap-ink: #565d6b;
   --gap-hatch: #d3cfc3;
 
@@ -84,7 +86,7 @@ p.small, p.muted { font-family: var(--sans); }
 .swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 
 /* band fills (shared by cells, swatches, badges) */
-.band-low    { background: var(--band-low);    color: var(--band-low-ink); }
+.band-low    { background: var(--band-low);    color: var(--band-low-ink); box-shadow: inset 0 0 0 1px rgba(30,36,48,0.18); }
 .band-medium { background: var(--band-medium); color: var(--band-medium-ink); }
 .band-high   { background: var(--band-high);   color: var(--band-high-ink); }
 .band-severe { background: var(--band-severe); color: var(--band-severe-ink); }
@@ -114,7 +116,7 @@ p.small, p.muted { font-family: var(--sans); }
 .cell .band-label { font-weight: 600; font-size: 0.9rem; }
 .cell .score { font-variant-numeric: tabular-nums; font-size: 0.85rem; opacity: 0.9; }
 .cell.gap .score { font-size: 0.75rem; }
-tr.selected .cell { box-shadow: inset 0 0 0 2px var(--text); }
+tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #fff; }
 
 /* panels */
 .two-col { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; margin-top: 32px; align-items: start; }
