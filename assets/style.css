@@ -94,6 +94,56 @@ p.small, p.muted { font-family: var(--sans); }
 .site-nav a:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
 .site-nav a:focus-visible, .masthead .site-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* "Weekly series" dropdown. Desktop: a small navy panel under the item.
+   Phones (640px and below): the links open in place under the item. */
+.site-nav .has-sub { position: relative; }
+.nav-toggle {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.nav-toggle:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
+.nav-toggle.current { border-bottom-color: var(--gold); }
+.nav-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.nav-caret { display: inline-block; margin-left: 0.3em; font-size: 0.75em; }
+.has-sub.open .nav-caret { transform: rotate(180deg); }
+.site-nav .nav-sub {
+  position: absolute;
+  top: 100%;
+  left: -0.9rem;
+  z-index: 20;
+  display: block;
+  min-width: 12rem;
+  margin: 0.45rem 0 0;
+  padding: 0.5rem 0.9rem;
+  list-style: none;
+  background: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 2px solid var(--gold);
+}
+.site-nav .nav-sub[hidden] { display: none; }
+.site-nav .nav-sub li { display: block; }
+.site-nav .nav-sub a { display: inline-block; padding: 0.35rem 0; white-space: nowrap; }
+@media (max-width: 640px) {
+  .site-nav ul { align-items: flex-start; }
+  .site-nav .nav-sub {
+    position: static;
+    min-width: 0;
+    margin: 0.15rem 0 0.2rem;
+    padding: 0 0 0 0.75rem;
+    background: none;
+    border: 0;
+    border-left: 2px solid var(--gold);
+  }
+  .site-nav .nav-sub a { padding: 0.2rem 0; }
+}
 @media (max-width: 640px) {
   .masthead-inner { padding: 1.25rem 1.25rem 1.1rem; }
   .wrap { padding: 0 1.25rem; }
