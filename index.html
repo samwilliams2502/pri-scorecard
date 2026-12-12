@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261212-5">
+  <link rel="stylesheet" href="assets/style.css?v=20261212-6">
 </head>
 <body>
   <header class="masthead">
@@ -46,12 +46,13 @@
     <div class="page-intro">
       <p class="kicker">Political risk insurance · peril screening</p>
       <h1>PRI Peril Scorecard</h1>
-      <p class="lede">Four political risk insurance perils, scored 0–100 against fixed thresholds for every World Bank low and middle-income economy with a population over one million, using public World Bank data. There is no composite score: each peril stands on its own.</p>
+      <p class="lede">Four political risk insurance perils, scored 0–100 against fixed thresholds using public World Bank data. The country set is a rule-based core (every World Bank low and middle-income economy with a population over one million and enough data) plus a small number of selected strategic additions. There is no composite score: each peril stands on its own.</p>
     </div>
 
     <div class="disclaimer" role="note">
       <strong>Screening tool, not a pricing model.</strong>
       Scores indicate relative exposure to each peril from public indicators. They do not represent premium rates, underwriting decisions or investment advice.
+      <span class="disclaimer-more"><strong>Country score, not transaction risk.</strong> A score describes country-level conditions associated with each peril. The risk of a particular deal also depends on the sector, the investor and its ownership, where the assets are, the government or state entity involved, the policy wording and any guarantees or mitigants.</span>
     </div>
 
     <div id="notices"></div>
@@ -96,6 +97,7 @@
             <table id="heatmap" class="heatmap"></table>
           </div>
           <p class="muted small">Select a country or cell to jump to its drill-down below the table. Countries with an analyst overlay are tagged “overlay”; ▲/▼ on a cell shows the overlay moving that band by one step, with the model score unchanged. Click a column header to sort.</p>
+          <p class="muted small" id="structural-foot" hidden></p>
         </section>
 
         <section id="detail" class="panel" aria-live="polite"></section>
@@ -121,6 +123,6 @@
   </footer>
 
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
-  <script src="assets/app.js?v=20261212-3" defer></script>
+  <script src="assets/app.js?v=20261212-4" defer></script>
 </body>
 </html>
