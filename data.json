@@ -1,6 +1,1017 @@
 {
-  "generated_utc": "2026-12-12T17:53:39+00:00",
+  "generated_utc": "2026-12-12T18:27:13+00:00",
   "source": "World Bank Open Data API (WDI, WGI, IDS)",
+  "universe": {
+    "income_levels": [
+      "LIC",
+      "LMC",
+      "UMC"
+    ],
+    "min_population": 1000000,
+    "min_indicator_share": 0.5
+  },
+  "dropped_for_coverage": [],
+  "countries": [
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 43844111.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ALB",
+      "name": "Albania",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 2349580.0,
+      "always_included": false
+    },
+    {
+      "iso3": "DZA",
+      "name": "Algeria",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 47435312.0,
+      "always_included": false
+    },
+    {
+      "iso3": "AGO",
+      "name": "Angola",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 39040039.0,
+      "always_included": true
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 45851378.0,
+      "always_included": true
+    },
+    {
+      "iso3": "ARM",
+      "name": "Armenia",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 3086700.0,
+      "always_included": false
+    },
+    {
+      "iso3": "AZE",
+      "name": "Azerbaijan",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 10246996.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BGD",
+      "name": "Bangladesh",
+      "region": "South Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 175686899.0,
+      "always_included": true
+    },
+    {
+      "iso3": "BLR",
+      "name": "Belarus",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 9085991.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BEN",
+      "name": "Benin",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 14814460.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BOL",
+      "name": "Bolivia",
+      "region": "Latin America & Caribbean",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 12581843.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 3140095.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BWA",
+      "name": "Botswana",
+      "region": "Sub-Saharan Africa",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 2562122.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 212812405.0,
+      "always_included": true
+    },
+    {
+      "iso3": "BFA",
+      "name": "Burkina Faso",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 24074580.0,
+      "always_included": false
+    },
+    {
+      "iso3": "BDI",
+      "name": "Burundi",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 14390003.0,
+      "always_included": false
+    },
+    {
+      "iso3": "KHM",
+      "name": "Cambodia",
+      "region": "East Asia & Pacific",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 17847982.0,
+      "always_included": false
+    },
+    {
+      "iso3": "CMR",
+      "name": "Cameroon",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 29879337.0,
+      "always_included": false
+    },
+    {
+      "iso3": "CAF",
+      "name": "Central African Republic",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 5513282.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TCD",
+      "name": "Chad",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 21003705.0,
+      "always_included": false
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 1406585000.0,
+      "always_included": false
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 53425635.0,
+      "always_included": true
+    },
+    {
+      "iso3": "CUB",
+      "name": "Cuba",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 10937203.0,
+      "always_included": false
+    },
+    {
+      "iso3": "CIV",
+      "name": "Côte d'Ivoire",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 32711547.0,
+      "always_included": true
+    },
+    {
+      "iso3": "COD",
+      "name": "DR Congo",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 112832473.0,
+      "always_included": false
+    },
+    {
+      "iso3": "DJI",
+      "name": "Djibouti",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 1184076.0,
+      "always_included": false
+    },
+    {
+      "iso3": "DOM",
+      "name": "Dominican Republic",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 11520487.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ECU",
+      "name": "Ecuador",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 18289896.0,
+      "always_included": true
+    },
+    {
+      "iso3": "EGY",
+      "name": "Egypt",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 118365995.0,
+      "always_included": true
+    },
+    {
+      "iso3": "SLV",
+      "name": "El Salvador",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 6365503.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GNQ",
+      "name": "Equatorial Guinea",
+      "region": "Sub-Saharan Africa",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 1938431.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ERI",
+      "name": "Eritrea",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 3607003.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SWZ",
+      "name": "Eswatini",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 1256174.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ETH",
+      "name": "Ethiopia",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 135472051.0,
+      "always_included": true
+    },
+    {
+      "iso3": "GAB",
+      "name": "Gabon",
+      "region": "Sub-Saharan Africa",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 2593130.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GEO",
+      "name": "Georgia",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 3935766.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GHA",
+      "name": "Ghana",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 35064272.0,
+      "always_included": true
+    },
+    {
+      "iso3": "GTM",
+      "name": "Guatemala",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 18687881.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GIN",
+      "name": "Guinea",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 15099727.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GNB",
+      "name": "Guinea-Bissau",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 2249515.0,
+      "always_included": false
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "region": "Latin America & Caribbean",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 11906095.0,
+      "always_included": false
+    },
+    {
+      "iso3": "HND",
+      "name": "Honduras",
+      "region": "Latin America & Caribbean",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 11005850.0,
+      "always_included": false
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "region": "South Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 1463865525.0,
+      "always_included": false
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 285721236.0,
+      "always_included": true
+    },
+    {
+      "iso3": "IRN",
+      "name": "Iran",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 92417681.0,
+      "always_included": false
+    },
+    {
+      "iso3": "IRQ",
+      "name": "Iraq",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 47020774.0,
+      "always_included": true
+    },
+    {
+      "iso3": "JAM",
+      "name": "Jamaica",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 2837077.0,
+      "always_included": false
+    },
+    {
+      "iso3": "JOR",
+      "name": "Jordan",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 11520684.0,
+      "always_included": false
+    },
+    {
+      "iso3": "KAZ",
+      "name": "Kazakhstan",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 20843754.0,
+      "always_included": true
+    },
+    {
+      "iso3": "KEN",
+      "name": "Kenya",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 57532493.0,
+      "always_included": true
+    },
+    {
+      "iso3": "XKX",
+      "name": "Kosovo",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 1576876.0,
+      "always_included": false
+    },
+    {
+      "iso3": "KGZ",
+      "name": "Kyrgyzstan",
+      "region": "Europe & Central Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 7343064.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LAO",
+      "name": "Laos",
+      "region": "East Asia & Pacific",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 7873046.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LBN",
+      "name": "Lebanon",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 5849421.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LSO",
+      "name": "Lesotho",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 2363325.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LBR",
+      "name": "Liberia",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 5731206.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LBY",
+      "name": "Libya",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 7458555.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MDG",
+      "name": "Madagascar",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 32740678.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MWI",
+      "name": "Malawi",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 22216120.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MYS",
+      "name": "Malaysia",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 35977838.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MLI",
+      "name": "Mali",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 25198821.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MRT",
+      "name": "Mauritania",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 5315065.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MUS",
+      "name": "Mauritius",
+      "region": "Sub-Saharan Africa",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 1243741.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 131946900.0,
+      "always_included": true
+    },
+    {
+      "iso3": "MDA",
+      "name": "Moldova",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 2360527.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MNG",
+      "name": "Mongolia",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 3568978.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MAR",
+      "name": "Morocco",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 38430770.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MOZ",
+      "name": "Mozambique",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 35631653.0,
+      "always_included": true
+    },
+    {
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "region": "East Asia & Pacific",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 54850648.0,
+      "always_included": false
+    },
+    {
+      "iso3": "NAM",
+      "name": "Namibia",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 3092816.0,
+      "always_included": false
+    },
+    {
+      "iso3": "NPL",
+      "name": "Nepal",
+      "region": "South Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 29618118.0,
+      "always_included": false
+    },
+    {
+      "iso3": "NIC",
+      "name": "Nicaragua",
+      "region": "Latin America & Caribbean",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 7007502.0,
+      "always_included": false
+    },
+    {
+      "iso3": "NER",
+      "name": "Niger",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 27917831.0,
+      "always_included": false
+    },
+    {
+      "iso3": "NGA",
+      "name": "Nigeria",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 237527782.0,
+      "always_included": true
+    },
+    {
+      "iso3": "PRK",
+      "name": "North Korea",
+      "region": "East Asia & Pacific",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 26571036.0,
+      "always_included": false
+    },
+    {
+      "iso3": "MKD",
+      "name": "North Macedonia",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 1820909.0,
+      "always_included": false
+    },
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 255219554.0,
+      "always_included": true
+    },
+    {
+      "iso3": "PNG",
+      "name": "Papua New Guinea",
+      "region": "East Asia & Pacific",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 10762817.0,
+      "always_included": false
+    },
+    {
+      "iso3": "PRY",
+      "name": "Paraguay",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 7013078.0,
+      "always_included": false
+    },
+    {
+      "iso3": "PER",
+      "name": "Peru",
+      "region": "Latin America & Caribbean",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 34576665.0,
+      "always_included": false
+    },
+    {
+      "iso3": "PHL",
+      "name": "Philippines",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 116786962.0,
+      "always_included": true
+    },
+    {
+      "iso3": "COG",
+      "name": "Republic of the Congo",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 6484437.0,
+      "always_included": false
+    },
+    {
+      "iso3": "RWA",
+      "name": "Rwanda",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 14569341.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "HIC",
+      "income_label": "High income",
+      "population": 36973555.0,
+      "always_included": true
+    },
+    {
+      "iso3": "SEN",
+      "name": "Senegal",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 18931966.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SRB",
+      "name": "Serbia",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 6549143.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SLE",
+      "name": "Sierra Leone",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 8819794.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SOM",
+      "name": "Somalia, Fed. Rep.",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 19654739.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "region": "Sub-Saharan Africa",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 64747319.0,
+      "always_included": true
+    },
+    {
+      "iso3": "SSD",
+      "name": "South Sudan",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 12188788.0,
+      "always_included": false
+    },
+    {
+      "iso3": "LKA",
+      "name": "Sri Lanka",
+      "region": "South Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 21756000.0,
+      "always_included": true
+    },
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 51662147.0,
+      "always_included": false
+    },
+    {
+      "iso3": "SYR",
+      "name": "Syria",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 25620427.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TJK",
+      "name": "Tajikistan",
+      "region": "Europe & Central Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 10786734.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TZA",
+      "name": "Tanzania",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 70545865.0,
+      "always_included": false
+    },
+    {
+      "iso3": "THA",
+      "name": "Thailand",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 71619863.0,
+      "always_included": false
+    },
+    {
+      "iso3": "GMB",
+      "name": "The Gambia",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 2822093.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TLS",
+      "name": "Timor-Leste",
+      "region": "East Asia & Pacific",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 1418517.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TGO",
+      "name": "Togo",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 8591626.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TUN",
+      "name": "Tunisia",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 12348573.0,
+      "always_included": false
+    },
+    {
+      "iso3": "TUR",
+      "name": "Turkey",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 85878556.0,
+      "always_included": true
+    },
+    {
+      "iso3": "TKM",
+      "name": "Turkmenistan",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 7618847.0,
+      "always_included": false
+    },
+    {
+      "iso3": "UGA",
+      "name": "Uganda",
+      "region": "Sub-Saharan Africa",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 51384894.0,
+      "always_included": false
+    },
+    {
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "region": "Europe & Central Asia",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 38980376.0,
+      "always_included": true
+    },
+    {
+      "iso3": "UZB",
+      "name": "Uzbekistan",
+      "region": "Europe & Central Asia",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 37053428.0,
+      "always_included": false
+    },
+    {
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "region": "Latin America & Caribbean",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 28516896.0,
+      "always_included": false
+    },
+    {
+      "iso3": "VNM",
+      "name": "Vietnam",
+      "region": "East Asia & Pacific",
+      "income": "UMC",
+      "income_label": "Upper middle income",
+      "population": 101598527.0,
+      "always_included": true
+    },
+    {
+      "iso3": "PSE",
+      "name": "West Bank and Gaza",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 5413596.0,
+      "always_included": false
+    },
+    {
+      "iso3": "YEM",
+      "name": "Yemen",
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "income": "LIC",
+      "income_label": "Low income",
+      "population": 41773878.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ZMB",
+      "name": "Zambia",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 21913874.0,
+      "always_included": false
+    },
+    {
+      "iso3": "ZWE",
+      "name": "Zimbabwe",
+      "region": "Sub-Saharan Africa",
+      "income": "LMC",
+      "income_label": "Lower middle income",
+      "population": 16950795.0,
+      "always_included": false
+    }
+  ],
   "indicators": {
     "rl": {
       "wb_code": "GOV_WGI_RL.EST",
@@ -54,256 +1065,46 @@
     }
   },
   "values": {
-    "TUR": {
+    "AFG": {
       "rl": {
-        "value": -0.8121,
+        "value": -1.851,
         "year": 2025
       },
       "rq": {
-        "value": -0.1719,
+        "value": -1.4369,
         "year": 2025
       },
       "pv": {
-        "value": -0.8812,
+        "value": -2.0427,
         "year": 2025
       },
       "ge": {
-        "value": 0.0289,
+        "value": -1.9694,
         "year": 2025
       },
       "cc": {
-        "value": -0.5281,
+        "value": -1.3058,
         "year": 2025
       },
       "res": {
-        "value": 5.1277,
-        "year": 2025
+        "value": 16.6316,
+        "year": 2020
       },
       "inf": {
-        "value": 34.8812,
-        "year": 2025
+        "value": -6.6012,
+        "year": 2024
       },
       "ca": {
-        "value": -1.8993,
-        "year": 2025
+        "value": -15.7183,
+        "year": 2020
       },
       "tds": {
-        "value": 25.0251,
-        "year": 2025
+        "value": 2.674,
+        "year": 2020
       },
       "ext": {
-        "value": 36.3901,
-        "year": 2025
-      }
-    },
-    "EGY": {
-      "rl": {
-        "value": -0.6884,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.4592,
-        "year": 2025
-      },
-      "pv": {
-        "value": -0.8881,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.1058,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.7008,
-        "year": 2025
-      },
-      "res": {
-        "value": 4.3596,
-        "year": 2025
-      },
-      "inf": {
-        "value": 14.0735,
-        "year": 2025
-      },
-      "ca": {
-        "value": -3.8155,
-        "year": 2025
-      },
-      "tds": {
-        "value": 29.8063,
-        "year": 2025
-      },
-      "ext": {
-        "value": 47.0126,
-        "year": 2025
-      }
-    },
-    "NGA": {
-      "rl": {
-        "value": -0.9515,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.6455,
-        "year": 2025
-      },
-      "pv": {
-        "value": -1.7386,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.9134,
-        "year": 2025
-      },
-      "cc": {
-        "value": -1.0679,
-        "year": 2025
-      },
-      "res": {
-        "value": 7.118,
-        "year": 2025
-      },
-      "inf": {
-        "value": 23.0101,
-        "year": 2025
-      },
-      "ca": {
-        "value": 4.8278,
-        "year": 2025
-      },
-      "tds": {
-        "value": 19.2695,
-        "year": 2025
-      },
-      "ext": {
-        "value": 51.4779,
-        "year": 2025
-      }
-    },
-    "KEN": {
-      "rl": {
-        "value": -0.4744,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.3733,
-        "year": 2025
-      },
-      "pv": {
-        "value": -1.1189,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.0894,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.8551,
-        "year": 2025
-      },
-      "res": {
-        "value": 4.6315,
-        "year": 2025
-      },
-      "inf": {
-        "value": 4.0693,
-        "year": 2025
-      },
-      "ca": {
-        "value": -2.1239,
-        "year": 2025
-      },
-      "tds": {
-        "value": 22.6346,
-        "year": 2025
-      },
-      "ext": {
-        "value": 34.612,
-        "year": 2025
-      }
-    },
-    "GHA": {
-      "rl": {
-        "value": -0.0012,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.1842,
-        "year": 2025
-      },
-      "pv": {
-        "value": 0.0877,
-        "year": 2025
-      },
-      "ge": {
-        "value": 0.1345,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.1114,
-        "year": 2025
-      },
-      "res": {
-        "value": 3.8323,
-        "year": 2025
-      },
-      "inf": {
-        "value": 14.2047,
-        "year": 2025
-      },
-      "ca": {
-        "value": 8.2242,
-        "year": 2025
-      },
-      "tds": {
-        "value": 4.7761,
-        "year": 2025
-      },
-      "ext": {
-        "value": 36.2199,
-        "year": 2025
-      }
-    },
-    "ZAF": {
-      "rl": {
-        "value": 0.0408,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.0682,
-        "year": 2025
-      },
-      "pv": {
-        "value": -0.3817,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.023,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.1334,
-        "year": 2025
-      },
-      "res": {
-        "value": 6.2247,
-        "year": 2025
-      },
-      "inf": {
-        "value": 3.2055,
-        "year": 2025
-      },
-      "ca": {
-        "value": -0.4228,
-        "year": 2025
-      },
-      "tds": {
-        "value": 17.0376,
-        "year": 2025
-      },
-      "ext": {
-        "value": 49.2473,
-        "year": 2025
+        "value": 18.7294,
+        "year": 2024
       }
     },
     "AGO": {
@@ -348,126 +1149,45 @@
         "year": 2025
       }
     },
-    "MOZ": {
+    "ALB": {
       "rl": {
-        "value": -1.1777,
+        "value": -0.0388,
         "year": 2025
       },
       "rq": {
-        "value": -0.7604,
+        "value": 0.3003,
         "year": 2025
       },
       "pv": {
-        "value": -1.6559,
+        "value": 0.0898,
         "year": 2025
       },
       "ge": {
-        "value": -0.8084,
+        "value": 0.4707,
         "year": 2025
       },
       "cc": {
-        "value": -1.0953,
+        "value": -0.3011,
         "year": 2025
       },
       "res": {
-        "value": 3.4401,
-        "year": 2024
+        "value": 7.2085,
+        "year": 2025
       },
       "inf": {
-        "value": 4.3685,
+        "value": 2.1462,
         "year": 2025
       },
       "ca": {
-        "value": -14.239,
+        "value": -0.5269,
         "year": 2025
       },
       "tds": {
-        "value": 47.4367,
+        "value": 12.5534,
         "year": 2025
       },
       "ext": {
-        "value": 366.4499,
-        "year": 2025
-      }
-    },
-    "ETH": {
-      "rl": {
-        "value": -0.9379,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.7299,
-        "year": 2025
-      },
-      "pv": {
-        "value": -1.8542,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.6158,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.3744,
-        "year": 2025
-      },
-      "res": {
-        "value": 1.7806,
-        "year": 2024
-      },
-      "inf": {
-        "value": 13.2296,
-        "year": 2025
-      },
-      "ca": {
-        "value": -2.5318,
-        "year": 2024
-      },
-      "tds": {
-        "value": 7.2573,
-        "year": 2025
-      },
-      "ext": {
-        "value": 31.6884,
-        "year": 2025
-      }
-    },
-    "CIV": {
-      "rl": {
-        "value": -0.5216,
-        "year": 2025
-      },
-      "rq": {
-        "value": -0.167,
-        "year": 2025
-      },
-      "pv": {
-        "value": -0.7154,
-        "year": 2025
-      },
-      "ge": {
-        "value": -0.2542,
-        "year": 2025
-      },
-      "cc": {
-        "value": -0.2738,
-        "year": 2025
-      },
-      "res": null,
-      "inf": {
-        "value": 0.125,
-        "year": 2025
-      },
-      "ca": {
-        "value": -4.4681,
-        "year": 2024
-      },
-      "tds": {
-        "value": 17.3324,
-        "year": 2025
-      },
-      "ext": {
-        "value": 48.0392,
+        "value": 39.9053,
         "year": 2025
       }
     },
@@ -513,213 +1233,207 @@
         "year": 2025
       }
     },
-    "BRA": {
+    "ARM": {
       "rl": {
-        "value": -0.4855,
+        "value": -0.2653,
         "year": 2025
       },
       "rq": {
-        "value": -0.4419,
+        "value": 0.2177,
         "year": 2025
       },
       "pv": {
-        "value": -0.3846,
+        "value": -0.4318,
         "year": 2025
       },
       "ge": {
-        "value": -0.0356,
+        "value": -0.2372,
         "year": 2025
       },
       "cc": {
-        "value": -0.3811,
+        "value": 0.1125,
         "year": 2025
       },
       "res": {
-        "value": 8.4209,
+        "value": 3.3212,
         "year": 2025
       },
       "inf": {
-        "value": 5.0168,
+        "value": 3.3069,
         "year": 2025
       },
       "ca": {
-        "value": -2.9263,
+        "value": -8.7324,
         "year": 2025
       },
       "tds": {
-        "value": 38.5645,
+        "value": 20.9902,
         "year": 2025
       },
       "ext": {
-        "value": 29.913,
+        "value": 66.024,
         "year": 2025
       }
     },
-    "MEX": {
+    "AZE": {
       "rl": {
-        "value": -1.1682,
+        "value": -0.4572,
         "year": 2025
       },
       "rq": {
-        "value": -0.2337,
+        "value": 0.0512,
         "year": 2025
       },
       "pv": {
-        "value": -0.6082,
+        "value": -0.0936,
         "year": 2025
       },
       "ge": {
-        "value": -0.1807,
+        "value": 0.1253,
         "year": 2025
       },
       "cc": {
-        "value": -0.9424,
+        "value": -0.7781,
         "year": 2025
       },
       "res": {
-        "value": 3.7302,
+        "value": 4.9536,
         "year": 2025
       },
       "inf": {
-        "value": 3.8096,
+        "value": 5.6221,
         "year": 2025
       },
       "ca": {
-        "value": -0.5109,
+        "value": 4.5762,
         "year": 2025
       },
       "tds": {
-        "value": 9.5617,
+        "value": 7.5424,
         "year": 2025
       },
       "ext": {
-        "value": 36.3137,
+        "value": 16.6693,
         "year": 2025
       }
     },
-    "COL": {
+    "BDI": {
       "rl": {
-        "value": -0.6283,
+        "value": -1.4332,
         "year": 2025
       },
       "rq": {
-        "value": -0.1974,
+        "value": -0.8681,
         "year": 2025
       },
       "pv": {
-        "value": -0.9529,
+        "value": -1.234,
         "year": 2025
       },
       "ge": {
-        "value": -0.0935,
+        "value": -1.253,
         "year": 2025
       },
       "cc": {
-        "value": -0.3085,
+        "value": -1.539,
         "year": 2025
       },
       "res": {
-        "value": 7.2685,
-        "year": 2025
+        "value": 0.7342,
+        "year": 2023
       },
       "inf": {
-        "value": 5.1422,
+        "value": 34.134,
         "year": 2025
       },
       "ca": {
-        "value": -2.4096,
+        "value": -13.7148,
         "year": 2025
       },
       "tds": {
-        "value": 45.3892,
+        "value": 6.7724,
         "year": 2025
       },
       "ext": {
-        "value": 56.9452,
+        "value": 31.2169,
         "year": 2025
       }
     },
-    "ECU": {
+    "BEN": {
       "rl": {
-        "value": -1.0336,
+        "value": -0.4561,
         "year": 2025
       },
       "rq": {
-        "value": -0.7138,
+        "value": -0.2963,
         "year": 2025
       },
       "pv": {
-        "value": -0.6417,
+        "value": -0.3986,
         "year": 2025
       },
       "ge": {
-        "value": -0.0311,
+        "value": -0.1673,
         "year": 2025
       },
       "cc": {
-        "value": -0.7364,
+        "value": -0.2113,
         "year": 2025
       },
-      "res": {
-        "value": 2.8387,
-        "year": 2025
-      },
+      "res": null,
       "inf": {
-        "value": 0.7105,
+        "value": 1.1016,
         "year": 2025
       },
       "ca": {
-        "value": 5.8563,
-        "year": 2025
+        "value": -8.1763,
+        "year": 2023
       },
       "tds": {
-        "value": 22.8398,
+        "value": 29.1858,
         "year": 2025
       },
       "ext": {
-        "value": 52.5711,
+        "value": 69.5403,
         "year": 2025
       }
     },
-    "PAK": {
+    "BFA": {
       "rl": {
-        "value": -1.0666,
+        "value": -0.9197,
         "year": 2025
       },
       "rq": {
-        "value": -0.9179,
+        "value": -0.6313,
         "year": 2025
       },
       "pv": {
-        "value": -1.9507,
+        "value": -1.7986,
         "year": 2025
       },
       "ge": {
-        "value": -0.606,
+        "value": -0.7911,
         "year": 2025
       },
       "cc": {
-        "value": -1.0686,
+        "value": -0.2248,
         "year": 2025
       },
-      "res": {
-        "value": 3.7553,
-        "year": 2025
-      },
+      "res": null,
       "inf": {
-        "value": 3.5456,
+        "value": -0.5862,
         "year": 2025
       },
       "ca": {
-        "value": -0.11,
-        "year": 2025
+        "value": -3.9688,
+        "year": 2024
       },
       "tds": {
-        "value": 32.8212,
+        "value": 8.5736,
         "year": 2025
       },
       "ext": {
-        "value": 33.9288,
+        "value": 43.5641,
         "year": 2025
       }
     },
@@ -765,45 +1479,1218 @@
         "year": 2025
       }
     },
-    "LKA": {
+    "BIH": {
       "rl": {
-        "value": -0.2073,
+        "value": -0.3397,
         "year": 2025
       },
       "rq": {
-        "value": -0.3037,
+        "value": -0.4037,
         "year": 2025
       },
       "pv": {
-        "value": -0.0428,
+        "value": -0.3401,
         "year": 2025
       },
       "ge": {
-        "value": -0.1286,
+        "value": -0.4761,
         "year": 2025
       },
       "cc": {
-        "value": -0.2831,
+        "value": -0.4804,
         "year": 2025
       },
       "res": {
-        "value": 2.8651,
+        "value": 6.473,
         "year": 2024
       },
       "inf": {
-        "value": -4.7639,
+        "value": 3.9782,
         "year": 2025
       },
       "ca": {
-        "value": 1.5799,
+        "value": -4.0454,
         "year": 2025
       },
       "tds": {
-        "value": 26.3458,
+        "value": 10.4057,
         "year": 2025
       },
       "ext": {
-        "value": 53.9855,
+        "value": 49.1804,
+        "year": 2025
+      }
+    },
+    "BLR": {
+      "rl": {
+        "value": -1.2274,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.2591,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1736,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.7986,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5723,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.03,
+        "year": 2025
+      },
+      "inf": {
+        "value": 6.5988,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.2259,
+        "year": 2025
+      },
+      "tds": {
+        "value": 7.9156,
+        "year": 2025
+      },
+      "ext": {
+        "value": 38.9222,
+        "year": 2025
+      }
+    },
+    "BOL": {
+      "rl": {
+        "value": -1.3479,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.2221,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1636,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.6166,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.1856,
+        "year": 2025
+      },
+      "res": {
+        "value": 0.5137,
+        "year": 2025
+      },
+      "inf": {
+        "value": 19.5171,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.7081,
+        "year": 2025
+      },
+      "tds": {
+        "value": 13.8795,
+        "year": 2025
+      },
+      "ext": {
+        "value": 26.3706,
+        "year": 2025
+      }
+    },
+    "BRA": {
+      "rl": {
+        "value": -0.4855,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4419,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3846,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.0356,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.3811,
+        "year": 2025
+      },
+      "res": {
+        "value": 8.4209,
+        "year": 2025
+      },
+      "inf": {
+        "value": 5.0168,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.9263,
+        "year": 2025
+      },
+      "tds": {
+        "value": 38.5645,
+        "year": 2025
+      },
+      "ext": {
+        "value": 29.913,
+        "year": 2025
+      }
+    },
+    "BWA": {
+      "rl": {
+        "value": 0.2811,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.3543,
+        "year": 2025
+      },
+      "pv": {
+        "value": 1.0787,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.4343,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.5898,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.7101,
+        "year": 2024
+      },
+      "inf": {
+        "value": 2.6599,
+        "year": 2025
+      },
+      "ca": {
+        "value": 2.9274,
+        "year": 2025
+      },
+      "tds": {
+        "value": 4.2325,
+        "year": 2025
+      },
+      "ext": {
+        "value": 12.8297,
+        "year": 2025
+      }
+    },
+    "CAF": {
+      "rl": {
+        "value": -1.6971,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.308,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.6943,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.6142,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.3249,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 1.002,
+        "year": 2025
+      },
+      "ca": null,
+      "tds": {
+        "value": 13.1674,
+        "year": 2025
+      },
+      "ext": {
+        "value": 34.3397,
+        "year": 2025
+      }
+    },
+    "CHN": {
+      "rl": {
+        "value": -0.4292,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1108,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.0225,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.6238,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.0709,
+        "year": 2025
+      },
+      "res": {
+        "value": 11.943,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.0596,
+        "year": 2025
+      },
+      "ca": {
+        "value": 3.7697,
+        "year": 2025
+      },
+      "tds": {
+        "value": 9.3715,
+        "year": 2025
+      },
+      "ext": {
+        "value": 11.7497,
+        "year": 2025
+      }
+    },
+    "CIV": {
+      "rl": {
+        "value": -0.5216,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.167,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.7154,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2542,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2738,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 0.125,
+        "year": 2025
+      },
+      "ca": {
+        "value": -4.4681,
+        "year": 2024
+      },
+      "tds": {
+        "value": 17.3324,
+        "year": 2025
+      },
+      "ext": {
+        "value": 48.0392,
+        "year": 2025
+      }
+    },
+    "CMR": {
+      "rl": {
+        "value": -1.1934,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7869,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.692,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.795,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2045,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.2751,
+        "year": 2024
+      },
+      "inf": {
+        "value": 3.4037,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.2835,
+        "year": 2024
+      },
+      "tds": {
+        "value": 22.1342,
+        "year": 2025
+      },
+      "ext": {
+        "value": 30.2961,
+        "year": 2025
+      }
+    },
+    "COD": {
+      "rl": {
+        "value": -1.664,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.3099,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.1318,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.6747,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.4904,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.6904,
+        "year": 2023
+      },
+      "inf": {
+        "value": 2.8859,
+        "year": 2016
+      },
+      "ca": {
+        "value": -4.3329,
+        "year": 2025
+      },
+      "tds": {
+        "value": 1.1736,
+        "year": 2025
+      },
+      "ext": {
+        "value": 17.5035,
+        "year": 2025
+      }
+    },
+    "COG": {
+      "rl": {
+        "value": -1.2468,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.1968,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4886,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.1714,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.4237,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.6042,
+        "year": 2021
+      },
+      "inf": {
+        "value": 2.4007,
+        "year": 2025
+      },
+      "ca": {
+        "value": 11.5739,
+        "year": 2021
+      },
+      "tds": {
+        "value": 7.4988,
+        "year": 2025
+      },
+      "ext": {
+        "value": 52.8096,
+        "year": 2025
+      }
+    },
+    "COL": {
+      "rl": {
+        "value": -0.6283,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1974,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.9529,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.0935,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.3085,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.2685,
+        "year": 2025
+      },
+      "inf": {
+        "value": 5.1422,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.4096,
+        "year": 2025
+      },
+      "tds": {
+        "value": 45.3892,
+        "year": 2025
+      },
+      "ext": {
+        "value": 56.9452,
+        "year": 2025
+      }
+    },
+    "CUB": {
+      "rl": {
+        "value": -1.0805,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.5775,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.3095,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.3992,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7278,
+        "year": 2025
+      },
+      "res": null,
+      "inf": null,
+      "ca": null,
+      "tds": null,
+      "ext": null
+    },
+    "DJI": {
+      "rl": {
+        "value": -1.0218,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8712,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4873,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.5285,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9312,
+        "year": 2025
+      },
+      "res": {
+        "value": 0.85,
+        "year": 2024
+      },
+      "inf": {
+        "value": -0.3137,
+        "year": 2025
+      },
+      "ca": {
+        "value": 14.6942,
+        "year": 2024
+      },
+      "tds": {
+        "value": 3.6185,
+        "year": 2025
+      },
+      "ext": {
+        "value": 79.2554,
+        "year": 2025
+      }
+    },
+    "DOM": {
+      "rl": {
+        "value": -0.1235,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.1836,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.6073,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.043,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.0094,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.9727,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.8731,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.3722,
+        "year": 2025
+      },
+      "tds": {
+        "value": 23.4916,
+        "year": 2025
+      },
+      "ext": {
+        "value": 47.0348,
+        "year": 2025
+      }
+    },
+    "DZA": {
+      "rl": {
+        "value": -0.6524,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7891,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.6627,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1932,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5309,
+        "year": 2025
+      },
+      "res": {
+        "value": 11.6331,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.4184,
+        "year": 2025
+      },
+      "ca": {
+        "value": -8.814,
+        "year": 2025
+      },
+      "tds": {
+        "value": 0.8008,
+        "year": 2024
+      },
+      "ext": {
+        "value": 2.7429,
+        "year": 2025
+      }
+    },
+    "ECU": {
+      "rl": {
+        "value": -1.0336,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7138,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.6417,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.0311,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7364,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.8387,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.7105,
+        "year": 2025
+      },
+      "ca": {
+        "value": 5.8563,
+        "year": 2025
+      },
+      "tds": {
+        "value": 22.8398,
+        "year": 2025
+      },
+      "ext": {
+        "value": 52.5711,
+        "year": 2025
+      }
+    },
+    "EGY": {
+      "rl": {
+        "value": -0.6884,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4592,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8881,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1058,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7008,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.3596,
+        "year": 2025
+      },
+      "inf": {
+        "value": 14.0735,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.8155,
+        "year": 2025
+      },
+      "tds": {
+        "value": 29.8063,
+        "year": 2025
+      },
+      "ext": {
+        "value": 47.0126,
+        "year": 2025
+      }
+    },
+    "ERI": {
+      "rl": {
+        "value": -1.7692,
+        "year": 2025
+      },
+      "rq": {
+        "value": -2.1058,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5998,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.5257,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.6098,
+        "year": 2025
+      },
+      "res": null,
+      "inf": null,
+      "ca": null,
+      "tds": null,
+      "ext": {
+        "value": 51.4835,
+        "year": 2011
+      }
+    },
+    "ETH": {
+      "rl": {
+        "value": -0.9379,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7299,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.8542,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.6158,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.3744,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.7806,
+        "year": 2024
+      },
+      "inf": {
+        "value": 13.2296,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.5318,
+        "year": 2024
+      },
+      "tds": {
+        "value": 7.2573,
+        "year": 2025
+      },
+      "ext": {
+        "value": 31.6884,
+        "year": 2025
+      }
+    },
+    "GAB": {
+      "rl": {
+        "value": -1.0233,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7298,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.1166,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.5514,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7757,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.2466,
+        "year": 2015
+      },
+      "inf": {
+        "value": 1.7677,
+        "year": 2025
+      },
+      "ca": {
+        "value": 0.9803,
+        "year": 2015
+      },
+      "tds": {
+        "value": 15.4068,
+        "year": 2021
+      },
+      "ext": {
+        "value": 37.7633,
+        "year": 2025
+      }
+    },
+    "GEO": {
+      "rl": {
+        "value": 0.0953,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.6234,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4951,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.3513,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.1401,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.0168,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.8692,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.6103,
+        "year": 2025
+      },
+      "tds": {
+        "value": 17.5567,
+        "year": 2025
+      },
+      "ext": {
+        "value": 71.0209,
+        "year": 2025
+      }
+    },
+    "GHA": {
+      "rl": {
+        "value": -0.0012,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1842,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.0877,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1345,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.1114,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.8323,
+        "year": 2025
+      },
+      "inf": {
+        "value": 14.2047,
+        "year": 2025
+      },
+      "ca": {
+        "value": 8.2242,
+        "year": 2025
+      },
+      "tds": {
+        "value": 4.7761,
+        "year": 2025
+      },
+      "ext": {
+        "value": 36.2199,
+        "year": 2025
+      }
+    },
+    "GIN": {
+      "rl": {
+        "value": -1.208,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.9513,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.7319,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8988,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.0652,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.2772,
+        "year": 2024
+      },
+      "inf": {
+        "value": 3.571,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.5667,
+        "year": 2024
+      },
+      "tds": {
+        "value": 3.6747,
+        "year": 2024
+      },
+      "ext": {
+        "value": 24.0953,
+        "year": 2025
+      }
+    },
+    "GMB": {
+      "rl": {
+        "value": -0.3953,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6445,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.0353,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.4322,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5107,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.7896,
+        "year": 2024
+      },
+      "inf": {
+        "value": 11.5611,
+        "year": 2024
+      },
+      "ca": {
+        "value": -2.9264,
+        "year": 2025
+      },
+      "tds": {
+        "value": 13.3856,
+        "year": 2025
+      },
+      "ext": {
+        "value": 70.0408,
+        "year": 2025
+      }
+    },
+    "GNB": {
+      "rl": {
+        "value": -1.2684,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.2328,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5308,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.4703,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.3998,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 0.8749,
+        "year": 2025
+      },
+      "ca": {
+        "value": -7.3589,
+        "year": 2024
+      },
+      "tds": {
+        "value": 13.7099,
+        "year": 2025
+      },
+      "ext": {
+        "value": 60.0701,
+        "year": 2025
+      }
+    },
+    "GNQ": {
+      "rl": {
+        "value": -1.5408,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.4335,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1523,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.2247,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.4808,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 2.9214,
+        "year": 2024
+      },
+      "ca": null,
+      "tds": {
+        "value": 5.0023,
+        "year": 2023
+      },
+      "ext": {
+        "value": 9.5,
+        "year": 2025
+      }
+    },
+    "GTM": {
+      "rl": {
+        "value": -1.0316,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.3365,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.2129,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.7759,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9237,
+        "year": 2025
+      },
+      "res": {
+        "value": 9.2555,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.4884,
+        "year": 2025
+      },
+      "ca": {
+        "value": 4.7168,
+        "year": 2025
+      },
+      "tds": {
+        "value": 9.3421,
+        "year": 2025
+      },
+      "ext": {
+        "value": 26.2631,
+        "year": 2025
+      }
+    },
+    "HND": {
+      "rl": {
+        "value": -1.1535,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6348,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4366,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.5852,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2468,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.3036,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.5966,
+        "year": 2025
+      },
+      "ca": {
+        "value": 2.4944,
+        "year": 2025
+      },
+      "tds": {
+        "value": 20.6467,
+        "year": 2025
+      },
+      "ext": {
+        "value": 59.2854,
+        "year": 2025
+      }
+    },
+    "HTI": {
+      "rl": {
+        "value": -1.6172,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.5103,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.3799,
+        "year": 2025
+      },
+      "ge": {
+        "value": -2.0409,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.5405,
+        "year": 2025
+      },
+      "res": {
+        "value": 6.7694,
+        "year": 2024
+      },
+      "inf": {
+        "value": 28.6428,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.5984,
+        "year": 2024
+      },
+      "tds": {
+        "value": 5.9464,
+        "year": 2025
+      },
+      "ext": {
+        "value": 2.5791,
         "year": 2025
       }
     },
@@ -849,87 +2736,207 @@
         "year": 2025
       }
     },
-    "VNM": {
+    "IND": {
       "rl": {
-        "value": -0.1749,
+        "value": -0.1287,
         "year": 2025
       },
       "rq": {
-        "value": -0.1402,
+        "value": -0.1696,
         "year": 2025
       },
       "pv": {
-        "value": 0.1171,
+        "value": -0.6079,
         "year": 2025
       },
       "ge": {
-        "value": 0.1762,
+        "value": 0.5021,
         "year": 2025
       },
       "cc": {
-        "value": -0.1063,
+        "value": -0.2792,
         "year": 2025
       },
       "res": {
-        "value": 2.081,
+        "value": 7.8509,
         "year": 2025
       },
       "inf": {
-        "value": 3.31,
+        "value": 2.3988,
         "year": 2025
       },
       "ca": {
-        "value": 6.4378,
+        "value": -0.5113,
         "year": 2025
       },
       "tds": {
-        "value": 5.5118,
+        "value": 9.7667,
         "year": 2025
       },
       "ext": {
-        "value": 26.3445,
+        "value": 19.5437,
         "year": 2025
       }
     },
-    "PHL": {
+    "IRN": {
       "rl": {
-        "value": -0.4709,
+        "value": -1.2174,
         "year": 2025
       },
       "rq": {
-        "value": 0.172,
+        "value": -1.5255,
         "year": 2025
       },
       "pv": {
-        "value": -0.8351,
+        "value": -1.6906,
         "year": 2025
       },
       "ge": {
-        "value": 0.1947,
+        "value": -0.857,
         "year": 2025
       },
       "cc": {
-        "value": -0.5735,
+        "value": -1.1415,
         "year": 2025
       },
-      "res": {
-        "value": 7.3065,
-        "year": 2025
-      },
+      "res": null,
       "inf": {
-        "value": 1.6587,
+        "value": 42.1712,
         "year": 2025
       },
-      "ca": {
-        "value": -3.4596,
-        "year": 2025
-      },
+      "ca": null,
       "tds": {
-        "value": 11.1496,
+        "value": 0.2338,
         "year": 2025
       },
       "ext": {
-        "value": 26.2845,
+        "value": 2.7541,
+        "year": 2025
+      }
+    },
+    "IRQ": {
+      "rl": {
+        "value": -1.3902,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.0139,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.8662,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.0161,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2518,
+        "year": 2025
+      },
+      "res": {
+        "value": 11.6,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.3035,
+        "year": 2025
+      },
+      "ca": {
+        "value": 1.9353,
+        "year": 2025
+      },
+      "tds": {
+        "value": 2.5691,
+        "year": 2025
+      },
+      "ext": {
+        "value": 7.348,
+        "year": 2025
+      }
+    },
+    "JAM": {
+      "rl": {
+        "value": -0.0301,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.0155,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.5433,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.189,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.0898,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.1045,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.0046,
+        "year": 2025
+      },
+      "ca": {
+        "value": 1.4761,
+        "year": 2025
+      },
+      "tds": {
+        "value": 53.948,
+        "year": 2025
+      },
+      "ext": {
+        "value": 68.4343,
+        "year": 2025
+      }
+    },
+    "JOR": {
+      "rl": {
+        "value": 0.1917,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.3314,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3165,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1113,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.3033,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.7931,
+        "year": 2024
+      },
+      "inf": {
+        "value": 1.7665,
+        "year": 2025
+      },
+      "ca": {
+        "value": -5.3337,
+        "year": 2024
+      },
+      "tds": {
+        "value": 23.0876,
+        "year": 2025
+      },
+      "ext": {
+        "value": 83.2848,
         "year": 2025
       }
     },
@@ -975,6 +2982,2217 @@
         "year": 2025
       }
     },
+    "KEN": {
+      "rl": {
+        "value": -0.4744,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.3733,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.1189,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.0894,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.8551,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.6315,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.0693,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.1239,
+        "year": 2025
+      },
+      "tds": {
+        "value": 22.6346,
+        "year": 2025
+      },
+      "ext": {
+        "value": 34.612,
+        "year": 2025
+      }
+    },
+    "KGZ": {
+      "rl": {
+        "value": -0.9314,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.3968,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.016,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8504,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.1047,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.9493,
+        "year": 2024
+      },
+      "inf": {
+        "value": 8.215,
+        "year": 2025
+      },
+      "ca": {
+        "value": -22.641,
+        "year": 2024
+      },
+      "tds": {
+        "value": 27.8145,
+        "year": 2025
+      },
+      "ext": {
+        "value": 55.9943,
+        "year": 2025
+      }
+    },
+    "KHM": {
+      "rl": {
+        "value": -1.0491,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.5866,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.3347,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.4006,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2635,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.9137,
+        "year": 2025
+      },
+      "inf": {
+        "value": 2.3513,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.7159,
+        "year": 2025
+      },
+      "tds": {
+        "value": 7.9613,
+        "year": 2025
+      },
+      "ext": {
+        "value": 38.9224,
+        "year": 2025
+      }
+    },
+    "LAO": {
+      "rl": {
+        "value": -0.6402,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6596,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.5517,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.593,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9922,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.4274,
+        "year": 2025
+      },
+      "inf": {
+        "value": 7.7423,
+        "year": 2025
+      },
+      "ca": {
+        "value": 11.0739,
+        "year": 2025
+      },
+      "tds": {
+        "value": 14.7407,
+        "year": 2025
+      },
+      "ext": {
+        "value": 112.3366,
+        "year": 2025
+      }
+    },
+    "LBN": {
+      "rl": {
+        "value": -1.0555,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8532,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.2676,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.0963,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2245,
+        "year": 2025
+      },
+      "res": {
+        "value": 13.6032,
+        "year": 2023
+      },
+      "inf": {
+        "value": 14.5976,
+        "year": 2025
+      },
+      "ca": {
+        "value": -28.1037,
+        "year": 2023
+      },
+      "tds": {
+        "value": 13.7812,
+        "year": 2025
+      },
+      "ext": {
+        "value": 261.6499,
+        "year": 2024
+      }
+    },
+    "LBR": {
+      "rl": {
+        "value": -0.8494,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8653,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1368,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.1716,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9643,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.0157,
+        "year": 2024
+      },
+      "inf": {
+        "value": 8.3156,
+        "year": 2025
+      },
+      "ca": {
+        "value": 2.5063,
+        "year": 2024
+      },
+      "tds": {
+        "value": 8.1726,
+        "year": 2025
+      },
+      "ext": {
+        "value": 50.5653,
+        "year": 2025
+      }
+    },
+    "LBY": {
+      "rl": {
+        "value": -1.6491,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.6636,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.8366,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.4894,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.5305,
+        "year": 2025
+      },
+      "res": {
+        "value": 31.5697,
+        "year": 2023
+      },
+      "inf": {
+        "value": 1.8417,
+        "year": 2025
+      },
+      "ca": {
+        "value": 4.2351,
+        "year": 2023
+      },
+      "tds": null,
+      "ext": null
+    },
+    "LKA": {
+      "rl": {
+        "value": -0.2073,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.3037,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.0428,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1286,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2831,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.8651,
+        "year": 2024
+      },
+      "inf": {
+        "value": -4.7639,
+        "year": 2025
+      },
+      "ca": {
+        "value": 1.5799,
+        "year": 2025
+      },
+      "tds": {
+        "value": 26.3458,
+        "year": 2025
+      },
+      "ext": {
+        "value": 53.9855,
+        "year": 2025
+      }
+    },
+    "LSO": {
+      "rl": {
+        "value": -0.4652,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4885,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.0109,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.6398,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2741,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.5326,
+        "year": 2024
+      },
+      "inf": {
+        "value": 4.2701,
+        "year": 2025
+      },
+      "ca": {
+        "value": 0.0548,
+        "year": 2025
+      },
+      "tds": {
+        "value": 5.2126,
+        "year": 2025
+      },
+      "ext": {
+        "value": 62.9651,
+        "year": 2025
+      }
+    },
+    "MAR": {
+      "rl": {
+        "value": -0.341,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.0179,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5428,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1765,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5028,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.9269,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.7019,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.4981,
+        "year": 2025
+      },
+      "tds": {
+        "value": 11.749,
+        "year": 2025
+      },
+      "ext": {
+        "value": 44.7675,
+        "year": 2025
+      }
+    },
+    "MDA": {
+      "rl": {
+        "value": -0.1527,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.0529,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1123,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.2142,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.254,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.3971,
+        "year": 2025
+      },
+      "inf": {
+        "value": 7.759,
+        "year": 2025
+      },
+      "ca": {
+        "value": -19.6441,
+        "year": 2025
+      },
+      "tds": {
+        "value": 17.7255,
+        "year": 2025
+      },
+      "ext": {
+        "value": 60.9422,
+        "year": 2025
+      }
+    },
+    "MDG": {
+      "rl": {
+        "value": -0.9455,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8333,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5245,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8734,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.038,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.5463,
+        "year": 2024
+      },
+      "inf": {
+        "value": 8.0505,
+        "year": 2025
+      },
+      "ca": {
+        "value": -5.1985,
+        "year": 2025
+      },
+      "tds": {
+        "value": 9.0351,
+        "year": 2025
+      },
+      "ext": {
+        "value": 40.5002,
+        "year": 2025
+      }
+    },
+    "MEX": {
+      "rl": {
+        "value": -1.1682,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.2337,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.6082,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1807,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9424,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.7302,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.8096,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.5109,
+        "year": 2025
+      },
+      "tds": {
+        "value": 9.5617,
+        "year": 2025
+      },
+      "ext": {
+        "value": 36.3137,
+        "year": 2025
+      }
+    },
+    "MKD": {
+      "rl": {
+        "value": -0.1417,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.4543,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.3752,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1967,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2978,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.5658,
+        "year": 2025
+      },
+      "inf": {
+        "value": 4.0725,
+        "year": 2025
+      },
+      "ca": {
+        "value": -4.2666,
+        "year": 2025
+      },
+      "tds": {
+        "value": 20.3214,
+        "year": 2025
+      },
+      "ext": {
+        "value": 78.8184,
+        "year": 2025
+      }
+    },
+    "MLI": {
+      "rl": {
+        "value": -1.1863,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8083,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.4989,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.3685,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9393,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 3.2782,
+        "year": 2025
+      },
+      "ca": {
+        "value": -4.3297,
+        "year": 2024
+      },
+      "tds": {
+        "value": 5.8864,
+        "year": 2025
+      },
+      "ext": {
+        "value": 25.0968,
+        "year": 2025
+      }
+    },
+    "MMR": {
+      "rl": {
+        "value": -1.7684,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.4556,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.1161,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.6176,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.3052,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.2887,
+        "year": 2019
+      },
+      "inf": {
+        "value": 8.8251,
+        "year": 2019
+      },
+      "ca": {
+        "value": 0.0902,
+        "year": 2019
+      },
+      "tds": {
+        "value": 7.5735,
+        "year": 2025
+      },
+      "ext": {
+        "value": 13.5549,
+        "year": 2025
+      }
+    },
+    "MNG": {
+      "rl": {
+        "value": -0.1159,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.0493,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.5666,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2056,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.4488,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.1513,
+        "year": 2025
+      },
+      "inf": {
+        "value": 8.6054,
+        "year": 2025
+      },
+      "ca": {
+        "value": -8.3564,
+        "year": 2025
+      },
+      "tds": {
+        "value": 25.3271,
+        "year": 2025
+      },
+      "ext": {
+        "value": 183.4016,
+        "year": 2025
+      }
+    },
+    "MOZ": {
+      "rl": {
+        "value": -1.1777,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7604,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.6559,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8084,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.0953,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.4401,
+        "year": 2024
+      },
+      "inf": {
+        "value": 4.3685,
+        "year": 2025
+      },
+      "ca": {
+        "value": -14.239,
+        "year": 2025
+      },
+      "tds": {
+        "value": 47.4367,
+        "year": 2025
+      },
+      "ext": {
+        "value": 366.4499,
+        "year": 2025
+      }
+    },
+    "MRT": {
+      "rl": {
+        "value": -0.8084,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7227,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.6544,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.7567,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.9454,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.4138,
+        "year": 2021
+      },
+      "inf": {
+        "value": 1.548,
+        "year": 2025
+      },
+      "ca": {
+        "value": -9.5538,
+        "year": 2024
+      },
+      "tds": {
+        "value": 7.9195,
+        "year": 2025
+      },
+      "ext": {
+        "value": 39.6392,
+        "year": 2025
+      }
+    },
+    "MUS": {
+      "rl": {
+        "value": 0.676,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.9321,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.9317,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.8599,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.3925,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.1613,
+        "year": 2024
+      },
+      "inf": {
+        "value": 3.6736,
+        "year": 2025
+      },
+      "ca": {
+        "value": -7.0291,
+        "year": 2024
+      },
+      "tds": {
+        "value": 5.8297,
+        "year": 2025
+      },
+      "ext": {
+        "value": 126.5424,
+        "year": 2025
+      }
+    },
+    "MWI": {
+      "rl": {
+        "value": -0.1358,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.589,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1636,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.6029,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.6618,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.9148,
+        "year": 2020
+      },
+      "inf": {
+        "value": 28.3703,
+        "year": 2025
+      },
+      "ca": {
+        "value": -13.95,
+        "year": 2025
+      },
+      "tds": {
+        "value": 11.3349,
+        "year": 2025
+      },
+      "ext": {
+        "value": 27.4332,
+        "year": 2025
+      }
+    },
+    "MYS": {
+      "rl": {
+        "value": 0.4082,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.6842,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.3397,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.9567,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.564,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.2757,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.3806,
+        "year": 2025
+      },
+      "ca": {
+        "value": 1.6089,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
+    "NAM": {
+      "rl": {
+        "value": 0.3763,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.0723,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.7407,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1006,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.1479,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.9576,
+        "year": 2024
+      },
+      "inf": {
+        "value": 3.5107,
+        "year": 2025
+      },
+      "ca": {
+        "value": -13.413,
+        "year": 2024
+      },
+      "tds": null,
+      "ext": null
+    },
+    "NER": {
+      "rl": {
+        "value": -1.1271,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7658,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.7676,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8645,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7371,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": -4.4547,
+        "year": 2025
+      },
+      "ca": {
+        "value": -6.0895,
+        "year": 2024
+      },
+      "tds": {
+        "value": 10.8508,
+        "year": 2025
+      },
+      "ext": {
+        "value": 30.1069,
+        "year": 2025
+      }
+    },
+    "NGA": {
+      "rl": {
+        "value": -0.9515,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6455,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.7386,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.9134,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.0679,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.118,
+        "year": 2025
+      },
+      "inf": {
+        "value": 23.0101,
+        "year": 2025
+      },
+      "ca": {
+        "value": 4.8278,
+        "year": 2025
+      },
+      "tds": {
+        "value": 19.2695,
+        "year": 2025
+      },
+      "ext": {
+        "value": 51.4779,
+        "year": 2025
+      }
+    },
+    "NIC": {
+      "rl": {
+        "value": -1.5862,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.943,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.0102,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8939,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.38,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.7217,
+        "year": 2024
+      },
+      "inf": {
+        "value": 2.0813,
+        "year": 2025
+      },
+      "ca": {
+        "value": 4.1511,
+        "year": 2024
+      },
+      "tds": {
+        "value": 16.4785,
+        "year": 2025
+      },
+      "ext": {
+        "value": 76.047,
+        "year": 2025
+      }
+    },
+    "NPL": {
+      "rl": {
+        "value": -0.3063,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6534,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4431,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.7696,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.773,
+        "year": 2025
+      },
+      "res": {
+        "value": 15.5193,
+        "year": 2025
+      },
+      "inf": {
+        "value": 2.6533,
+        "year": 2025
+      },
+      "ca": {
+        "value": 10.673,
+        "year": 2025
+      },
+      "tds": {
+        "value": 10.9659,
+        "year": 2025
+      },
+      "ext": {
+        "value": 25.7663,
+        "year": 2025
+      }
+    },
+    "PAK": {
+      "rl": {
+        "value": -1.0666,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.9179,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.9507,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.606,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.0686,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.7553,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.5456,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.11,
+        "year": 2025
+      },
+      "tds": {
+        "value": 32.8212,
+        "year": 2025
+      },
+      "ext": {
+        "value": 33.9288,
+        "year": 2025
+      }
+    },
+    "PER": {
+      "rl": {
+        "value": -0.6585,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.1193,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4967,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1436,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7553,
+        "year": 2025
+      },
+      "res": {
+        "value": 10.4232,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.5313,
+        "year": 2025
+      },
+      "ca": {
+        "value": 3.585,
+        "year": 2025
+      },
+      "tds": {
+        "value": 17.7179,
+        "year": 2025
+      },
+      "ext": {
+        "value": 30.1991,
+        "year": 2025
+      }
+    },
+    "PHL": {
+      "rl": {
+        "value": -0.4709,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.172,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8351,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.1947,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5735,
+        "year": 2025
+      },
+      "res": {
+        "value": 7.3065,
+        "year": 2025
+      },
+      "inf": {
+        "value": 1.6587,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.4596,
+        "year": 2025
+      },
+      "tds": {
+        "value": 11.1496,
+        "year": 2025
+      },
+      "ext": {
+        "value": 26.2845,
+        "year": 2025
+      }
+    },
+    "PNG": {
+      "rl": {
+        "value": -0.5726,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6137,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5461,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.7104,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7787,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.8999,
+        "year": 2024
+      },
+      "inf": {
+        "value": 4.4214,
+        "year": 2025
+      },
+      "ca": {
+        "value": 15.4764,
+        "year": 2024
+      },
+      "tds": {
+        "value": 33.8497,
+        "year": 2025
+      },
+      "ext": {
+        "value": 40.5971,
+        "year": 2025
+      }
+    },
+    "PRK": {
+      "rl": {
+        "value": -1.4863,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.9885,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.0837,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.3241,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.5526,
+        "year": 2025
+      },
+      "res": null,
+      "inf": null,
+      "ca": null,
+      "tds": null,
+      "ext": null
+    },
+    "PRY": {
+      "rl": {
+        "value": -0.6311,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.0295,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.1386,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2278,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.0071,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.5506,
+        "year": 2024
+      },
+      "inf": {
+        "value": 4.0381,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.5254,
+        "year": 2025
+      },
+      "tds": {
+        "value": 17.5175,
+        "year": 2025
+      },
+      "ext": {
+        "value": 72.4451,
+        "year": 2025
+      }
+    },
+    "PSE": {
+      "rl": {
+        "value": -0.9613,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4065,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.9106,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.3173,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5839,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.3482,
+        "year": 2025
+      },
+      "inf": {
+        "value": 9.8084,
+        "year": 2025
+      },
+      "ca": {
+        "value": -15.8216,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
+    "RWA": {
+      "rl": {
+        "value": 0.0981,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.2546,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.122,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.3615,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.6362,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.1847,
+        "year": 2024
+      },
+      "inf": {
+        "value": 5.913,
+        "year": 2025
+      },
+      "ca": {
+        "value": -11.9619,
+        "year": 2024
+      },
+      "tds": {
+        "value": 12.4096,
+        "year": 2025
+      },
+      "ext": {
+        "value": 90.8578,
+        "year": 2025
+      }
+    },
+    "SAU": {
+      "rl": {
+        "value": 0.2737,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.6695,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.0171,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.7395,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.8056,
+        "year": 2025
+      },
+      "res": {
+        "value": 15.5945,
+        "year": 2025
+      },
+      "inf": {
+        "value": 2.0356,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.5637,
+        "year": 2025
+      },
+      "tds": null,
+      "ext": null
+    },
+    "SDN": {
+      "rl": {
+        "value": -1.857,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.7438,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.0693,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.9536,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.5713,
+        "year": 2025
+      },
+      "res": {
+        "value": 0.1861,
+        "year": 2017
+      },
+      "inf": {
+        "value": 138.8085,
+        "year": 2022
+      },
+      "ca": {
+        "value": -8.4621,
+        "year": 2025
+      },
+      "tds": {
+        "value": 3.6016,
+        "year": 2025
+      },
+      "ext": {
+        "value": 41.2578,
+        "year": 2025
+      }
+    },
+    "SEN": {
+      "rl": {
+        "value": -0.1927,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.2631,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1664,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.2506,
+        "year": 2025
+      },
+      "cc": {
+        "value": 0.1501,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 1.459,
+        "year": 2025
+      },
+      "ca": {
+        "value": -19.7803,
+        "year": 2023
+      },
+      "tds": {
+        "value": 34.0598,
+        "year": 2025
+      },
+      "ext": {
+        "value": 131.4479,
+        "year": 2025
+      }
+    },
+    "SLE": {
+      "rl": {
+        "value": -0.8428,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.1035,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3893,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.9305,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.784,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.7502,
+        "year": 2024
+      },
+      "inf": {
+        "value": 7.4875,
+        "year": 2025
+      },
+      "ca": {
+        "value": -14.119,
+        "year": 2024
+      },
+      "tds": {
+        "value": 7.5666,
+        "year": 2025
+      },
+      "ext": {
+        "value": 31.9278,
+        "year": 2025
+      }
+    },
+    "SLV": {
+      "rl": {
+        "value": -0.7062,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1415,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.1113,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2354,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5474,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.4478,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.2576,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.5416,
+        "year": 2025
+      },
+      "tds": {
+        "value": 79.2235,
+        "year": 2025
+      },
+      "ext": {
+        "value": 81.6284,
+        "year": 2025
+      }
+    },
+    "SOM": {
+      "rl": {
+        "value": -2.167,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.7048,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.1679,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.9067,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.6919,
+        "year": 2025
+      },
+      "res": null,
+      "inf": null,
+      "ca": null,
+      "tds": {
+        "value": 0.5307,
+        "year": 2025
+      },
+      "ext": {
+        "value": 13.8081,
+        "year": 2025
+      }
+    },
+    "SRB": {
+      "rl": {
+        "value": -0.3213,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.0572,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3233,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.0328,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.6019,
+        "year": 2025
+      },
+      "res": {
+        "value": 6.161,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.8904,
+        "year": 2025
+      },
+      "ca": {
+        "value": -4.8986,
+        "year": 2025
+      },
+      "tds": {
+        "value": 15.9875,
+        "year": 2025
+      },
+      "ext": {
+        "value": 63.6641,
+        "year": 2025
+      }
+    },
+    "SSD": {
+      "rl": {
+        "value": -2.0254,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.917,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.5151,
+        "year": 2025
+      },
+      "ge": {
+        "value": -2.251,
+        "year": 2025
+      },
+      "cc": {
+        "value": -2.096,
+        "year": 2025
+      },
+      "res": {
+        "value": 0.1748,
+        "year": 2023
+      },
+      "inf": {
+        "value": 91.4408,
+        "year": 2024
+      },
+      "ca": {
+        "value": 7.9307,
+        "year": 2023
+      },
+      "tds": null,
+      "ext": null
+    },
+    "SWZ": {
+      "rl": {
+        "value": -0.7794,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.6761,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5706,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8396,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7998,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.9095,
+        "year": 2024
+      },
+      "inf": {
+        "value": 2.598,
+        "year": 2019
+      },
+      "ca": {
+        "value": 2.3773,
+        "year": 2025
+      },
+      "tds": {
+        "value": 7.6165,
+        "year": 2025
+      },
+      "ext": {
+        "value": 33.2138,
+        "year": 2025
+      }
+    },
+    "SYR": {
+      "rl": {
+        "value": -1.8144,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.8105,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.3195,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.5862,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.6179,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 13.4176,
+        "year": 2019
+      },
+      "ca": null,
+      "tds": null,
+      "ext": {
+        "value": 24.9074,
+        "year": 2022
+      }
+    },
+    "TCD": {
+      "rl": {
+        "value": -1.4103,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.1049,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.574,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.0549,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.3417,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": -3.912,
+        "year": 2025
+      },
+      "ca": null,
+      "tds": {
+        "value": 4.7908,
+        "year": 2025
+      },
+      "ext": {
+        "value": 16.8638,
+        "year": 2025
+      }
+    },
+    "TGO": {
+      "rl": {
+        "value": -0.6275,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4756,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8503,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8366,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.7052,
+        "year": 2025
+      },
+      "res": null,
+      "inf": {
+        "value": 0.4332,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.277,
+        "year": 2020
+      },
+      "tds": {
+        "value": 22.1824,
+        "year": 2025
+      },
+      "ext": {
+        "value": 47.4381,
+        "year": 2025
+      }
+    },
+    "THA": {
+      "rl": {
+        "value": -0.1223,
+        "year": 2025
+      },
+      "rq": {
+        "value": 0.1244,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.5597,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.2623,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.4954,
+        "year": 2025
+      },
+      "res": {
+        "value": 8.0511,
+        "year": 2025
+      },
+      "inf": {
+        "value": -0.1336,
+        "year": 2025
+      },
+      "ca": {
+        "value": 3.0206,
+        "year": 2025
+      },
+      "tds": {
+        "value": 2.6578,
+        "year": 2025
+      },
+      "ext": {
+        "value": 37.1605,
+        "year": 2025
+      }
+    },
+    "TJK": {
+      "rl": {
+        "value": -1.2229,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.8038,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.2951,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.6865,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2539,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.7487,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.3888,
+        "year": 2025
+      },
+      "ca": {
+        "value": 17.0983,
+        "year": 2025
+      },
+      "tds": {
+        "value": 8.4756,
+        "year": 2025
+      },
+      "ext": {
+        "value": 29.1238,
+        "year": 2025
+      }
+    },
+    "TKM": {
+      "rl": {
+        "value": -1.4173,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.8803,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.2358,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.1548,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.3062,
+        "year": 2025
+      },
+      "res": null,
+      "inf": null,
+      "ca": null,
+      "tds": null,
+      "ext": {
+        "value": 5.6652,
+        "year": 2025
+      }
+    },
+    "TLS": {
+      "rl": {
+        "value": -0.6412,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.7324,
+        "year": 2025
+      },
+      "pv": {
+        "value": 0.6459,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.5414,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.3909,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.7571,
+        "year": 2025
+      },
+      "inf": {
+        "value": 0.4283,
+        "year": 2025
+      },
+      "ca": {
+        "value": -36.8713,
+        "year": 2025
+      },
+      "tds": {
+        "value": 3.0614,
+        "year": 2025
+      },
+      "ext": {
+        "value": 16.5341,
+        "year": 2025
+      }
+    },
+    "TUN": {
+      "rl": {
+        "value": -0.3911,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.525,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.6979,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2846,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2039,
+        "year": 2025
+      },
+      "res": {
+        "value": 4.5036,
+        "year": 2024
+      },
+      "inf": {
+        "value": 5.151,
+        "year": 2025
+      },
+      "ca": {
+        "value": -2.3179,
+        "year": 2025
+      },
+      "tds": {
+        "value": 19.9069,
+        "year": 2025
+      },
+      "ext": {
+        "value": 73.9722,
+        "year": 2025
+      }
+    },
+    "TUR": {
+      "rl": {
+        "value": -0.8121,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.1719,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8812,
+        "year": 2025
+      },
+      "ge": {
+        "value": 0.0289,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.5281,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.1277,
+        "year": 2025
+      },
+      "inf": {
+        "value": 34.8812,
+        "year": 2025
+      },
+      "ca": {
+        "value": -1.8993,
+        "year": 2025
+      },
+      "tds": {
+        "value": 25.0251,
+        "year": 2025
+      },
+      "ext": {
+        "value": 36.3901,
+        "year": 2025
+      }
+    },
+    "TZA": {
+      "rl": {
+        "value": -0.5712,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4937,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.4762,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.2555,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.3339,
+        "year": 2025
+      },
+      "res": {
+        "value": 5.3908,
+        "year": 2018
+      },
+      "inf": {
+        "value": 3.327,
+        "year": 2025
+      },
+      "ca": {
+        "value": -3.0034,
+        "year": 2024
+      },
+      "tds": {
+        "value": 15.1932,
+        "year": 2025
+      },
+      "ext": {
+        "value": 43.9525,
+        "year": 2025
+      }
+    },
+    "UGA": {
+      "rl": {
+        "value": -0.6705,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.5935,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8669,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.3112,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.1051,
+        "year": 2025
+      },
+      "res": {
+        "value": 2.3455,
+        "year": 2024
+      },
+      "inf": {
+        "value": 3.5808,
+        "year": 2025
+      },
+      "ca": {
+        "value": -5.1644,
+        "year": 2025
+      },
+      "tds": {
+        "value": 13.058,
+        "year": 2025
+      },
+      "ext": {
+        "value": 39.4561,
+        "year": 2025
+      }
+    },
     "UKR": {
       "rl": {
         "value": -0.7884,
@@ -1017,81 +5235,333 @@
         "year": 2025
       }
     },
-    "SAU": {
+    "UZB": {
       "rl": {
-        "value": 0.2737,
+        "value": -0.6414,
         "year": 2025
       },
       "rq": {
-        "value": 0.6695,
+        "value": -0.5201,
         "year": 2025
       },
       "pv": {
-        "value": 0.0171,
+        "value": 0.1024,
         "year": 2025
       },
       "ge": {
-        "value": 0.7395,
+        "value": -0.196,
         "year": 2025
       },
       "cc": {
-        "value": 0.8056,
+        "value": -0.6934,
         "year": 2025
       },
       "res": {
-        "value": 15.5945,
+        "value": 13.5932,
         "year": 2025
       },
       "inf": {
-        "value": 2.0356,
+        "value": 8.7963,
         "year": 2025
       },
       "ca": {
-        "value": -2.5637,
+        "value": -3.9055,
+        "year": 2025
+      },
+      "tds": {
+        "value": 29.2304,
+        "year": 2025
+      },
+      "ext": {
+        "value": 59.7207,
+        "year": 2025
+      }
+    },
+    "VEN": {
+      "rl": {
+        "value": -2.199,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.9851,
+        "year": 2025
+      },
+      "pv": {
+        "value": -1.5084,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.3932,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.5456,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.6538,
+        "year": 2016
+      },
+      "inf": {
+        "value": 254.9485,
+        "year": 2016
+      },
+      "ca": {
+        "value": 0.5709,
         "year": 2025
       },
       "tds": null,
       "ext": null
     },
-    "IRQ": {
+    "VNM": {
       "rl": {
-        "value": -1.3902,
+        "value": -0.1749,
         "year": 2025
       },
       "rq": {
-        "value": -1.0139,
+        "value": -0.1402,
         "year": 2025
       },
       "pv": {
-        "value": -1.8662,
+        "value": 0.1171,
         "year": 2025
       },
       "ge": {
-        "value": -1.0161,
+        "value": 0.1762,
         "year": 2025
       },
       "cc": {
-        "value": -1.2518,
+        "value": -0.1063,
         "year": 2025
       },
       "res": {
-        "value": 11.6,
+        "value": 2.081,
         "year": 2025
       },
       "inf": {
-        "value": 0.3035,
+        "value": 3.31,
         "year": 2025
       },
       "ca": {
-        "value": 1.9353,
+        "value": 6.4378,
         "year": 2025
       },
       "tds": {
-        "value": 2.5691,
+        "value": 5.5118,
         "year": 2025
       },
       "ext": {
-        "value": 7.348,
+        "value": 26.3445,
+        "year": 2025
+      }
+    },
+    "XKX": {
+      "rl": {
+        "value": 0.1095,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.2,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.1798,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.1213,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.2601,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.817,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.8595,
+        "year": 2025
+      },
+      "ca": {
+        "value": -8.1,
+        "year": 2025
+      },
+      "tds": {
+        "value": 7.3042,
+        "year": 2025
+      },
+      "ext": {
+        "value": 44.2332,
+        "year": 2025
+      }
+    },
+    "YEM": {
+      "rl": {
+        "value": -1.943,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.4707,
+        "year": 2025
+      },
+      "pv": {
+        "value": -2.5063,
+        "year": 2025
+      },
+      "ge": {
+        "value": -1.8719,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.6791,
+        "year": 2025
+      },
+      "res": {
+        "value": 1.2191,
+        "year": 2016
+      },
+      "inf": {
+        "value": 8.1047,
+        "year": 2014
+      },
+      "ca": {
+        "value": -7.7239,
+        "year": 2016
+      },
+      "tds": {
+        "value": 10.9914,
+        "year": 2025
+      },
+      "ext": {
+        "value": 33.5893,
+        "year": 2018
+      }
+    },
+    "ZAF": {
+      "rl": {
+        "value": 0.0408,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.0682,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.3817,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.023,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.1334,
+        "year": 2025
+      },
+      "res": {
+        "value": 6.2247,
+        "year": 2025
+      },
+      "inf": {
+        "value": 3.2055,
+        "year": 2025
+      },
+      "ca": {
+        "value": -0.4228,
+        "year": 2025
+      },
+      "tds": {
+        "value": 17.0376,
+        "year": 2025
+      },
+      "ext": {
+        "value": 49.2473,
+        "year": 2025
+      }
+    },
+    "ZMB": {
+      "rl": {
+        "value": -0.4925,
+        "year": 2025
+      },
+      "rq": {
+        "value": -0.4536,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.0598,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.3897,
+        "year": 2025
+      },
+      "cc": {
+        "value": -0.4554,
+        "year": 2025
+      },
+      "res": {
+        "value": 3.2929,
+        "year": 2024
+      },
+      "inf": {
+        "value": 13.9099,
+        "year": 2025
+      },
+      "ca": {
+        "value": -5.4621,
+        "year": 2025
+      },
+      "tds": {
+        "value": 19.4742,
+        "year": 2025
+      },
+      "ext": {
+        "value": 108.8171,
+        "year": 2025
+      }
+    },
+    "ZWE": {
+      "rl": {
+        "value": -1.2176,
+        "year": 2025
+      },
+      "rq": {
+        "value": -1.2751,
+        "year": 2025
+      },
+      "pv": {
+        "value": -0.8718,
+        "year": 2025
+      },
+      "ge": {
+        "value": -0.8862,
+        "year": 2025
+      },
+      "cc": {
+        "value": -1.2921,
+        "year": 2025
+      },
+      "res": {
+        "value": 0.5194,
+        "year": 2024
+      },
+      "inf": {
+        "value": 104.7052,
+        "year": 2022
+      },
+      "ca": {
+        "value": 1.2071,
+        "year": 2024
+      },
+      "tds": {
+        "value": 18.8559,
+        "year": 2025
+      },
+      "ext": {
+        "value": 31.5941,
         "year": 2025
       }
     }
