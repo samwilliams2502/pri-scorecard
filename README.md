@@ -60,7 +60,7 @@ python -m http.server 8000   # then open http://localhost:8000
       "peril": "pv",
       "adjustment": 1,
       "rationale": "One line, max 200 characters.",
-      "author": "Sam Williams",
+      "author": "Samuel Williams",
       "date": "2027-01-15"
     }
   ]
@@ -82,4 +82,4 @@ Invalid entries are ignored and listed in a notice on the page. Duplicate countr
 
 World Bank Open Data, licensed CC BY 4.0: Worldwide Governance Indicators, World Development Indicators and International Debt Statistics.
 
-Built by Sam Williams · [samuelcwilliams.co.uk](https://samuelcwilliams.co.uk)
+Built by Samuel Williams · [samuelcwilliams.co.uk](https://samuelcwilliams.co.uk)
