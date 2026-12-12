@@ -2,7 +2,7 @@
 
 A screening scorecard for four political risk insurance (PRI) perils across emerging and frontier markets, built on public World Bank data.
 
-**Live site:** https://samwilliams2502.github.io/pri-scorecard/
+**Live site:** https://pri.samuelcwilliams.co.uk/ (also reachable at samwilliams2502.github.io/pri-scorecard, which redirects)
 **Methodology:** [methodology.html](methodology.html)
 
 > Screening tool, not a pricing model. Scores indicate relative exposure to each peril from public indicators. They do not represent premium rates, underwriting decisions or investment advice.
