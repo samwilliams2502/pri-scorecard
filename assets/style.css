@@ -99,7 +99,8 @@ p.small, p.muted { font-family: var(--sans); }
    Phones (640px and below): the links open in place under the item. */
 .site-nav .has-sub { position: relative; }
 .nav-toggle {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   margin: 0;
   padding: 0.2rem 0;
   background: none;
@@ -112,7 +113,7 @@ p.small, p.muted { font-family: var(--sans); }
 .nav-toggle:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
 .nav-toggle.current { border-bottom-color: var(--gold); }
 .nav-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.nav-caret { display: inline-block; margin-left: 0.3em; font-size: 0.75em; }
+.nav-caret { display: block; flex: none; width: 12px; height: 12px; margin-left: 0.4em; }
 .has-sub.open .nav-caret { transform: rotate(180deg); }
 .site-nav .nav-sub {
   position: absolute;
