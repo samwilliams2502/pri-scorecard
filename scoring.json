@@ -354,6 +354,23 @@
       }
     }
   ],
+  "structural_gaps": [
+    {
+      "_rule": "If a country's income group is listed and the ONLY missing indicators for the peril are the listed ones, score the peril from its remaining indicators (weights rescaled proportionally) and mark it. Any other gap still gives 'No score'.",
+      "id": "hic-no-ids",
+      "peril": "cf",
+      "indicators": [
+        "tds",
+        "ext"
+      ],
+      "income_groups": [
+        "HIC"
+      ],
+      "label": "Governance-only score",
+      "note": "Debt data not reported by high-income economies; governance-only score.",
+      "marker": "◇"
+    }
+  ],
   "bands": [
     {
       "id": "low",

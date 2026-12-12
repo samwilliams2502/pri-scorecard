@@ -75,8 +75,25 @@
     if (total === 0) return { score: null, reason: "No indicators weighted", parts, coverage: 0 };
     const coverage = covered / total;
     if (covered === 0) return { score: null, reason: "No data", parts, coverage };
-    if (coverage < 1 && !state.allowPartial) return { score: null, reason: "Incomplete data", parts, coverage };
+    if (coverage < 1) {
+      const rule = structuralRule(iso, peril, parts);
+      if (rule) return { score: acc / covered, structural: rule, parts, coverage };
+      if (!state.allowPartial) return { score: null, reason: "Incomplete data", parts, coverage };
+    }
     return { score: acc / covered, partial: coverage < 1, parts, coverage };
+  }
+
+  // A documented structural gap (scoring.json "structural_gaps"): the only missing
+  // indicators are ones a whole class of country does not report.
+  function structuralRule(iso, peril, parts) {
+    const country = state.countries.find((c) => c.iso3 === iso);
+    if (!country) return null;
+    const missing = parts.filter((p) => p.score == null).map((p) => p.key);
+    return (state.config.structural_gaps || []).find((r) =>
+      r.peril === peril.id &&
+      r.income_groups.includes(country.income) &&
+      missing.length > 0 &&
+      missing.every((k) => r.indicators.includes(k))) || null;
   }
 
   function bandIndex(score) {
@@ -227,6 +244,12 @@
     }
     table.append(tbody);
     $("#f-count").textContent = `Showing ${rows.length} of ${state.countries.length} countries`;
+    const cue = $("#detail-cue");
+    if (cue) {
+      const sel = state.countries.find((c) => c.iso3 === state.selected);
+      cue.hidden = !sel;
+      if (sel) cue.querySelector("span").textContent = sel.name;
+    }
   }
 
   function renderCell(row, peril) {
@@ -244,6 +267,7 @@
       `Model score ${fmt(ev.score)} → ${bands[ev.base].label}`,
     ];
     if (ev.partial) tipLines.push(`Partial data: ${Math.round(ev.coverage * 100)}% of weight covered`);
+    if (ev.structural) tipLines.push(`${ev.structural.marker} ${ev.structural.note}`);
     if (ev.overlay) tipLines.push(`Overlay ${ev.overlay.adjustment > 0 ? "+1" : "−1"} → ${band.label}: ${ev.overlay.rationale}`);
 
     return el("td", { class: `cell band-${band.id}`, "data-tip": tipLines.join("\n") },
@@ -251,7 +275,9 @@
         el("span", { class: "band-label" },
           band.label,
           ev.overlay ? el("span", { class: "ov-mark", title: "Analyst overlay applied", text: ev.overlay.adjustment > 0 ? " ▲" : " ▼" }) : null),
-        el("span", { class: "score" }, fmt(ev.score, 0), ev.partial ? el("span", { class: "partial-mark", title: "Partial data", text: " †" }) : null)));
+        el("span", { class: "score" }, fmt(ev.score, 0),
+          ev.partial ? el("span", { class: "partial-mark", title: "Partial data", text: " †" }) : null,
+          ev.structural ? el("span", { class: "partial-mark", title: ev.structural.note, text: ` ${ev.structural.marker}` }) : null)));
   }
 
   // ---------- rendering: drill-down ----------
@@ -259,7 +285,24 @@
     state.selected = iso;
     renderTable();
     renderDetail();
-    $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    const box = $("#detail");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    box.classList.remove("flash");
+    void box.offsetWidth; // restart the animation
+    box.classList.add("flash");
+    $("#detail-title")?.focus({ preventScroll: true });
+  }
+
+  function backToTable() {
+    const iso = state.selected;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("#heatmap-title").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    const row = [...document.querySelectorAll("#heatmap tbody tr.selected")][0];
+    if (row && iso) {
+      row.scrollIntoView({ block: "nearest" });
+      row.querySelector("button.country")?.focus({ preventScroll: true });
+    }
   }
 
   function renderDetail() {
@@ -274,7 +317,9 @@
     const thisYear = new Date().getFullYear();
     const staleAfter = state.config.stale_after_years;
 
-    box.append(el("h2", { id: "detail-title" }, country.name));
+    box.append(el("div", { class: "detail-head" },
+      el("h2", { id: "detail-title", tabindex: "-1" }, country.name),
+      el("a", { href: "#heatmap-title", class: "back-link", onclick: (e) => { e.preventDefault(); backToTable(); } }, "↑ Back to table")));
     const facts = [country.region, country.income_label,
       country.population ? `population ${(country.population / 1e6).toFixed(1)}m` : null].filter(Boolean);
     if (facts.length) box.append(el("p", { class: "muted small facts", text: facts.join(" · ") }));
@@ -303,6 +348,9 @@
           el("span", { text: ev.overlay.rationale }),
           el("span", { class: "muted small", text: ` (${[ev.overlay.author, ev.overlay.date].filter(Boolean).join(", ")})` })));
       }
+      if (ev.structural) {
+        section.append(el("p", { class: "partial-note small" }, `${ev.structural.marker} ${ev.structural.label}: ${ev.structural.note} Weights are rescaled across the indicators that are reported.`));
+      }
       if (ev.partial) {
         section.append(el("p", { class: "partial-note small", text: `† Partial data: scored on ${Math.round(ev.coverage * 100)}% of the weight. Missing indicators are excluded, not filled.` }));
       }
@@ -316,7 +364,11 @@
           el("th", { scope: "col", class: "num", text: "Weight" }))));
       const tb = el("tbody");
       const weights = state.weights[p.id];
-      const wTotal = Object.values(weights).reduce((a, b) => a + b, 0);
+      // When missing indicators are excluded (structural rule or partial mode), show the effective share.
+      const rescaled = ev.score != null && ev.coverage < 1;
+      const wTotal = Object.entries(weights)
+        .filter(([k]) => !rescaled || getValue(country.iso3, k))
+        .reduce((acc, [, w]) => acc + w, 0);
       for (const [key, w] of Object.entries(weights)) {
         const spec = state.config.indicators[key];
         const v = getValue(country.iso3, key);
@@ -326,7 +378,7 @@
           el("td", { class: "num" }, v ? `${fmt(v.value, 2)}${spec.unit ? " " + spec.unit : ""}` : el("span", { class: "gap-text", text: "No data" })),
           el("td", { class: `num${stale ? " stale" : ""}`, title: stale ? `Older than ${staleAfter} years` : null }, v ? `${v.year}${stale ? " ⚠" : ""}` : "—"),
           el("td", { class: "num", text: v ? fmt(indicatorScore(key, v.value), 0) : "—" }),
-          el("td", { class: "num", text: wTotal ? `${Math.round((w / wTotal) * 100)}%` : "0%" })));
+          el("td", { class: "num", text: rescaled && !v ? "—" : wTotal ? `${Math.round((w / wTotal) * 100)}%` : "0%" })));
       }
       tbl.append(tb);
       section.append(el("div", { class: "table-wrap" }, tbl));
@@ -426,6 +478,9 @@
         el("span", { class: `swatch band-${b.id}`, "aria-hidden": "true" }), `${b.label} ${b.min}–${hi}`));
     });
     box.append(el("span", { class: "legend-item" }, el("span", { class: "swatch gap", "aria-hidden": "true" }), "No score"));
+    for (const r of state.config.structural_gaps || []) {
+      box.append(el("span", { class: "legend-item", title: r.note }, el("span", { class: "legend-mark", "aria-hidden": "true", text: r.marker }), r.label));
+    }
   }
 
   // ---------- init ----------
@@ -454,6 +509,7 @@
         el("ul", {}, state.overlayErrors.map((m) => el("li", { text: m }))));
     }
 
+    $("#detail-cue").addEventListener("click", (e) => { e.preventDefault(); if (state.selected) select(state.selected); });
     $("#partial-toggle").addEventListener("change", (e) => { state.allowPartial = e.target.checked; refresh(); });
     $("#reset-weights").addEventListener("click", () => { state.weights = defaultWeights(); renderWeights(); refresh(); });
 

@@ -34,7 +34,8 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 - Each peril score is the weighted average of its indicator scores, banded Low / Medium / High / Severe.
 - There is **no composite score**.
 - Each value uses its latest available year, which is shown in the drill-down. Values older than three years are flagged.
-- **Missing data is never imputed.** By default a peril with any missing indicator shows as a gap. Visitors can opt in to scoring on partial data, which excludes the missing indicator and marks the cell with †.
+- **Structural gaps** are handled by a documented rule in `scoring.json` → `structural_gaps`, not per country. Currently: high-income economies don't report to the World Bank's International Debt Statistics, so when debt service and external debt are the *only* missing contract-frustration indicators for a high-income country, that peril is scored on Government Effectiveness and Control of Corruption alone (weights rescaled) and marked ◇ "Governance-only score".
+- **Missing data is never imputed.** Outside the structural-gap rule, a peril with any missing indicator shows as a gap by default. Visitors can opt in to scoring on partial data, which excludes the missing indicator and marks the cell with †.
 - Visitors can search by country name or ISO code, filter by region, income group or analyst overlay, and sort any peril column (click once for worst first, again for best first, a third time to return to A–Z).
 - Visitors can change indicator weights with sliders. The page says when non-default weights are in use.
 

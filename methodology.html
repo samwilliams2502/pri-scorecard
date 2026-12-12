@@ -65,7 +65,8 @@
     <div class="table-wrap"><table id="cfg-weights"></table></div>
 
     <h2 id="gaps">Missing and stale data</h2>
-    <p class="todo">TODO (Sam): gap policy (shown, never imputed), the optional partial-data mode, and the staleness flag.</p>
+    <p class="todo">TODO (Sam): gap policy (shown, never imputed), the optional partial-data mode, and the staleness flag, and the structural-gap rule below.</p>
+    <p class="small muted" id="cfg-structural"></p>
 
     <h2 id="overlay">Analyst overlay</h2>
     <p class="todo">TODO (Sam): when an overlay is used, the one-band limit, and the rationale requirement.</p>
@@ -104,6 +105,8 @@
         const u = cfg.universe;
         document.getElementById("cfg-universe").textContent =
           `Current rule, read live from scoring.json: World Bank income groups ${u.income_levels.join(", ")}; population at least ${u.min_population.toLocaleString("en-GB")}; data for at least ${Math.round(u.min_indicator_share * 100)}% of indicators; always included: ${u.include.map((c) => c.name).join(", ")}${u.exclude.length ? "; always excluded: " + u.exclude.join(", ") : ""}.`;
+        document.getElementById("cfg-structural").textContent = (cfg.structural_gaps || []).map((r) =>
+          `Structural-gap rule, read live from scoring.json: for ${cfg.perils.find((p) => p.id === r.peril).label}, countries in income group(s) ${r.income_groups.join(", ")} whose only missing indicators are ${r.indicators.map((k) => cfg.indicators[k].label).join(" and ")} are scored on the remaining indicators and marked ${r.marker} (“${r.label}”).`).join(" ");
         fill("cfg-indicators", ["Indicator", "World Bank code", "Good (0)", "Bad (100)"],
           Object.values(cfg.indicators).map((i) => [i.label, i.candidates[0][0], `${i.good} ${i.unit}`.trim(), `${i.bad} ${i.unit}`.trim()]));
         fill("cfg-bands", ["Band", "Score range"],
