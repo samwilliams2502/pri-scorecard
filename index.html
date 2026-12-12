@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261212-6">
+  <link rel="stylesheet" href="assets/style.css?v=20261212-7">
 </head>
 <body>
   <header class="masthead">
@@ -22,8 +22,13 @@
         <ul>
           <li><a href="https://samuelcwilliams.co.uk/">Home</a></li>
           <li><a href="https://samuelcwilliams.co.uk/published">Published work</a></li>
-          <li><a href="https://samuelcwilliams.co.uk/briefs">Weekly series</a></li>
-          <li><a href="https://samuelcwilliams.co.uk/scorecard">Scorecard</a></li>
+          <li class="has-sub">
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-series">Weekly series<span class="nav-caret" aria-hidden="true">▾</span></button>
+            <ul class="nav-sub" id="nav-series" hidden>
+              <li><a href="https://samuelcwilliams.co.uk/briefs">Base Case briefs</a></li>
+              <li><a href="https://samuelcwilliams.co.uk/scorecard">Forecast record</a></li>
+            </ul>
+          </li>
           <li><a href="./" aria-current="page">PRI scorecard</a></li>
           <li><a href="https://samuelcwilliams.co.uk/tools">Tools</a></li>
           <li><a href="https://samuelcwilliams.co.uk/cv">CV &amp; contact</a></li>
@@ -124,5 +129,6 @@
 
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <script src="assets/app.js?v=20261212-4" defer></script>
+  <script src="assets/nav.js?v=20261212-1" defer></script>
 </body>
 </html>
