@@ -1,11 +1,18 @@
 # PRI Peril Scorecard
 
-A screening scorecard for four political risk insurance (PRI) perils across emerging and frontier markets, built on public World Bank data.
+A screening tool that scores about 120 emerging and frontier markets on the four classic political risk insurance (PRI) perils, using public World Bank data. Each peril is scored and banded on its own; there is no composite country score.
 
 **Live site:** https://pri.samuelcwilliams.co.uk/ (also reachable at samwilliams2502.github.io/pri-scorecard, which redirects)
 **Methodology:** [methodology.html](methodology.html)
 
 > Screening tool, not a pricing model. Scores indicate relative exposure to each peril from public indicators. They do not represent premium rates, underwriting decisions or investment advice.
+
+## The four perils
+
+- **CEND**: confiscation, expropriation, nationalisation and deprivation of an investor's assets.
+- **Political violence**: war, civil war, terrorism, strikes, riots and civil commotion.
+- **Currency inconvertibility and transfer restriction**: being unable to convert local currency or move it out of the country.
+- **Contract frustration and sovereign non-payment**: a government or state entity failing to honour a contract or a payment obligation.
 
 ## What it does
 
@@ -59,6 +66,8 @@ Browsers cache `assets/style.css` and `assets/app.js`, so a returning visitor ca
 
 The **Refresh data** workflow runs at 06:00 UTC on 1 January, April, July and October. To run it now: **Actions → Refresh data → Run workflow**.
 
+GitHub pauses scheduled workflows in a public repository after 60 days with no activity. If the repository has been quiet for two months before a refresh date, check the Actions tab and re-enable the workflow if it shows as disabled.
+
 If any indicator cannot be fetched, the script exits without writing, so a failed run never replaces good data with gaps.
 
 To run it locally:
@@ -97,6 +106,12 @@ python -m http.server 8000   # then open http://localhost:8000
 | `date` | Required, `YYYY-MM-DD` |
 
 Invalid entries are ignored and listed in a notice on the page. Duplicate country–peril pairs keep the first entry.
+
+## How it was built
+
+Samuel Williams designed the framework: the choice of perils, the indicators behind each one, the weights, the country inclusion rule, the structural-gap rule and the overlay rules. The bounds and cut-offs are his provisional calls and are set out on the methodology page.
+
+The site and data pipeline were built with AI-assisted tooling (Claude Code), working from that design. Every scoring choice lives in `scoring.json`, so it can be read and challenged without reading the code.
 
 ## Data
 
