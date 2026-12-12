@@ -6,6 +6,8 @@ A screening tool that scores about 120 emerging and frontier markets on the four
 **Methodology:** [methodology.html](methodology.html)
 
 > Screening tool, not a pricing model. Scores indicate relative exposure to each peril from public indicators. They do not represent premium rates, underwriting decisions or investment advice.
+>
+> Country score, not transaction risk. A score describes country-level conditions associated with each peril. The risk of a particular deal also depends on the sector, the investor and its ownership, where the assets are, the government or state entity involved, the policy wording and any guarantees or mitigants.
 
 ## The four perils
 
@@ -18,13 +20,15 @@ A screening tool that scores about 120 emerging and frontier markets on the four
 
 ### Country universe
 
-Rebuilt from World Bank metadata on every data refresh (rule in `scoring.json` → `universe`):
+A **rule-based core with selected strategic additions**, rebuilt from World Bank metadata on every data refresh (rule in `scoring.json` → `universe`):
 
 - every economy the World Bank classifies as **low, lower-middle or upper-middle income** (regional and income aggregates excluded),
 - with a **population of at least 1 million**,
 - and data for **at least 50% of the indicators**;
 - plus everything in `universe.include` (always in, whatever its income group or coverage; this is how high-income emerging markets such as Saudi Arabia are added),
 - minus anything in `universe.exclude`.
+
+Most of the include list (the original 25 markets) already qualifies under the rule. The countries that are in only because of the include list are the selected strategic additions; after the December 2026 refresh these are nine high-income markets: Saudi Arabia, UAE, Qatar, Kuwait, Oman, Bahrain, Chile, Panama and Uruguay (110 rule-based + 9 additions = 119). The page and the methodology page show this split live.
 
 Countries dropped for thin coverage are listed in `data.json` under `dropped_for_coverage`. Display names can be tidied in `universe.display_names`.
 
@@ -40,8 +44,8 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 - Each indicator is scored 0–100 linearly between fixed "good" and "bad" bounds set in `scoring.json`. Scores are **not** rescaled across the country set.
 - Each peril score is the weighted average of its indicator scores, banded Low / Medium / High / Severe.
 - There is **no composite score**.
-- Each value uses its latest available year, which is shown in the drill-down. Values older than three years are flagged.
-- **Structural gaps** are handled by a documented rule in `scoring.json` → `structural_gaps`, not per country. Currently: high-income economies don't report to the World Bank's International Debt Statistics, so when debt service and external debt are the *only* missing contract-frustration indicators for a high-income country, that peril is scored on Government Effectiveness and Control of Corruption alone (weights rescaled) and marked ◇ "Governance-only score".
+- Each value uses its latest available year, which is shown in the drill-down. Values older than three years are flagged. Because each indicator uses its own latest year, one peril score can combine different years; the drill-down states each peril's data years and says when they are mixed (in practice the WGI-only perils are always single-year, while currency inconvertibility often mixes years).
+- **Structural gaps** are handled by a documented rule in `scoring.json` → `structural_gaps`, not per country. Currently: high-income economies don't report to the World Bank's International Debt Statistics, so when debt service and external debt are the *only* missing contract-frustration indicators for a high-income country, that peril is scored on Government Effectiveness and Control of Corruption alone (weights rescaled) and marked ◇ "Governance-only score". These scores use a different indicator set and **are not directly comparable** with full four-indicator scores; the page says so in the legend, under the table, in the tooltip and in the drill-down.
 - **Missing data is never imputed.** Outside the structural-gap rule, a peril with any missing indicator shows as a gap by default. Visitors can opt in to scoring on partial data, which excludes the missing indicator and marks the cell with †.
 - Visitors can search by country name or ISO code, filter by region, income group or analyst overlay, and sort any peril column (click once for worst first, again for best first, a third time to return to A–Z).
 - Visitors can change indicator weights with sliders. The page says when non-default weights are in use.

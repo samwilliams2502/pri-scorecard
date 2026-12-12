@@ -96,6 +96,24 @@
       missing.every((k) => r.indicators.includes(k))) || null;
   }
 
+  // Years of the values behind a peril score (indicators that have data).
+  function perilYears(parts) {
+    const ys = parts.filter((p) => p.value).map((p) => p.value.year);
+    if (!ys.length) return null;
+    const min = Math.min(...ys), max = Math.max(...ys);
+    const stale = new Date().getFullYear() - min > state.config.stale_after_years;
+    return { min, max, mixed: min !== max, stale };
+  }
+  const yearsText = (y) => (y.mixed ? `${y.min}–${y.max}` : String(y.max));
+
+  // Plain statement that a structural-rule score uses a different indicator set.
+  function comparabilityText(rule) {
+    const peril = state.config.perils.find((p) => p.id === rule.peril);
+    const all = Object.keys(peril.weights).length;
+    const used = all - rule.indicators.length;
+    return `Scored on ${used} of ${all} ${peril.label.toLowerCase()} indicators, so not directly comparable with full scores.`;
+  }
+
   function bandIndex(score) {
     const bands = state.config.bands;
     let idx = 0;
@@ -267,7 +285,9 @@
       `Model score ${fmt(ev.score)} → ${bands[ev.base].label}`,
     ];
     if (ev.partial) tipLines.push(`Partial data: ${Math.round(ev.coverage * 100)}% of weight covered`);
-    if (ev.structural) tipLines.push(`${ev.structural.marker} ${ev.structural.note}`);
+    if (ev.structural) tipLines.push(`${ev.structural.marker} ${ev.structural.note} ${comparabilityText(ev.structural)}`);
+    const yrs = perilYears(ev.parts);
+    if (yrs) tipLines.push(`Data years ${yearsText(yrs)}${yrs.mixed ? " (mixed)" : ""}${yrs.stale ? " · includes a value older than " + state.config.stale_after_years + " years" : ""}`);
     if (ev.overlay) tipLines.push(`Overlay ${ev.overlay.adjustment > 0 ? "+1" : "−1"} → ${band.label}: ${ev.overlay.rationale}`);
 
     return el("td", { class: `cell band-${band.id}`, "data-tip": tipLines.join("\n") },
@@ -349,10 +369,20 @@
           el("span", { class: "muted small", text: ` (${[ev.overlay.author, ev.overlay.date].filter(Boolean).join(", ")})` })));
       }
       if (ev.structural) {
-        section.append(el("p", { class: "partial-note small" }, `${ev.structural.marker} ${ev.structural.label}: ${ev.structural.note} Weights are rescaled across the indicators that are reported.`));
+        section.append(el("p", { class: "partial-note small" }, `${ev.structural.marker} ${ev.structural.label}: ${ev.structural.note} Weights are rescaled across the indicators that are reported. `,
+          el("strong", { class: "comparability", text: comparabilityText(ev.structural) })));
       }
       if (ev.partial) {
         section.append(el("p", { class: "partial-note small", text: `† Partial data: scored on ${Math.round(ev.coverage * 100)}% of the weight. Missing indicators are excluded, not filled.` }));
+      }
+
+      const yrs = perilYears(ev.parts);
+      if (yrs) {
+        const msg = yrs.mixed
+          ? `Data years ${yearsText(yrs)}: this score combines indicators from different years, so it may not describe one point in time.`
+          : `Data year ${yrs.max}.`;
+        section.append(el("p", { class: `years-note small muted${yrs.mixed ? " mixed" : ""}` }, msg,
+          yrs.stale ? ` At least one value is older than ${staleAfter} years (⚠ below).` : ""));
       }
 
       const tbl = el("table", { class: "ind-table" },
@@ -466,7 +496,12 @@
     const years = [];
     for (const iso of Object.keys(d.values)) for (const v of Object.values(d.values[iso])) if (v) years.push(v.year);
     const range = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "n/a";
-    $("#data-meta").textContent = `Data refreshed ${d.generated_utc.slice(0, 10)} from the World Bank API. Indicator years range ${range}; each value uses its latest available year.`;
+    const inRule = new Set(state.config.universe.income_levels);
+    const added = state.countries.filter((c) => c.income && !inRule.has(c.income));
+    const universe = added.length
+      ? `${state.countries.length} countries: ${state.countries.length - added.length} from the income, population and data-coverage rule, plus ${added.length} selected strategic addition${added.length > 1 ? "s" : ""} outside it (${added.map((c) => c.name).join(", ")}).`
+      : `${state.countries.length} countries, all from the income, population and data-coverage rule.`;
+    $("#data-meta").textContent = `${universe} Data refreshed ${d.generated_utc.slice(0, 10)} from the World Bank API. Indicator years range ${range}; each value uses its latest available year, so one peril score can combine different years (shown in each drill-down).`;
   }
 
   function renderLegend() {
@@ -478,9 +513,13 @@
         el("span", { class: `swatch band-${b.id}`, "aria-hidden": "true" }), `${b.label} ${b.min}–${hi}`));
     });
     box.append(el("span", { class: "legend-item" }, el("span", { class: "swatch gap", "aria-hidden": "true" }), "No score"));
+    const foot = [];
     for (const r of state.config.structural_gaps || []) {
-      box.append(el("span", { class: "legend-item", title: r.note }, el("span", { class: "legend-mark", "aria-hidden": "true", text: r.marker }), r.label));
+      box.append(el("span", { class: "legend-item", title: `${r.note} ${comparabilityText(r)}` }, el("span", { class: "legend-mark", "aria-hidden": "true", text: r.marker }), r.label));
+      foot.push(`${r.marker} ${r.label}: ${r.note} ${comparabilityText(r)}`);
     }
+    const f = $("#structural-foot");
+    if (f && foot.length) { f.textContent = foot.join(" "); f.hidden = false; }
   }
 
   // ---------- init ----------
