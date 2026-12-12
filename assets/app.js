@@ -1,0 +1,397 @@
+/* PRI peril scorecard: vanilla JS, no build step.
+ * Loads scoring.json (config), data.json (World Bank values) and overlay.json
+ * (analyst overlay), scores each peril 0-100 against fixed bounds, and renders
+ * a heatmap, a per-country drill-down and weight sliders.
+ */
+(() => {
+  "use strict";
+
+  const state = {
+    config: null,
+    data: null,
+    overlays: new Map(), // "ISO|peril" -> overlay
+    overlayErrors: [],
+    weights: {}, // peril -> { indicator: weight }
+    allowPartial: false,
+    sort: { key: "name", dir: 1 },
+    selected: null,
+  };
+
+  // ---------- helpers ----------
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of children.flat()) {
+      if (c == null) continue;
+      node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return node;
+  };
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const fmt = (v, dp = 1) => (v == null ? "—" : Number(v).toFixed(dp));
+
+  async function loadJSON(path, { optional = false } = {}) {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) {
+      if (optional) return null;
+      throw new Error(`${path}: HTTP ${res.status}`);
+    }
+    return res.json();
+  }
+
+  // ---------- scoring ----------
+  function indicatorScore(key, value) {
+    if (value == null) return null;
+    const { good, bad } = state.config.indicators[key];
+    return clamp(((good - value) / (good - bad)) * 100, 0, 100);
+  }
+
+  function getValue(iso, key) {
+    const v = state.data?.values?.[iso]?.[key];
+    return v && v.value != null ? v : null;
+  }
+
+  function perilScore(iso, peril) {
+    const weights = state.weights[peril.id];
+    let total = 0, covered = 0, acc = 0;
+    const parts = [];
+    for (const [key, w] of Object.entries(weights)) {
+      if (w <= 0) continue;
+      total += w;
+      const v = getValue(iso, key);
+      const s = v ? indicatorScore(key, v.value) : null;
+      parts.push({ key, weight: w, value: v, score: s });
+      if (s != null) { covered += w; acc += s * w; }
+    }
+    if (total === 0) return { score: null, reason: "No indicators weighted", parts, coverage: 0 };
+    const coverage = covered / total;
+    if (covered === 0) return { score: null, reason: "No data", parts, coverage };
+    if (coverage < 1 && !state.allowPartial) return { score: null, reason: "Incomplete data", parts, coverage };
+    return { score: acc / covered, partial: coverage < 1, parts, coverage };
+  }
+
+  function bandIndex(score) {
+    const bands = state.config.bands;
+    let idx = 0;
+    bands.forEach((b, i) => { if (score >= b.min) idx = i; });
+    return idx;
+  }
+
+  function evaluate(iso, peril) {
+    const r = perilScore(iso, peril);
+    const ov = state.overlays.get(`${iso}|${peril.id}`) || null;
+    if (r.score == null) return { ...r, base: null, final: null, overlay: ov };
+    const base = bandIndex(r.score);
+    const final = ov ? clamp(base + ov.adjustment, 0, state.config.bands.length - 1) : base;
+    return { ...r, base, final, overlay: ov };
+  }
+
+  // ---------- overlay validation ----------
+  function loadOverlays(json) {
+    const perilIds = new Set(state.config.perils.map((p) => p.id));
+    const isos = new Set(state.config.countries.map((c) => c.iso3));
+    const list = Array.isArray(json?.overlays) ? json.overlays : [];
+    list.forEach((o, i) => {
+      const where = `overlay #${i + 1}`;
+      const problems = [];
+      if (!isos.has(o.country)) problems.push("unknown country");
+      if (!perilIds.has(o.peril)) problems.push("unknown peril");
+      if (o.adjustment !== 1 && o.adjustment !== -1) problems.push("adjustment must be +1 or -1");
+      if (typeof o.rationale !== "string" || !o.rationale.trim()) problems.push("missing rationale");
+      else if (o.rationale.length > 200 || /[\r\n]/.test(o.rationale)) problems.push("rationale must be one line, max 200 characters");
+      if (typeof o.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) problems.push("date must be YYYY-MM-DD");
+      const key = `${o.country}|${o.peril}`;
+      if (!problems.length && state.overlays.has(key)) problems.push("duplicate country-peril pair");
+      if (problems.length) state.overlayErrors.push(`${where} (${o.country ?? "?"}/${o.peril ?? "?"}): ${problems.join("; ")}`);
+      else state.overlays.set(key, { ...o, rationale: o.rationale.trim() });
+    });
+  }
+
+  // ---------- rendering: heatmap ----------
+  function sortedCountries() {
+    const { key, dir } = state.sort;
+    const rows = state.config.countries.map((c) => ({
+      ...c,
+      evals: Object.fromEntries(state.config.perils.map((p) => [p.id, evaluate(c.iso3, p)])),
+    }));
+    rows.sort((a, b) => {
+      if (key === "name") return dir * a.name.localeCompare(b.name);
+      const av = a.evals[key], bv = b.evals[key];
+      // Gaps always sort last, whatever the direction.
+      if (av.final == null && bv.final == null) return a.name.localeCompare(b.name);
+      if (av.final == null) return 1;
+      if (bv.final == null) return -1;
+      return dir * (av.final - bv.final || av.score - bv.score);
+    });
+    return rows;
+  }
+
+  function renderTable() {
+    const table = $("#heatmap");
+    table.replaceChildren();
+    const perils = state.config.perils;
+
+    const headCell = (label, key, sub) => {
+      const active = state.sort.key === key;
+      const ariaSort = active ? (state.sort.dir === 1 ? "ascending" : "descending") : "none";
+      return el("th", { scope: "col", "aria-sort": ariaSort },
+        el("button", {
+          class: "sort", type: "button",
+          onclick: () => {
+            state.sort = active ? { key, dir: -state.sort.dir } : { key, dir: key === "name" ? 1 : -1 };
+            renderTable();
+          },
+        }, label, el("span", { class: "sort-ind", "aria-hidden": "true", text: active ? (state.sort.dir === 1 ? " ↑" : " ↓") : "" })),
+        sub ? el("span", { class: "th-sub", text: sub }) : null);
+    };
+
+    table.append(el("thead", {}, el("tr", {},
+      headCell("Country", "name"),
+      perils.map((p) => headCell(p.label, p.id, p.long)))));
+
+    const tbody = el("tbody");
+    for (const row of sortedCountries()) {
+      const tr = el("tr", { class: state.selected === row.iso3 ? "selected" : null });
+      tr.append(el("th", { scope: "row" },
+        el("button", { class: "country", type: "button", onclick: () => select(row.iso3) }, row.name)));
+      for (const p of perils) tr.append(renderCell(row, p));
+      tbody.append(tr);
+    }
+    table.append(tbody);
+  }
+
+  function renderCell(row, peril) {
+    const ev = row.evals[peril.id];
+    const bands = state.config.bands;
+    if (ev.final == null) {
+      return el("td", { class: "cell gap", "data-tip": `${row.name} · ${peril.label}\n${ev.reason}` },
+        el("button", { type: "button", class: "cell-btn", onclick: () => select(row.iso3) },
+          el("span", { class: "band-label", text: "No score" }),
+          el("span", { class: "score", text: ev.reason })));
+    }
+    const band = bands[ev.final];
+    const tipLines = [
+      `${row.name} · ${peril.label}`,
+      `Model score ${fmt(ev.score)} → ${bands[ev.base].label}`,
+    ];
+    if (ev.partial) tipLines.push(`Partial data: ${Math.round(ev.coverage * 100)}% of weight covered`);
+    if (ev.overlay) tipLines.push(`Overlay ${ev.overlay.adjustment > 0 ? "+1" : "−1"} → ${band.label}: ${ev.overlay.rationale}`);
+
+    return el("td", { class: `cell band-${band.id}`, "data-tip": tipLines.join("\n") },
+      el("button", { type: "button", class: "cell-btn", onclick: () => select(row.iso3) },
+        el("span", { class: "band-label" },
+          band.label,
+          ev.overlay ? el("span", { class: "ov-mark", title: "Analyst overlay applied", text: ev.overlay.adjustment > 0 ? " ▲" : " ▼" }) : null),
+        el("span", { class: "score" }, fmt(ev.score, 0), ev.partial ? el("span", { class: "partial-mark", title: "Partial data", text: " †" }) : null)));
+  }
+
+  // ---------- rendering: drill-down ----------
+  function select(iso) {
+    state.selected = iso;
+    renderTable();
+    renderDetail();
+    $("#detail").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderDetail() {
+    const box = $("#detail");
+    box.replaceChildren();
+    if (!state.selected) {
+      box.append(el("p", { class: "muted", text: "Select a country to see the raw indicators, data years and gaps behind each peril score." }));
+      return;
+    }
+    const country = state.config.countries.find((c) => c.iso3 === state.selected);
+    const bands = state.config.bands;
+    const thisYear = new Date().getFullYear();
+    const staleAfter = state.config.stale_after_years;
+
+    box.append(el("h2", { id: "detail-title" }, country.name));
+
+    for (const p of state.config.perils) {
+      const ev = evaluate(country.iso3, p);
+      const section = el("section", { class: "peril-detail" });
+      const badge = ev.final == null
+        ? el("span", { class: "badge gap", text: `No score: ${ev.reason}` })
+        : el("span", { class: `badge band-${bands[ev.final].id}` }, `${bands[ev.final].label} · ${fmt(ev.score, 0)}`);
+
+      section.append(el("h3", {}, p.label, " ", badge));
+      section.append(el("p", { class: "muted small", text: p.long }));
+
+      if (ev.overlay) {
+        section.append(el("div", { class: "overlay-note" },
+          el("strong", { text: `Analyst overlay ${ev.overlay.adjustment > 0 ? "+1 band" : "−1 band"}: ` }),
+          ev.base === ev.final
+            ? `${bands[ev.base].label} (already at the band limit, no change). `
+            : `${bands[ev.base].label} → ${bands[ev.final].label}. `,
+          el("span", { text: ev.overlay.rationale }),
+          el("span", { class: "muted small", text: ` (${[ev.overlay.author, ev.overlay.date].filter(Boolean).join(", ")})` })));
+      }
+      if (ev.partial) {
+        section.append(el("p", { class: "partial-note small", text: `† Partial data: scored on ${Math.round(ev.coverage * 100)}% of the weight. Missing indicators are excluded, not filled.` }));
+      }
+
+      const tbl = el("table", { class: "ind-table" },
+        el("thead", {}, el("tr", {},
+          el("th", { scope: "col", text: "Indicator" }),
+          el("th", { scope: "col", class: "num", text: "Value" }),
+          el("th", { scope: "col", class: "num", text: "Year" }),
+          el("th", { scope: "col", class: "num", text: "Indicator score" }),
+          el("th", { scope: "col", class: "num", text: "Weight" }))));
+      const tb = el("tbody");
+      const weights = state.weights[p.id];
+      const wTotal = Object.values(weights).reduce((a, b) => a + b, 0);
+      for (const [key, w] of Object.entries(weights)) {
+        const spec = state.config.indicators[key];
+        const v = getValue(country.iso3, key);
+        const stale = v && thisYear - v.year > staleAfter;
+        tb.append(el("tr", { class: v ? null : "missing" },
+          el("td", {}, spec.label, el("span", { class: "muted small code", text: ` ${state.data?.indicators?.[key]?.wb_code ?? spec.candidates[0][0]}` })),
+          el("td", { class: "num" }, v ? `${fmt(v.value, 2)}${spec.unit ? " " + spec.unit : ""}` : el("span", { class: "gap-text", text: "No data" })),
+          el("td", { class: `num${stale ? " stale" : ""}`, title: stale ? `Older than ${staleAfter} years` : null }, v ? `${v.year}${stale ? " ⚠" : ""}` : "—"),
+          el("td", { class: "num", text: v ? fmt(indicatorScore(key, v.value), 0) : "—" }),
+          el("td", { class: "num", text: wTotal ? `${Math.round((w / wTotal) * 100)}%` : "0%" })));
+      }
+      tbl.append(tb);
+      section.append(el("div", { class: "table-wrap" }, tbl));
+      box.append(section);
+    }
+  }
+
+  // ---------- rendering: weight sliders ----------
+  function defaultWeights() {
+    return Object.fromEntries(state.config.perils.map((p) => [p.id, { ...p.weights }]));
+  }
+
+  function renderWeights() {
+    const box = $("#weights");
+    box.replaceChildren();
+    for (const p of state.config.perils) {
+      const fs = el("fieldset", { class: "weight-group" }, el("legend", { text: p.label }));
+      const keys = Object.keys(p.weights);
+      for (const key of keys) {
+        const id = `w-${p.id}-${key}`;
+        const out = el("output", { for: id, class: "w-out" });
+        const input = el("input", {
+          type: "range", id, min: 0, max: 100, step: 5, value: state.weights[p.id][key],
+          oninput: (e) => { state.weights[p.id][key] = Number(e.target.value); refresh(); },
+        });
+        const lbl = state.config.indicators[key].label;
+        fs.append(el("div", { class: "w-row" }, el("label", { for: id, text: lbl }), input, out));
+      }
+      if (keys.length === 1) fs.append(el("p", { class: "muted small", text: "Single indicator: the weight only matters if set to zero." }));
+      box.append(fs);
+    }
+    updateWeightOutputs();
+  }
+
+  function updateWeightOutputs() {
+    for (const p of state.config.perils) {
+      const w = state.weights[p.id];
+      const total = Object.values(w).reduce((a, b) => a + b, 0);
+      for (const key of Object.keys(w)) {
+        const out = $(`output[for="w-${p.id}-${key}"]`);
+        if (out) out.textContent = total ? `${Math.round((w[key] / total) * 100)}%` : "0%";
+      }
+    }
+    const changed = JSON.stringify(state.weights) !== JSON.stringify(defaultWeights());
+    $("#weights-status").textContent = changed ? "Custom weights in use. Scores differ from the published defaults." : "Default weights.";
+    $("#weights-status").classList.toggle("custom", changed);
+  }
+
+  function refresh() {
+    updateWeightOutputs();
+    renderTable();
+    renderDetail();
+  }
+
+  // ---------- tooltip ----------
+  function setupTooltip() {
+    const tip = $("#tooltip");
+    const show = (target, x, y) => {
+      tip.textContent = target.getAttribute("data-tip");
+      tip.hidden = false;
+      const r = tip.getBoundingClientRect();
+      const left = clamp(x + 14, 8, window.innerWidth - r.width - 8);
+      const top = y + 14 + r.height > window.innerHeight ? y - r.height - 10 : y + 14;
+      tip.style.transform = `translate(${left}px, ${top}px)`;
+    };
+    document.addEventListener("pointermove", (e) => {
+      const t = e.target.closest?.("[data-tip]");
+      if (t) show(t, e.clientX, e.clientY); else tip.hidden = true;
+    });
+    document.addEventListener("focusin", (e) => {
+      const t = e.target.closest?.("[data-tip]");
+      if (t) { const r = t.getBoundingClientRect(); show(t, r.left, r.bottom); } else tip.hidden = true;
+    });
+    document.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+  }
+
+  // ---------- notices ----------
+  function notice(kind, ...content) {
+    $("#notices").append(el("div", { class: `notice ${kind}`, role: kind === "error" ? "alert" : "status" }, ...content));
+  }
+
+  function renderMeta() {
+    const d = state.data;
+    if (!d) return;
+    const years = [];
+    for (const iso of Object.keys(d.values)) for (const v of Object.values(d.values[iso])) if (v) years.push(v.year);
+    const range = years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "n/a";
+    $("#data-meta").textContent = `Data refreshed ${d.generated_utc.slice(0, 10)} from the World Bank API. Indicator years range ${range}; each value uses its latest available year.`;
+  }
+
+  function renderLegend() {
+    const box = $("#legend");
+    const bands = state.config.bands;
+    bands.forEach((b, i) => {
+      const hi = i + 1 < bands.length ? bands[i + 1].min : 100;
+      box.append(el("span", { class: "legend-item" },
+        el("span", { class: `swatch band-${b.id}`, "aria-hidden": "true" }), `${b.label} ${b.min}–${hi}`));
+    });
+    box.append(el("span", { class: "legend-item" }, el("span", { class: "swatch gap", "aria-hidden": "true" }), "No score"));
+  }
+
+  // ---------- init ----------
+  async function init() {
+    try {
+      state.config = await loadJSON("scoring.json");
+    } catch (err) {
+      notice("error", `Could not load scoring.json (${err.message}).`);
+      return;
+    }
+    state.weights = defaultWeights();
+
+    const [data, overlay] = await Promise.all([
+      loadJSON("data.json", { optional: true }).catch(() => null),
+      loadJSON("overlay.json", { optional: true }).catch(() => null),
+    ]);
+    state.data = data;
+    if (!data) {
+      notice("warn", "No data yet. data.json is generated by the “Refresh data” GitHub Action; every cell shows as a gap until it has run.");
+    }
+    if (overlay) loadOverlays(overlay);
+    if (state.overlayErrors.length) {
+      notice("warn", el("strong", { text: "Some overlay entries were ignored: " }),
+        el("ul", {}, state.overlayErrors.map((m) => el("li", { text: m }))));
+    }
+
+    $("#partial-toggle").addEventListener("change", (e) => { state.allowPartial = e.target.checked; refresh(); });
+    $("#reset-weights").addEventListener("click", () => { state.weights = defaultWeights(); renderWeights(); refresh(); });
+
+    renderLegend();
+    renderMeta();
+    renderWeights();
+    renderTable();
+    renderDetail();
+    setupTooltip();
+  }
+
+  init();
+})();
