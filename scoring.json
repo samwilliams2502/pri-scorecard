@@ -109,6 +109,38 @@
       {
         "iso3": "IRQ",
         "name": "Iraq"
+      },
+      {
+        "iso3": "ARE",
+        "name": "United Arab Emirates"
+      },
+      {
+        "iso3": "QAT",
+        "name": "Qatar"
+      },
+      {
+        "iso3": "KWT",
+        "name": "Kuwait"
+      },
+      {
+        "iso3": "OMN",
+        "name": "Oman"
+      },
+      {
+        "iso3": "BHR",
+        "name": "Bahrain"
+      },
+      {
+        "iso3": "CHL",
+        "name": "Chile"
+      },
+      {
+        "iso3": "PAN",
+        "name": "Panama"
+      },
+      {
+        "iso3": "URY",
+        "name": "Uruguay"
       }
     ],
     "exclude": [],

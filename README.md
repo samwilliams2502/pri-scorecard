@@ -35,7 +35,7 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 - There is **no composite score**.
 - Each value uses its latest available year, which is shown in the drill-down. Values older than three years are flagged.
 - **Missing data is never imputed.** By default a peril with any missing indicator shows as a gap. Visitors can opt in to scoring on partial data, which excludes the missing indicator and marks the cell with †.
-- Visitors can search by country name or ISO code, filter by region, income group or analyst overlay, and sort any peril column.
+- Visitors can search by country name or ISO code, filter by region, income group or analyst overlay, and sort any peril column (click once for worst first, again for best first, a third time to return to A–Z).
 - Visitors can change indicator weights with sliders. The page says when non-default weights are in use.
 
 ## Files

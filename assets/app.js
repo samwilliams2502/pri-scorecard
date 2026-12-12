@@ -15,7 +15,7 @@
     allowPartial: false,
     countries: [], // from data.json, or the always-include list before the first refresh
     filter: { q: "", region: "", income: "", overlayOnly: false },
-    sort: { key: "name", dir: 1 },
+    sort: { key: "name", dir: 1, step: 0 },
     selected: null,
   };
 
@@ -184,18 +184,27 @@
     table.replaceChildren();
     const perils = state.config.perils;
 
+    // Sorting cycles per column: first direction -> reversed -> back to A-Z by country.
+    // Peril columns start worst-first; the country column just toggles A-Z / Z-A.
+    const DEFAULT_SORT = { key: "name", dir: 1, step: 0 };
+    const nextSort = (key) => {
+      const cur = state.sort;
+      if (key === "name") return cur.key === "name" ? { key, dir: -cur.dir, step: 0 } : { ...DEFAULT_SORT };
+      if (cur.key !== key) return { key, dir: -1, step: 1 };
+      return cur.step === 1 ? { key, dir: 1, step: 2 } : { ...DEFAULT_SORT };
+    };
     const headCell = (label, key, sub) => {
       const active = state.sort.key === key;
       const ariaSort = active ? (state.sort.dir === 1 ? "ascending" : "descending") : "none";
-      return el("th", { scope: "col", "aria-sort": ariaSort },
+      return el("th", { scope: "col", "aria-sort": ariaSort, class: "sortable" },
         el("button", {
           class: "sort", type: "button",
-          onclick: () => {
-            state.sort = active ? { key, dir: -state.sort.dir } : { key, dir: key === "name" ? 1 : -1 };
-            renderTable();
-          },
-        }, label, el("span", { class: "sort-ind", "aria-hidden": "true", text: active ? (state.sort.dir === 1 ? " ↑" : " ↓") : "" })),
-        sub ? el("span", { class: "th-sub", text: sub }) : null);
+          title: key === "name" ? "Sort by country" : "Sort: worst first, then best first, then back to A–Z",
+          onclick: () => { state.sort = nextSort(key); renderTable(); },
+        },
+          el("span", { class: "th-label" }, label,
+            el("span", { class: "sort-ind", "aria-hidden": "true", text: active ? (state.sort.dir === 1 ? " ↑" : " ↓") : "" })),
+          sub ? el("span", { class: "th-sub", text: sub }) : null));
     };
 
     table.append(el("thead", {}, el("tr", {},
