@@ -60,7 +60,8 @@ Countries dropped for thin coverage are listed in `data.json` under `dropped_for
 | `fetch_data.py` | Pulls indicators from the World Bank API and writes `data.json` (standard library only, no API key) |
 | `data.json` | Generated. Do not edit by hand |
 | `overlay.json` | Analyst overlay (see below) |
-| `.github/workflows/refresh-data.yml` | Runs `fetch_data.py` quarterly and on demand, and commits `data.json` |
+| `.github/workflows/refresh-data.yml` | Runs `fetch_data.py` quarterly and on demand, rebuilds the preview image, and commits `data.json` and `assets/og-card.png` |
+| `make_og_card.py`, `og/card.html` | Build the 1200×630 link preview image (`assets/og-card.png`) from the live heatmap in headless Chrome. Run `python make_og_card.py` to rebuild it by hand |
 
 ## Updating CSS or JS
 

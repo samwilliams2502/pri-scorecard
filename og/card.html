@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Link preview card (build page)</title>
+<!--
+  Build page for assets/og-card.png, the 1200x630 link preview image.
+  It loads the real heatmap (../index.html) in a hidden frame, so the bands
+  and scores always match the live site, then draws the card.
+  make_og_card.py screenshots it; the Refresh data workflow runs that after
+  every data refresh. Not linked from the site.
+-->
+<style>
+@font-face { font-family: S; src: url(../fonts/source-serif-4-latin-wght-normal.woff2); font-weight: 200 900; }
+@font-face { font-family: I; src: url(../fonts/inter-latin-wght-normal.woff2); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { display: flex; background: #f2efe7; font-family: I; position: relative; }
+iframe { position: absolute; left: -5000px; top: 0; width: 1200px; height: 900px; border: 0; }
+.l { width: 440px; background: #14213d; color: #fff; padding: 78px 44px 0 60px; }
+.k { font-size: 17px; letter-spacing: .08em; text-transform: uppercase; color: #c9a75a; font-weight: 600; }
+h1 { font-family: S; font-weight: 600; font-size: 60px; line-height: 1.05; margin-top: 26px; }
+.rule { width: 100px; height: 3px; background: #a8823a; margin: 34px 0 30px; }
+.s { font-family: S; font-size: 24px; line-height: 1.4; color: #e8e6e0; }
+.u { position: absolute; left: 60px; bottom: 46px; font-size: 18px; color: rgba(255,255,255,.75); letter-spacing: .01em; }
+.r { flex: 1; padding: 58px 40px 0 32px; }
+table { border-collapse: separate; border-spacing: 5px; width: 100%; font-variant-numeric: tabular-nums; }
+th { font-size: 15px; font-weight: 600; color: #1e2430; text-align: left; padding: 0 10px 6px; vertical-align: bottom; line-height: 1.2; }
+td.n { font-family: S; font-size: 20px; color: #1e2430; padding-right: 6px; white-space: nowrap; }
+td.c { height: 56px; width: 150px; padding: 0 11px; font-size: 16px; font-weight: 600; border-radius: 2px; white-space: nowrap; }
+td.c span { float: right; font-weight: 500; }
+.low { background: #a3d993; color: #1e2430; box-shadow: inset 0 0 0 1px rgba(30,36,48,.18); }
+.medium { background: #e39a34; color: #1e2430; }
+.high { background: #c8432a; color: #fff; }
+.severe { background: #741212; color: #fff; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #a8823a; }
+</style>
+</head>
+<body>
+<div class="l">
+  <p class="k">Political risk insurance</p>
+  <h1>PRI Peril Scorecard</h1>
+  <div class="rule"></div>
+  <p class="s">Four perils screened across <span id="total">over 100</span> emerging and frontier markets, from public World Bank data.</p>
+  <p class="u">pri.samuelcwilliams.co.uk</p>
+</div>
+<div class="r">
+  <table>
+    <thead><tr><th></th><th>CEND</th><th>Political violence</th><th>Currency</th><th>Contract frustration</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<div class="bar"></div>
+<iframe id="src" src="../index.html" aria-hidden="true" tabindex="-1"></iframe>
+<script>
+(function () {
+  var ROWS = 7;
+  var BANDS = ["low", "medium", "high", "severe"];
+  var tries = 0;
+
+  function read() {
+    var doc;
+    try { doc = document.getElementById("src").contentDocument; } catch (e) { doc = null; }
+    var trs = doc ? doc.querySelectorAll("#heatmap tbody tr") : [];
+    if (!trs.length) {
+      if (++tries < 200) return setTimeout(read, 100);
+      document.title = "og-card: FAILED";
+      return;
+    }
+    var rows = Array.prototype.map.call(trs, function (tr) {
+      var name = (tr.cells[0].innerText || "").split("\n")[0].trim();
+      var cells = Array.prototype.slice.call(tr.cells, 1, 5).map(function (td) {
+        var band = BANDS.filter(function (b) { return td.classList.contains("band-" + b); })[0] || null;
+        var s = td.querySelector(".score");
+        return { band: band, score: s ? s.textContent.trim() : "" };
+      });
+      return { name: name, cells: cells };
+    });
+    document.getElementById("total").textContent = rows.length;
+    var pick = rows
+      .filter(function (r) { return r.cells.length === 4 && r.cells.every(function (c) { return c.band && /^\d+$/.test(c.score); }); })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, "en"); })
+      .slice(0, ROWS);
+    var body = document.getElementById("rows");
+    pick.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var n = document.createElement("td");
+      n.className = "n";
+      n.textContent = r.name;
+      tr.appendChild(n);
+      r.cells.forEach(function (c) {
+        var td = document.createElement("td");
+        td.className = "c " + c.band;
+        td.textContent = c.band.charAt(0).toUpperCase() + c.band.slice(1);
+        var sp = document.createElement("span");
+        sp.textContent = c.score;
+        td.appendChild(sp);
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    document.getElementById("src").remove();
+    document.title = (pick.length === ROWS && rows.length >= 50) ? "og-card: ready" : "og-card: FAILED";
+  }
+  document.getElementById("src").addEventListener("load", function () { setTimeout(read, 50); });
+})();
+</script>
+</body>
+</html>
