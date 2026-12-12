@@ -65,7 +65,9 @@ body {
   color: var(--text);
   background: var(--bg);
 }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+/* One page frame for every page, matching samuelcwilliams.co.uk: 1360px wide,
+   1.5rem side padding (1.25rem on phones), so the header lines up with the content. */
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 1.5rem; }
 a { color: var(--link); text-decoration-color: var(--link-line); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--gold); }
 h1, h2, h3 { line-height: 1.2; color: var(--navy); font-family: var(--serif); font-weight: 600; }
@@ -77,11 +79,11 @@ h3 { font-size: 1.05rem; margin: 0 0 0.25em; display: flex; flex-wrap: wrap; ali
 p.small, p.muted { font-family: var(--sans); }
 
 /* Header band: copied from samuelcwilliams.co.uk (css/style.css) so the two
-   sites match exactly: same 960px container, sizes, spacing and wrapping.
+   sites match exactly: same 1360px frame, sizes, spacing and wrapping.
    If the main site's header changes, change this block to match. */
 .masthead { background: var(--navy); border-bottom: 2px solid var(--gold); color: #fff; line-height: 1.65; }
 .masthead-inner {
-  max-width: 960px; margin: 0 auto; padding: 1.5rem 1.5rem 1.4rem;
+  max-width: 1360px; margin: 0 auto; padding: 1.5rem 1.5rem 1.4rem;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
 }
 .masthead .site-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: #fff; text-decoration: none; }
@@ -94,6 +96,7 @@ p.small, p.muted { font-family: var(--sans); }
 .site-nav a:focus-visible, .masthead .site-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 640px) {
   .masthead-inner { padding: 1.25rem 1.25rem 1.1rem; }
+  .wrap { padding: 0 1.25rem; }
   .site-nav ul { gap: 0.3rem 1.1rem; }
 }
 .page-intro { padding: 40px 0 8px; }
@@ -197,6 +200,9 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 
 /* methodology page */
 .prose { max-width: 760px; }
+/* methodology: the page frame is full width, the text keeps a reading measure */
+.wrap.prose { max-width: 1360px; }
+.wrap.prose > * { max-width: 760px; }
 .prose h2 { margin: 2em 0 0.5em; }
 .prose h3 { margin: 1.5em 0 0.4em; }
 .todo { font-family: var(--sans); border: 1px dashed var(--warn-border); background: var(--warn-bg); padding: 8px 12px; border-radius: var(--radius); font-size: 0.9rem; }
