@@ -393,5 +393,9 @@
       "min": 75
     }
   ],
-  "stale_after_years": 3
+  "stale_after_years": 3,
+  "borderline": {
+    "_about": "Display only, does not change any score. A cell is marked borderline when its model score is within 'margin' points of a band cut-off (the 'min' of every band except the first).",
+    "margin": 2
+  }
 }
