@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRI Peril Scorecard · Sam Williams</title>
+  <meta name="description" content="A screening scorecard for four political risk insurance perils across 25 emerging markets, built on World Bank data.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Political risk insurance · peril screening</p>
+      <h1>PRI Peril Scorecard</h1>
+      <p class="lede">Four political risk insurance perils, scored 0–100 against fixed thresholds for 25 emerging markets using public World Bank data. There is no composite score: each peril stands on its own.</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./" aria-current="page">Scorecard</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="https://github.com/samwilliams2502/pri-scorecard">Source on GitHub</a>
+        <a href="https://samuelcwilliams.co.uk">samuelcwilliams.co.uk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="disclaimer" role="note">
+      <strong>Screening tool, not a pricing model.</strong>
+      Scores indicate relative exposure to each peril from public indicators. They do not represent premium rates, underwriting decisions or investment advice.
+    </div>
+
+    <div id="notices"></div>
+
+    <section aria-labelledby="heatmap-title">
+      <div class="section-head">
+        <h2 id="heatmap-title">Heatmap</h2>
+        <div class="legend" id="legend" aria-label="Band legend"></div>
+      </div>
+      <p class="muted small" id="data-meta"></p>
+      <div class="controls-inline">
+        <label class="toggle">
+          <input type="checkbox" id="partial-toggle">
+          Score perils with partial data <span class="muted">(marked †; missing indicators are excluded, never filled)</span>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="heatmap" class="heatmap"></table>
+      </div>
+      <p class="muted small">Select a country or cell for the drill-down. ▲/▼ marks an analyst overlay that moves the band by one step; the model score is shown unchanged. Click a column header to sort.</p>
+    </section>
+
+    <div class="two-col">
+      <section id="detail" class="panel" aria-live="polite"></section>
+
+      <section class="panel" aria-labelledby="weights-title">
+        <div class="section-head">
+          <h2 id="weights-title">Indicator weights</h2>
+          <button type="button" id="reset-weights" class="btn">Reset</button>
+        </div>
+        <p class="small" id="weights-status" role="status"></p>
+        <div id="weights"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap small muted">
+      <p>Data: World Bank Open Data (Worldwide Governance Indicators, World Development Indicators, International Debt Statistics), CC BY 4.0. Built by Sam Williams.</p>
+    </div>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

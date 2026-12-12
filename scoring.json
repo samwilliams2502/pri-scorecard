@@ -1,0 +1,59 @@
+{
+  "_about": "Single source of truth for countries, indicators, scoring bounds, default weights and bands. Read by fetch_data.py (indicator codes, countries) and by assets/app.js (everything else). All bounds and cut-offs are provisional and are set out in methodology.html.",
+  "countries": [
+    { "iso3": "TUR", "name": "Turkey" },
+    { "iso3": "EGY", "name": "Egypt" },
+    { "iso3": "NGA", "name": "Nigeria" },
+    { "iso3": "KEN", "name": "Kenya" },
+    { "iso3": "GHA", "name": "Ghana" },
+    { "iso3": "ZAF", "name": "South Africa" },
+    { "iso3": "AGO", "name": "Angola" },
+    { "iso3": "MOZ", "name": "Mozambique" },
+    { "iso3": "ETH", "name": "Ethiopia" },
+    { "iso3": "CIV", "name": "Côte d'Ivoire" },
+    { "iso3": "ARG", "name": "Argentina" },
+    { "iso3": "BRA", "name": "Brazil" },
+    { "iso3": "MEX", "name": "Mexico" },
+    { "iso3": "COL", "name": "Colombia" },
+    { "iso3": "ECU", "name": "Ecuador" },
+    { "iso3": "PAK", "name": "Pakistan" },
+    { "iso3": "BGD", "name": "Bangladesh" },
+    { "iso3": "LKA", "name": "Sri Lanka" },
+    { "iso3": "IDN", "name": "Indonesia" },
+    { "iso3": "VNM", "name": "Vietnam" },
+    { "iso3": "PHL", "name": "Philippines" },
+    { "iso3": "KAZ", "name": "Kazakhstan" },
+    { "iso3": "UKR", "name": "Ukraine" },
+    { "iso3": "SAU", "name": "Saudi Arabia" },
+    { "iso3": "IRQ", "name": "Iraq" }
+  ],
+
+  "indicators": {
+    "rl":  { "label": "Rule of Law (WGI estimate)",                         "unit": "",        "candidates": [["GOV_WGI_RL.EST", 3], ["RL.EST", 3]], "good": 2.5,  "bad": -2.5 },
+    "rq":  { "label": "Regulatory Quality (WGI estimate)",                  "unit": "",        "candidates": [["GOV_WGI_RQ.EST", 3], ["RQ.EST", 3]], "good": 2.5,  "bad": -2.5 },
+    "pv":  { "label": "Political Stability / Absence of Violence (WGI)",    "unit": "",        "candidates": [["GOV_WGI_PV.EST", 3], ["PV.EST", 3]], "good": 2.5,  "bad": -2.5 },
+    "ge":  { "label": "Government Effectiveness (WGI estimate)",            "unit": "",        "candidates": [["GOV_WGI_GE.EST", 3], ["GE.EST", 3]], "good": 2.5,  "bad": -2.5 },
+    "cc":  { "label": "Control of Corruption (WGI estimate)",               "unit": "",        "candidates": [["GOV_WGI_CC.EST", 3], ["CC.EST", 3]], "good": 2.5,  "bad": -2.5 },
+    "res": { "label": "Total reserves in months of imports",                "unit": "months",  "candidates": [["FI.RES.TOTL.MO", 2]],     "good": 12,   "bad": 1 },
+    "inf": { "label": "Inflation, consumer prices (annual %)",              "unit": "%",       "candidates": [["FP.CPI.TOTL.ZG", 2]],     "good": 2,    "bad": 50 },
+    "ca":  { "label": "Current account balance (% of GDP)",                 "unit": "% GDP",   "candidates": [["BN.CAB.XOKA.GD.ZS", 2]],  "good": 5,    "bad": -10 },
+    "tds": { "label": "Total debt service (% of exports of goods, services and primary income)", "unit": "% exports", "candidates": [["DT.TDS.DECT.EX.ZS", 2]], "good": 5, "bad": 40 },
+    "ext": { "label": "External debt stocks (% of GNI)",                    "unit": "% GNI",   "candidates": [["DT.DOD.DECT.GN.ZS", 2]],  "good": 20,   "bad": 100 }
+  },
+
+  "perils": [
+    { "id": "cend", "label": "CEND",                         "long": "Confiscation, expropriation, nationalisation and deprivation", "weights": { "rl": 60, "rq": 40 } },
+    { "id": "pv",   "label": "Political violence",           "long": "War, civil war, terrorism, strikes, riots and civil commotion", "weights": { "pv": 100 } },
+    { "id": "ccy",  "label": "Currency inconvertibility",    "long": "Currency inconvertibility and transfer restriction",            "weights": { "res": 40, "inf": 35, "ca": 25 } },
+    { "id": "cf",   "label": "Contract frustration",         "long": "Contract frustration and sovereign non-payment",                "weights": { "tds": 30, "ext": 25, "ge": 25, "cc": 20 } }
+  ],
+
+  "bands": [
+    { "id": "low",    "label": "Low",    "min": 0 },
+    { "id": "medium", "label": "Medium", "min": 25 },
+    { "id": "high",   "label": "High",   "min": 50 },
+    { "id": "severe", "label": "Severe", "min": 75 }
+  ],
+
+  "stale_after_years": 3
+}

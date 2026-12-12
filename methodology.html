@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · PRI Peril Scorecard</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Political risk insurance · peril screening</p>
+      <h1>Methodology</h1>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./">Scorecard</a>
+        <a href="methodology.html" aria-current="page">Methodology</a>
+        <a href="https://github.com/samwilliams2502/pri-scorecard">Source on GitHub</a>
+        <a href="https://samuelcwilliams.co.uk">samuelcwilliams.co.uk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <h2 id="purpose">Purpose and scope</h2>
+    <p class="todo">TODO (Sam): what the scorecard is for, who it is for, and what it is not (screening, not pricing).</p>
+
+    <h2 id="countries">Country selection</h2>
+    <p class="todo">TODO (Sam): why these 25 markets; why Venezuela and Russia are excluded; note that Ukraine and Iraq lean heavily on the overlay.</p>
+
+    <h2 id="perils">Perils</h2>
+    <p class="todo">TODO (Sam): how the four perils map to standard PRI cover, and why there is no composite score.</p>
+
+    <h3 id="peril-cend">Confiscation, expropriation, nationalisation and deprivation (CEND)</h3>
+    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
+
+    <h3 id="peril-pv">Political violence</h3>
+    <p class="todo">TODO (Sam): indicator choice; any plans for event data in a later version.</p>
+
+    <h3 id="peril-ccy">Currency inconvertibility and transfer restriction</h3>
+    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
+
+    <h3 id="peril-cf">Contract frustration and sovereign non-payment</h3>
+    <p class="todo">TODO (Sam): indicator choice and weighting rationale.</p>
+
+    <h2 id="scoring">Scoring</h2>
+    <p class="todo">TODO (Sam): why fixed thresholds rather than peer-relative scaling, and how the bounds below were chosen.</p>
+    <p class="small muted">Current configuration, read live from <code>scoring.json</code>. Each indicator is scored linearly between its “good” bound (0) and “bad” bound (100), clamped at both ends.</p>
+    <div class="table-wrap"><table id="cfg-indicators"></table></div>
+
+    <h3 id="bands">Bands</h3>
+    <p class="todo">TODO (Sam): band cut-offs and what each band means in practice.</p>
+    <div class="table-wrap"><table id="cfg-bands"></table></div>
+
+    <h3 id="weights">Default weights</h3>
+    <div class="table-wrap"><table id="cfg-weights"></table></div>
+
+    <h2 id="gaps">Missing and stale data</h2>
+    <p class="todo">TODO (Sam): gap policy (shown, never imputed), the optional partial-data mode, and the staleness flag.</p>
+
+    <h2 id="overlay">Analyst overlay</h2>
+    <p class="todo">TODO (Sam): when an overlay is used, the one-band limit, and the rationale requirement.</p>
+
+    <h2 id="limitations">Limitations</h2>
+    <p class="todo">TODO (Sam).</p>
+
+    <h2 id="sources">Data sources</h2>
+    <p class="todo">TODO (Sam): source descriptions and citations.</p>
+    <ul class="small">
+      <li>World Bank, Worldwide Governance Indicators</li>
+      <li>World Bank, World Development Indicators</li>
+      <li>World Bank, International Debt Statistics</li>
+    </ul>
+
+    <h2 id="changelog">Changelog</h2>
+    <p class="todo">TODO (Sam).</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap small muted"><p>Screening tool, not a pricing model. Built by Sam Williams.</p></div>
+  </footer>
+
+  <script>
+    (async () => {
+      try {
+        const cfg = await (await fetch("scoring.json", { cache: "no-cache" })).json();
+        const mk = (tag, text) => { const n = document.createElement(tag); n.textContent = text; return n; };
+        const fill = (id, head, rows) => {
+          const t = document.getElementById(id);
+          const tr = document.createElement("tr");
+          head.forEach((h) => tr.append(mk("th", h)));
+          t.append(tr);
+          rows.forEach((r) => { const row = document.createElement("tr"); r.forEach((c) => row.append(mk("td", c))); t.append(row); });
+        };
+        fill("cfg-indicators", ["Indicator", "World Bank code", "Good (0)", "Bad (100)"],
+          Object.values(cfg.indicators).map((i) => [i.label, i.candidates[0][0], `${i.good} ${i.unit}`.trim(), `${i.bad} ${i.unit}`.trim()]));
+        fill("cfg-bands", ["Band", "Score range"],
+          cfg.bands.map((b, i) => [b.label, `${b.min}–${i + 1 < cfg.bands.length ? cfg.bands[i + 1].min : 100}`]));
+        fill("cfg-weights", ["Peril", "Indicator", "Weight"],
+          cfg.perils.flatMap((p) => Object.entries(p.weights).map(([k, w]) => [p.label, cfg.indicators[k].label, String(w)])));
+      } catch (e) { /* tables stay empty if scoring.json cannot load */ }
+    })();
+  </script>
+</body>
+</html>
