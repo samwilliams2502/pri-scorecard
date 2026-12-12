@@ -1,5 +1,27 @@
 /* PRI Peril Scorecard */
 /* Palette and type follow samuelcwilliams.co.uk */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #f2efe7;
@@ -54,16 +76,26 @@ h3 { font-size: 1.05rem; margin: 0 0 0.25em; display: flex; flex-wrap: wrap; ali
 .small { font-size: 0.82rem; }
 p.small, p.muted { font-family: var(--sans); }
 
-/* header / footer (mirrors the portfolio site) */
-.site-header { background: var(--navy); color: #fff; border-bottom: 2px solid var(--gold); }
-.header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-top: 18px; padding-bottom: 18px; }
-.brand { color: #fff; text-decoration: none; display: flex; flex-direction: column; }
-.brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; line-height: 1.2; }
-.brand-sub { font-family: var(--sans); font-size: 0.72rem; color: rgba(255,255,255,0.78); letter-spacing: 0.01em; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--sans); font-size: 0.78rem; font-weight: 500; }
-.site-nav a { color: #fff; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.site-nav a:hover { border-bottom-color: rgba(168,130,58,0.6); }
+/* Header band: copied from samuelcwilliams.co.uk (css/style.css) so the two
+   sites match exactly: same 960px container, sizes, spacing and wrapping.
+   If the main site's header changes, change this block to match. */
+.masthead { background: var(--navy); border-bottom: 2px solid var(--gold); color: #fff; line-height: 1.65; }
+.masthead-inner {
+  max-width: 960px; margin: 0 auto; padding: 1.5rem 1.5rem 1.4rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+}
+.masthead .site-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; line-height: 1.2; color: #fff; text-decoration: none; }
+.masthead .site-name:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.site-subtitle { margin: 0.2rem 0 0; font-family: var(--sans); font-size: 0.8rem; line-height: 1.65; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.78); }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 0.85rem; font-weight: 500; line-height: 1.65; }
+.site-nav a { display: inline-block; padding: 0.2rem 0; color: #fff; text-decoration: none; border-bottom: 2px solid transparent; }
+.site-nav a:hover { border-bottom-color: rgba(255, 255, 255, 0.6); }
 .site-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
+.site-nav a:focus-visible, .masthead .site-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .masthead-inner { padding: 1.25rem 1.25rem 1.1rem; }
+  .site-nav ul { gap: 0.3rem 1.1rem; }
+}
 .page-intro { padding: 40px 0 8px; }
 .kicker { font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; font-weight: 600; color: var(--gold); margin: 0; }
 .lede { max-width: 66ch; color: var(--text); margin: 0 0 24px; }
