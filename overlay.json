@@ -2,7 +2,7 @@
   "_schema": {
     "about": "Analyst overlay. Each entry moves one peril for one country up or down by exactly one band from the model band. The model score itself is never changed; the overlay is shown alongside it.",
     "fields": {
-      "country": "ISO3 code from scoring.json, e.g. \"UKR\"",
+      "country": "ISO3 code of a country in the current universe (see data.json countries), e.g. \"UKR\"",
       "peril": "One of: \"cend\", \"pv\", \"ccy\", \"cf\"",
       "adjustment": "+1 (one band worse) or -1 (one band better). Any other value is rejected.",
       "rationale": "Required. One line, 200 characters max, no line breaks.",

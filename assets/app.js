@@ -13,6 +13,8 @@
     overlayErrors: [],
     weights: {}, // peril -> { indicator: weight }
     allowPartial: false,
+    countries: [], // from data.json, or the always-include list before the first refresh
+    filter: { q: "", region: "", income: "", overlayOnly: false },
     sort: { key: "name", dir: 1 },
     selected: null,
   };
@@ -96,12 +98,12 @@
   // ---------- overlay validation ----------
   function loadOverlays(json) {
     const perilIds = new Set(state.config.perils.map((p) => p.id));
-    const isos = new Set(state.config.countries.map((c) => c.iso3));
+    const isos = new Set(state.countries.map((c) => c.iso3));
     const list = Array.isArray(json?.overlays) ? json.overlays : [];
     list.forEach((o, i) => {
       const where = `overlay #${i + 1}`;
       const problems = [];
-      if (!isos.has(o.country)) problems.push("unknown country");
+      if (!isos.has(o.country)) problems.push("country not in the current universe");
       if (!perilIds.has(o.peril)) problems.push("unknown peril");
       if (o.adjustment !== 1 && o.adjustment !== -1) problems.push("adjustment must be +1 or -1");
       if (typeof o.rationale !== "string" || !o.rationale.trim()) problems.push("missing rationale");
@@ -114,10 +116,54 @@
     });
   }
 
+  // ---------- filtering ----------
+  const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  function overlayCount(iso) {
+    return state.config.perils.filter((p) => state.overlays.has(`${iso}|${p.id}`)).length;
+  }
+
+  function filteredCountries() {
+    const { q, region, income, overlayOnly } = state.filter;
+    const nq = norm(q.trim());
+    return state.countries.filter((c) =>
+      (!nq || norm(c.name).includes(nq) || c.iso3.toLowerCase() === nq) &&
+      (!region || c.region === region) &&
+      (!income || c.income === income) &&
+      (!overlayOnly || overlayCount(c.iso3) > 0));
+  }
+
+  function setupFilters() {
+    const uniq = (key, label) => {
+      const m = new Map();
+      for (const c of state.countries) if (c[key]) m.set(c[key], c[label] || c[key]);
+      return [...m.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    };
+    const fill = (sel, entries) => { for (const [v, t] of entries) sel.append(el("option", { value: v, text: t })); };
+    const regionSel = $("#f-region"), incomeSel = $("#f-income");
+    fill(regionSel, uniq("region", "region"));
+    const order = ["LIC", "LMC", "UMC", "HIC"];
+    fill(incomeSel, uniq("income", "income_label").sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])));
+    regionSel.disabled = regionSel.options.length <= 1;
+    incomeSel.disabled = incomeSel.options.length <= 1;
+
+    $("#f-search").addEventListener("input", (e) => { state.filter.q = e.target.value; renderTable(); });
+    regionSel.addEventListener("change", (e) => { state.filter.region = e.target.value; renderTable(); });
+    incomeSel.addEventListener("change", (e) => { state.filter.income = e.target.value; renderTable(); });
+    $("#f-overlay").addEventListener("change", (e) => { state.filter.overlayOnly = e.target.checked; renderTable(); });
+    $("#f-clear").addEventListener("click", () => {
+      state.filter = { q: "", region: "", income: "", overlayOnly: false };
+      $("#f-search").value = ""; regionSel.value = ""; incomeSel.value = ""; $("#f-overlay").checked = false;
+      renderTable();
+    });
+    const nOv = new Set([...state.overlays.keys()].map((k) => k.split("|")[0])).size;
+    $("#f-overlay-count").textContent = `(${nOv})`;
+  }
+
   // ---------- rendering: heatmap ----------
   function sortedCountries() {
     const { key, dir } = state.sort;
-    const rows = state.config.countries.map((c) => ({
+    const rows = filteredCountries().map((c) => ({
       ...c,
       evals: Object.fromEntries(state.config.perils.map((p) => [p.id, evaluate(c.iso3, p)])),
     }));
@@ -157,14 +203,21 @@
       perils.map((p) => headCell(p.label, p.id, p.long)))));
 
     const tbody = el("tbody");
-    for (const row of sortedCountries()) {
+    const rows = sortedCountries();
+    for (const row of rows) {
       const tr = el("tr", { class: state.selected === row.iso3 ? "selected" : null });
+      const nOv = overlayCount(row.iso3);
       tr.append(el("th", { scope: "row" },
-        el("button", { class: "country", type: "button", onclick: () => select(row.iso3) }, row.name)));
+        el("button", { class: "country", type: "button", onclick: () => select(row.iso3) }, row.name),
+        nOv ? el("span", { class: "ov-badge", title: `Analyst overlay on ${nOv} peril${nOv > 1 ? "s" : ""}`, "aria-label": `Analyst overlay on ${nOv} peril${nOv > 1 ? "s" : ""}`, text: "overlay" }) : null));
       for (const p of perils) tr.append(renderCell(row, p));
       tbody.append(tr);
     }
+    if (!rows.length) {
+      tbody.append(el("tr", {}, el("td", { colspan: perils.length + 1, class: "empty", text: "No countries match these filters." })));
+    }
     table.append(tbody);
+    $("#f-count").textContent = `Showing ${rows.length} of ${state.countries.length} countries`;
   }
 
   function renderCell(row, peril) {
@@ -207,12 +260,15 @@
       box.append(el("p", { class: "muted", text: "Select a country to see the raw indicators, data years and gaps behind each peril score." }));
       return;
     }
-    const country = state.config.countries.find((c) => c.iso3 === state.selected);
+    const country = state.countries.find((c) => c.iso3 === state.selected);
     const bands = state.config.bands;
     const thisYear = new Date().getFullYear();
     const staleAfter = state.config.stale_after_years;
 
     box.append(el("h2", { id: "detail-title" }, country.name));
+    const facts = [country.region, country.income_label,
+      country.population ? `population ${(country.population / 1e6).toFixed(1)}m` : null].filter(Boolean);
+    if (facts.length) box.append(el("p", { class: "muted small facts", text: facts.join(" · ") }));
 
     for (const p of state.config.perils) {
       const ev = evaluate(country.iso3, p);
@@ -224,7 +280,12 @@
       section.append(el("h3", {}, p.label, " ", badge));
       section.append(el("p", { class: "muted small", text: p.long }));
 
-      if (ev.overlay) {
+      if (ev.overlay && ev.final == null) {
+        section.append(el("div", { class: "overlay-note" },
+          el("strong", { text: "Analyst overlay recorded but not applied: " }),
+          "there is no model score to adjust. ",
+          el("span", { text: ev.overlay.rationale })));
+      } else if (ev.overlay) {
         section.append(el("div", { class: "overlay-note" },
           el("strong", { text: `Analyst overlay ${ev.overlay.adjustment > 0 ? "+1 band" : "−1 band"}: ` }),
           ev.base === ev.final
@@ -376,6 +437,8 @@
     if (!data) {
       notice("warn", "No data yet. data.json is generated by the “Refresh data” GitHub Action; every cell shows as a gap until it has run.");
     }
+    state.countries = (data?.countries?.length ? data.countries : state.config.universe.include.map((c) => ({ ...c })))
+      .slice().sort((a, b) => a.name.localeCompare(b.name));
     if (overlay) loadOverlays(overlay);
     if (state.overlayErrors.length) {
       notice("warn", el("strong", { text: "Some overlay entries were ignored: " }),
@@ -385,6 +448,7 @@
     $("#partial-toggle").addEventListener("change", (e) => { state.allowPartial = e.target.checked; refresh(); });
     $("#reset-weights").addEventListener("click", () => { state.weights = defaultWeights(); renderWeights(); refresh(); });
 
+    setupFilters();
     renderLegend();
     renderMeta();
     renderWeights();

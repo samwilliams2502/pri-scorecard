@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PRI Peril Scorecard · Samuel Williams</title>
-  <meta name="description" content="A screening scorecard for four political risk insurance perils across 25 emerging markets, built on World Bank data.">
+  <meta name="description" content="A screening scorecard for four political risk insurance perils across emerging and frontier markets, built on World Bank data.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
@@ -30,7 +30,7 @@
     <div class="page-intro">
       <p class="kicker">Political risk insurance · peril screening</p>
       <h1>PRI Peril Scorecard</h1>
-      <p class="lede">Four political risk insurance perils, scored 0–100 against fixed thresholds for 25 emerging markets using public World Bank data. There is no composite score: each peril stands on its own.</p>
+      <p class="lede">Four political risk insurance perils, scored 0–100 against fixed thresholds for every World Bank low and middle-income economy with a population over one million, using public World Bank data. There is no composite score: each peril stands on its own.</p>
     </div>
 
     <div class="disclaimer" role="note">
@@ -52,10 +52,29 @@
           Score perils with partial data <span class="muted">(marked †; missing indicators are excluded, never filled)</span>
         </label>
       </div>
-      <div class="table-wrap">
+      <div class="toolbar" role="search" aria-label="Filter countries">
+        <label class="field grow">
+          <span class="field-label">Search</span>
+          <input type="search" id="f-search" placeholder="Country name or ISO code" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Region</span>
+          <select id="f-region"><option value="">All regions</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Income group</span>
+          <select id="f-income"><option value="">All income groups</option></select>
+        </label>
+        <label class="toggle field-check">
+          <input type="checkbox" id="f-overlay"> Analyst overlay only <span class="muted" id="f-overlay-count"></span>
+        </label>
+        <button type="button" class="btn" id="f-clear">Clear</button>
+      </div>
+      <p class="small muted" id="f-count" aria-live="polite"></p>
+      <div class="table-wrap heatmap-scroll">
         <table id="heatmap" class="heatmap"></table>
       </div>
-      <p class="muted small">Select a country or cell for the drill-down. ▲/▼ marks an analyst overlay that moves the band by one step; the model score is shown unchanged. Click a column header to sort.</p>
+      <p class="muted small">Select a country or cell for the drill-down. Countries with an analyst overlay are tagged “overlay”; ▲/▼ on a cell shows the overlay moving that band by one step, with the model score unchanged. Click a column header to sort.</p>
     </section>
 
     <div class="two-col">

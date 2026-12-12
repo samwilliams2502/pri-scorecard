@@ -34,7 +34,8 @@
     <p class="todo">TODO (Sam): what the scorecard is for, who it is for, and what it is not (screening, not pricing).</p>
 
     <h2 id="countries">Country selection</h2>
-    <p class="todo">TODO (Sam): why these 25 markets; why Venezuela and Russia are excluded; note that Ukraine and Iraq lean heavily on the overlay.</p>
+    <p class="todo">TODO (Sam): why this universe rule (income groups, population floor, coverage floor, always-include list), and what it lets in or leaves out.</p>
+    <p class="small muted" id="cfg-universe"></p>
 
     <h2 id="perils">Perils</h2>
     <p class="todo">TODO (Sam): how the four perils map to standard PRI cover, and why there is no composite score.</p>
@@ -100,6 +101,9 @@
           t.append(tr);
           rows.forEach((r) => { const row = document.createElement("tr"); r.forEach((c) => row.append(mk("td", c))); t.append(row); });
         };
+        const u = cfg.universe;
+        document.getElementById("cfg-universe").textContent =
+          `Current rule, read live from scoring.json: World Bank income groups ${u.income_levels.join(", ")}; population at least ${u.min_population.toLocaleString("en-GB")}; data for at least ${Math.round(u.min_indicator_share * 100)}% of indicators; always included: ${u.include.map((c) => c.name).join(", ")}${u.exclude.length ? "; always excluded: " + u.exclude.join(", ") : ""}.`;
         fill("cfg-indicators", ["Indicator", "World Bank code", "Good (0)", "Bad (100)"],
           Object.values(cfg.indicators).map((i) => [i.label, i.candidates[0][0], `${i.good} ${i.unit}`.trim(), `${i.bad} ${i.unit}`.trim()]));
         fill("cfg-bands", ["Band", "Score range"],
