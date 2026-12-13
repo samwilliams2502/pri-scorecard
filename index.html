@@ -25,7 +25,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261213-1">
+  <script>(function(){var m=document.cookie.match(/(?:^|; )theme=(dark|light)/);document.documentElement.setAttribute("data-theme",m?m[1]:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})();</script>
+  <link rel="stylesheet" href="assets/style.css?v=20261213-2">
 </head>
 <body>
   <header class="masthead">
@@ -48,6 +49,7 @@
           <li><a href="./" aria-current="page">PRI scorecard</a></li>
           <li><a href="https://samuelcwilliams.co.uk/tools">Tools</a></li>
           <li><a href="https://samuelcwilliams.co.uk/cv">CV &amp; contact</a></li>
+          <li class="theme-item"><button type="button" class="theme-toggle" aria-pressed="false" title="Dark mode"><span class="theme-label">Dark mode</span><svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.6 10.1A5.8 5.8 0 0 1 5.9 2.4a5.8 5.8 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.07 1.07M11.73 11.73l1.07 1.07M3.2 12.8l1.07-1.07M11.73 4.27l1.07-1.07"/></g></svg></button></li>
         </ul>
       </nav>
     </div>
@@ -145,6 +147,6 @@
 
   <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
   <script src="assets/app.js?v=20261212-5" defer></script>
-  <script src="assets/nav.js?v=20261212-1" defer></script>
+  <script src="assets/nav.js?v=20261213-1" defer></script>
 </body>
 </html>
