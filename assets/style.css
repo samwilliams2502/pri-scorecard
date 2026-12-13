@@ -29,7 +29,8 @@
   --border: #d9d5ca;
   --text: #1e2430;
   --text-2: #565d6b;
-  --navy: #14213d;
+  --navy: #14213d;          /* headings and accents (light cream in dark mode) */
+  --band: #14213d;          /* header band, dropdown, tooltip: navy in both modes */
   --gold: #a8823a;
   --accent: #14213d;
   --link: #1e2430;
@@ -38,6 +39,12 @@
   --warn-border: #c9a75a;
   --err-bg: #f6dede;
   --err-border: #b54848;
+  --input-bg: #ffffff;
+  --ring-inner: #ffffff;    /* inner ring on the selected row's cells */
+  --flash-bg: #f7efd9;
+  --stale: #8a5a12;
+  --todo-ink: #7a5d22;
+  --tip-border: transparent;
 
   /* Ordinal risk bands: green (low) -> dark red (severe). Lightness falls
      monotonically so the order still reads for colour-blind visitors; every
@@ -53,6 +60,41 @@
   --serif: "Source Serif 4", Charter, Georgia, "Times New Roman", serif;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   --font: var(--sans);
+}
+
+/* Dark mode: follows the visitor's system setting, matching samuelcwilliams.co.uk.
+   Only the palette changes; the navy header band and gold accent stay. The risk-band
+   fills and their ink are unchanged, so the heatmap reads the same in both modes.
+   Screen only, so the print/PDF export stays light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12161d;
+    --surface: #1a1f28;
+    --border: #2d3440;
+    --text: #dad7cf;
+    --text-2: #9ba2ae;
+    --navy: #ece6d6;
+    --gold: #c39a4e;
+    --accent: #ece6d6;
+    --link: #dad7cf;
+    --link-line: #5d6370;
+    --warn-bg: #2a2416;
+    --warn-border: #8f7336;
+    --err-bg: #2e1b1b;
+    --err-border: #a14848;
+    --input-bg: #0e1117;
+    --ring-inner: #12161d;
+    --flash-bg: #2a2416;
+    --stale: #d6a85a;
+    --todo-ink: #d6b36e;
+    --tip-border: rgba(255, 255, 255, 0.18);
+    /* severe lifted a touch so it stays distinct from the dark page */
+    --band-severe: #861818;
+    --gap: #20252f;           --gap-ink: #9ba2ae;
+    --gap-hatch: #2b313c;
+  }
+  .band-low { box-shadow: none; }
 }
 
 * { box-sizing: border-box; }
@@ -81,7 +123,7 @@ p.small, p.muted { font-family: var(--sans); }
 /* Header band: copied from samuelcwilliams.co.uk (css/style.css) so the two
    sites match exactly: same 1360px frame, sizes, spacing and wrapping.
    If the main site's header changes, change this block to match. */
-.masthead { background: var(--navy); border-bottom: 2px solid var(--gold); color: #fff; line-height: 1.65; }
+.masthead { background: var(--band); border-bottom: 2px solid var(--gold); color: #fff; line-height: 1.65; }
 .masthead-inner {
   max-width: 1360px; margin: 0 auto; padding: 1.5rem 1.5rem 1.4rem;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
@@ -125,7 +167,7 @@ p.small, p.muted { font-family: var(--sans); }
   margin: 0.45rem 0 0;
   padding: 0.5rem 0.9rem;
   list-style: none;
-  background: var(--navy);
+  background: var(--band);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-top: 2px solid var(--gold);
 }
@@ -207,12 +249,12 @@ p.small, p.muted { font-family: var(--sans); }
 .cell .band-label { font-weight: 600; font-size: 0.9rem; }
 .cell .score { font-variant-numeric: tabular-nums; font-size: 0.85rem; opacity: 0.9; }
 .cell.gap .score { font-size: 0.75rem; }
-tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #fff; }
+tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px var(--ring-inner); }
 
 /* borderline: model score within scoring.json borderline.margin of a band cut-off.
    Shown as a small corner notch (shape and position, not colour), in an ink that
    contrasts with each band fill. */
-.band-low, .band-medium { --bl-ink: var(--navy); }
+.band-low, .band-medium { --bl-ink: #14213d; }
 .band-high, .band-severe { --bl-ink: #ffffff; }
 .cell.borderline .cell-btn { position: relative; }
 .bl-mark, .cell.borderline .cell-btn::after {
@@ -248,7 +290,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 .ind-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ind-table tr.missing td { color: var(--text-2); }
 .gap-text { font-style: italic; }
-.stale { color: #8a5a12; }
+.stale { color: var(--stale); }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; }
 
 /* weights */
@@ -266,7 +308,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
   font-family: var(--sans);
   position: fixed; top: 0; left: 0; z-index: 10; pointer-events: none;
   max-width: 320px; white-space: pre-line; font-size: 0.8rem; line-height: 1.4;
-  background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 4px;
+  background: var(--band); color: #fff; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--tip-border);
   box-shadow: 0 4px 14px rgba(0,0,0,0.18);
 }
 
@@ -295,7 +337,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 .field-label { color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.66rem; }
 .toolbar input[type="search"], .toolbar select {
   font: inherit; font-size: 0.88rem; padding: 6px 9px; border: 1px solid var(--border); border-radius: var(--radius);
-  background: #fff; color: var(--text); min-width: 0;
+  background: var(--input-bg); color: var(--text); min-width: 0;
 }
 .toolbar input[type="search"]:focus-visible, .toolbar select:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
 .field-check { font-size: 0.85rem; padding-bottom: 7px; }
@@ -335,7 +377,7 @@ tr.selected .cell { box-shadow: inset 0 0 0 2px var(--navy), inset 0 0 0 3px #ff
 .count-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .count-row p { margin: 8px 0; }
 .legend-mark { font-weight: 700; color: var(--text); }
-@keyframes detail-flash { 0% { box-shadow: 0 0 0 3px var(--gold); background: #f7efd9; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes detail-flash { 0% { box-shadow: 0 0 0 3px var(--gold); background: var(--flash-bg); } 100% { box-shadow: 0 0 0 0 transparent; } }
 #detail.flash { animation: detail-flash 1.6s ease-out; }
 @media (prefers-reduced-motion: reduce) { #detail.flash { animation: none; box-shadow: 0 0 0 3px var(--gold); } }
 

@@ -42,7 +42,7 @@
 
 /* prompts for Sam: delete each block once its text is written */
 .method .todo { margin: 0 0 14px; padding: 12px 16px; border: 1px dashed var(--warn-border); border-radius: var(--radius); background: var(--warn-bg); font-family: var(--sans); font-size: 0.86rem; line-height: 1.5; }
-.method .todo-label { margin: 0 0 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #7a5d22; }
+.method .todo-label { margin: 0 0 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--todo-ink); }
 .method .todo ul { margin: 0; padding-left: 1.1em; }
 .method .todo li { margin: 0 0 4px; line-height: 1.5; }
 .method .todo li:last-child { margin-bottom: 0; }
