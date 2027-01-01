@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-12T22:35:39+00:00",
+  "generated_utc": "2027-01-01T14:56:44+00:00",
   "source": "World Bank Open Data API (WDI, WGI, IDS)",
   "universe": {
     "income_levels": [
@@ -27,7 +27,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 2349580.0,
+      "population": 2349622.0,
       "always_included": false
     },
     {
@@ -63,7 +63,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 3086700.0,
+      "population": 3086600.0,
       "always_included": false
     },
     {
@@ -72,7 +72,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 10246996.0,
+      "population": 10243620.0,
       "always_included": false
     },
     {
@@ -81,7 +81,7 @@
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
       "income": "HIC",
       "income_label": "High income",
-      "population": 1600366.0,
+      "population": 1603260.0,
       "always_included": true
     },
     {
@@ -99,7 +99,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 9085991.0,
+      "population": 9082690.0,
       "always_included": false
     },
     {
@@ -486,7 +486,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 1576876.0,
+      "population": 1583956.0,
       "always_included": false
     },
     {
@@ -621,7 +621,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 2360527.0,
+      "population": 2377108.0,
       "always_included": false
     },
     {
@@ -630,7 +630,7 @@
       "region": "East Asia & Pacific",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 3568978.0,
+      "population": 3572835.0,
       "always_included": false
     },
     {
@@ -720,7 +720,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 1820909.0,
+      "population": 1820509.0,
       "always_included": false
     },
     {
@@ -792,7 +792,7 @@
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
       "income": "HIC",
       "income_label": "High income",
-      "population": 2972215.0,
+      "population": 2873401.0,
       "always_included": true
     },
     {
@@ -837,7 +837,7 @@
       "region": "Europe & Central Asia",
       "income": "UMC",
       "income_label": "Upper middle income",
-      "population": 6549143.0,
+      "population": 6549901.0,
       "always_included": false
     },
     {
@@ -900,7 +900,7 @@
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
       "income": "LIC",
       "income_label": "Low income",
-      "population": 25620427.0,
+      "population": 25731836.0,
       "always_included": false
     },
     {
@@ -1113,27 +1113,27 @@
     "res": {
       "wb_code": "FI.RES.TOTL.MO",
       "wb_source": 2,
-      "wb_lastupdated": "2026-11-11"
+      "wb_lastupdated": "2026-12-16"
     },
     "inf": {
       "wb_code": "FP.CPI.TOTL.ZG",
       "wb_source": 2,
-      "wb_lastupdated": "2026-11-11"
+      "wb_lastupdated": "2026-12-16"
     },
     "ca": {
       "wb_code": "BN.CAB.XOKA.GD.ZS",
       "wb_source": 2,
-      "wb_lastupdated": "2026-11-11"
+      "wb_lastupdated": "2026-12-16"
     },
     "tds": {
       "wb_code": "DT.TDS.DECT.EX.ZS",
       "wb_source": 2,
-      "wb_lastupdated": "2026-11-11"
+      "wb_lastupdated": "2026-12-16"
     },
     "ext": {
       "wb_code": "DT.DOD.DECT.GN.ZS",
       "wb_source": 2,
-      "wb_lastupdated": "2026-11-11"
+      "wb_lastupdated": "2026-12-16"
     }
   },
   "values": {
@@ -1209,7 +1209,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 0.3421,
+        "value": 0.3447,
         "year": 2025
       },
       "tds": {
@@ -1243,7 +1243,7 @@
         "year": 2025
       },
       "res": {
-        "value": 7.2085,
+        "value": 7.2049,
         "year": 2025
       },
       "inf": {
@@ -1251,7 +1251,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.5269,
+        "value": -0.5627,
         "year": 2025
       },
       "tds": {
@@ -1293,8 +1293,8 @@
         "year": 2025
       },
       "ca": {
-        "value": 15.7261,
-        "year": 2024
+        "value": 13.3055,
+        "year": 2025
       },
       "tds": null,
       "ext": null
@@ -1329,7 +1329,7 @@
         "year": 2024
       },
       "ca": {
-        "value": -1.1401,
+        "value": -1.1366,
         "year": 2025
       },
       "tds": {
@@ -1371,7 +1371,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -8.7324,
+        "value": -8.713,
         "year": 2025
       },
       "tds": {
@@ -1447,7 +1447,7 @@
         "year": 2025
       },
       "res": {
-        "value": 0.7342,
+        "value": 0.7403,
         "year": 2023
       },
       "inf": {
@@ -1455,7 +1455,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -13.7148,
+        "value": -12.8133,
         "year": 2025
       },
       "tds": {
@@ -1494,8 +1494,8 @@
         "year": 2025
       },
       "ca": {
-        "value": -8.1763,
-        "year": 2023
+        "value": -5.225,
+        "year": 2024
       },
       "tds": {
         "value": 29.1858,
@@ -1567,7 +1567,7 @@
         "year": 2025
       },
       "res": {
-        "value": 3.9121,
+        "value": 3.9118,
         "year": 2025
       },
       "inf": {
@@ -1575,7 +1575,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.0445,
+        "value": -0.0477,
         "year": 2025
       },
       "tds": {
@@ -1653,7 +1653,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -4.0454,
+        "value": -3.9527,
         "year": 2025
       },
       "tds": {
@@ -1771,7 +1771,7 @@
         "year": 2025
       },
       "res": {
-        "value": 8.4209,
+        "value": 8.3475,
         "year": 2025
       },
       "inf": {
@@ -1779,7 +1779,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.9263,
+        "value": -2.9565,
         "year": 2025
       },
       "tds": {
@@ -1821,7 +1821,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 2.9274,
+        "value": 2.9277,
         "year": 2025
       },
       "tds": {
@@ -1856,7 +1856,7 @@
       },
       "res": null,
       "inf": {
-        "value": 1.002,
+        "value": 1.0045,
         "year": 2025
       },
       "ca": null,
@@ -2058,7 +2058,7 @@
         "year": 2016
       },
       "ca": {
-        "value": -4.3329,
+        "value": -4.2487,
         "year": 2025
       },
       "tds": {
@@ -2134,7 +2134,7 @@
         "year": 2025
       },
       "res": {
-        "value": 7.2685,
+        "value": 7.2575,
         "year": 2025
       },
       "inf": {
@@ -2142,7 +2142,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.4096,
+        "value": -2.4188,
         "year": 2025
       },
       "tds": {
@@ -2203,16 +2203,16 @@
         "year": 2025
       },
       "res": {
-        "value": 0.85,
-        "year": 2024
+        "value": 1.4875,
+        "year": 2025
       },
       "inf": {
         "value": -0.3137,
         "year": 2025
       },
       "ca": {
-        "value": 14.6942,
-        "year": 2024
+        "value": 14.5743,
+        "year": 2025
       },
       "tds": {
         "value": 3.6185,
@@ -2287,7 +2287,7 @@
         "year": 2025
       },
       "res": {
-        "value": 11.6331,
+        "value": 11.6211,
         "year": 2025
       },
       "inf": {
@@ -2295,7 +2295,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -8.814,
+        "value": -8.8098,
         "year": 2025
       },
       "tds": {
@@ -2329,7 +2329,7 @@
         "year": 2025
       },
       "res": {
-        "value": 2.8387,
+        "value": 2.8389,
         "year": 2025
       },
       "inf": {
@@ -2337,7 +2337,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 5.8563,
+        "value": 5.8591,
         "year": 2025
       },
       "tds": {
@@ -2416,10 +2416,7 @@
       "inf": null,
       "ca": null,
       "tds": null,
-      "ext": {
-        "value": 51.4835,
-        "year": 2011
-      }
+      "ext": null
     },
     "ETH": {
       "rl": {
@@ -2527,7 +2524,7 @@
         "year": 2025
       },
       "res": {
-        "value": 3.0168,
+        "value": 2.9914,
         "year": 2025
       },
       "inf": {
@@ -2535,7 +2532,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.6103,
+        "value": -2.841,
         "year": 2025
       },
       "tds": {
@@ -2619,8 +2616,8 @@
         "year": 2025
       },
       "ca": {
-        "value": -1.5667,
-        "year": 2024
+        "value": -1.019,
+        "year": 2025
       },
       "tds": {
         "value": 3.6747,
@@ -2661,7 +2658,7 @@
         "year": 2024
       },
       "ca": {
-        "value": -2.9264,
+        "value": -2.7091,
         "year": 2025
       },
       "tds": {
@@ -2700,7 +2697,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -7.3589,
+        "value": -7.3655,
         "year": 2024
       },
       "tds": {
@@ -2735,8 +2732,8 @@
       },
       "res": null,
       "inf": {
-        "value": 2.9214,
-        "year": 2024
+        "value": 2.3667,
+        "year": 2025
       },
       "ca": null,
       "tds": {
@@ -2812,7 +2809,7 @@
         "year": 2025
       },
       "res": {
-        "value": 5.3036,
+        "value": 5.3,
         "year": 2025
       },
       "inf": {
@@ -2820,7 +2817,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 2.4944,
+        "value": 2.489,
         "year": 2025
       },
       "tds": {
@@ -2854,7 +2851,7 @@
         "year": 2025
       },
       "res": {
-        "value": 6.7694,
+        "value": 6.7741,
         "year": 2024
       },
       "inf": {
@@ -2946,7 +2943,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.5113,
+        "value": -0.5175,
         "year": 2025
       },
       "tds": {
@@ -3016,7 +3013,7 @@
         "year": 2025
       },
       "res": {
-        "value": 11.6,
+        "value": 11.5759,
         "year": 2025
       },
       "inf": {
@@ -3024,7 +3021,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 1.9353,
+        "value": 2.0758,
         "year": 2025
       },
       "tds": {
@@ -3066,7 +3063,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 1.4761,
+        "value": 1.4847,
         "year": 2025
       },
       "tds": {
@@ -3100,16 +3097,16 @@
         "year": 2025
       },
       "res": {
-        "value": 7.7931,
-        "year": 2024
+        "value": 8.9189,
+        "year": 2025
       },
       "inf": {
         "value": 1.7665,
         "year": 2025
       },
       "ca": {
-        "value": -5.3337,
-        "year": 2024
+        "value": -4.9881,
+        "year": 2025
       },
       "tds": {
         "value": 23.0876,
@@ -3142,7 +3139,7 @@
         "year": 2025
       },
       "res": {
-        "value": 7.3862,
+        "value": 7.3482,
         "year": 2025
       },
       "inf": {
@@ -3150,7 +3147,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -4.0658,
+        "value": -4.2743,
         "year": 2025
       },
       "tds": {
@@ -3226,16 +3223,16 @@
         "year": 2025
       },
       "res": {
-        "value": 3.9493,
-        "year": 2024
+        "value": 6.7224,
+        "year": 2025
       },
       "inf": {
         "value": 8.215,
         "year": 2025
       },
       "ca": {
-        "value": -22.641,
-        "year": 2024
+        "value": -24.03,
+        "year": 2025
       },
       "tds": {
         "value": 27.8145,
@@ -3388,16 +3385,16 @@
         "year": 2025
       },
       "res": {
-        "value": 13.6032,
-        "year": 2023
+        "value": 16.9219,
+        "year": 2024
       },
       "inf": {
         "value": 14.5976,
         "year": 2025
       },
       "ca": {
-        "value": -28.1037,
-        "year": 2023
+        "value": -24.84,
+        "year": 2025
       },
       "tds": {
         "value": 13.7812,
@@ -3430,16 +3427,16 @@
         "year": 2025
       },
       "res": {
-        "value": 2.0157,
-        "year": 2024
+        "value": 1.2291,
+        "year": 2025
       },
       "inf": {
         "value": 8.3156,
         "year": 2025
       },
       "ca": {
-        "value": 2.5063,
-        "year": 2024
+        "value": -5.7133,
+        "year": 2025
       },
       "tds": {
         "value": 8.1726,
@@ -3476,11 +3473,11 @@
         "year": 2023
       },
       "inf": {
-        "value": 1.8417,
-        "year": 2025
+        "value": 2.1262,
+        "year": 2024
       },
       "ca": {
-        "value": 4.2351,
+        "value": 4.2348,
         "year": 2023
       },
       "tds": null,
@@ -3558,7 +3555,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 0.0548,
+        "value": 0.056,
         "year": 2025
       },
       "tds": {
@@ -3600,7 +3597,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.4981,
+        "value": -2.4764,
         "year": 2025
       },
       "tds": {
@@ -3634,7 +3631,7 @@
         "year": 2025
       },
       "res": {
-        "value": 5.3971,
+        "value": 5.4062,
         "year": 2025
       },
       "inf": {
@@ -3642,7 +3639,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -19.6441,
+        "value": -19.6136,
         "year": 2025
       },
       "tds": {
@@ -3684,7 +3681,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -5.1985,
+        "value": -5.2362,
         "year": 2025
       },
       "tds": {
@@ -3726,7 +3723,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.5109,
+        "value": -0.5102,
         "year": 2025
       },
       "tds": {
@@ -3760,7 +3757,7 @@
         "year": 2025
       },
       "res": {
-        "value": 4.5658,
+        "value": 4.395,
         "year": 2025
       },
       "inf": {
@@ -3768,7 +3765,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -4.2666,
+        "value": -4.3293,
         "year": 2025
       },
       "tds": {
@@ -3807,7 +3804,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -4.3297,
+        "value": -4.3211,
         "year": 2024
       },
       "tds": {
@@ -3933,7 +3930,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -14.239,
+        "value": -13.513,
         "year": 2025
       },
       "tds": {
@@ -3975,7 +3972,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -9.5538,
+        "value": -9.6119,
         "year": 2024
       },
       "tds": {
@@ -4017,7 +4014,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -7.0291,
+        "value": -6.4406,
         "year": 2024
       },
       "tds": {
@@ -4059,7 +4056,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -13.95,
+        "value": -14.718,
         "year": 2025
       },
       "tds": {
@@ -4101,7 +4098,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 1.6089,
+        "value": 1.6071,
         "year": 2025
       },
       "tds": null,
@@ -4129,16 +4126,16 @@
         "year": 2025
       },
       "res": {
-        "value": 3.9576,
-        "year": 2024
+        "value": 3.3152,
+        "year": 2025
       },
       "inf": {
         "value": 3.5107,
         "year": 2025
       },
       "ca": {
-        "value": -13.413,
-        "year": 2024
+        "value": -13.1419,
+        "year": 2025
       },
       "tds": null,
       "ext": null
@@ -4292,8 +4289,8 @@
         "year": 2025
       },
       "inf": {
-        "value": 2.6533,
-        "year": 2025
+        "value": 8.7903,
+        "year": 2016
       },
       "ca": {
         "value": 10.673,
@@ -4338,7 +4335,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -1.093,
+        "value": -1.0917,
         "year": 2025
       },
       "tds": null,
@@ -4366,7 +4363,7 @@
         "year": 2025
       },
       "res": {
-        "value": 3.7553,
+        "value": 3.7634,
         "year": 2025
       },
       "inf": {
@@ -4374,7 +4371,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.11,
+        "value": -0.0657,
         "year": 2025
       },
       "tds": {
@@ -4408,7 +4405,7 @@
         "year": 2025
       },
       "res": {
-        "value": 1.7434,
+        "value": 1.7077,
         "year": 2025
       },
       "inf": {
@@ -4416,7 +4413,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.1869,
+        "value": -1.1843,
         "year": 2025
       },
       "tds": null,
@@ -4528,16 +4525,16 @@
         "year": 2025
       },
       "res": {
-        "value": 4.8999,
-        "year": 2024
+        "value": 6.3815,
+        "year": 2025
       },
       "inf": {
         "value": 4.4214,
         "year": 2025
       },
       "ca": {
-        "value": 15.4764,
-        "year": 2024
+        "value": 24.9567,
+        "year": 2025
       },
       "tds": {
         "value": 33.8497,
@@ -4605,7 +4602,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.5254,
+        "value": -2.7838,
         "year": 2025
       },
       "tds": {
@@ -4711,16 +4708,16 @@
         "year": 2025
       },
       "res": {
-        "value": 4.1847,
-        "year": 2024
+        "value": 3.7204,
+        "year": 2025
       },
       "inf": {
         "value": 5.913,
         "year": 2025
       },
       "ca": {
-        "value": -11.9619,
-        "year": 2024
+        "value": -12.3441,
+        "year": 2025
       },
       "tds": {
         "value": 12.4096,
@@ -4761,7 +4758,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -2.5637,
+        "value": -2.5705,
         "year": 2025
       },
       "tds": null,
@@ -4836,7 +4833,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -19.7803,
+        "value": -17.295,
         "year": 2023
       },
       "tds": {
@@ -4987,7 +4984,7 @@
         "year": 2025
       },
       "res": {
-        "value": 6.161,
+        "value": 6.1776,
         "year": 2025
       },
       "inf": {
@@ -4995,7 +4992,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -4.8986,
+        "value": -4.5458,
         "year": 2025
       },
       "tds": {
@@ -5073,7 +5070,7 @@
         "year": 2019
       },
       "ca": {
-        "value": 2.3773,
+        "value": 2.2715,
         "year": 2025
       },
       "tds": {
@@ -5215,7 +5212,7 @@
         "year": 2025
       },
       "res": {
-        "value": 8.0511,
+        "value": 8.2385,
         "year": 2025
       },
       "inf": {
@@ -5223,7 +5220,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 3.0206,
+        "value": 5.0287,
         "year": 2025
       },
       "tds": {
@@ -5257,7 +5254,7 @@
         "year": 2025
       },
       "res": {
-        "value": 5.7487,
+        "value": 5.7502,
         "year": 2025
       },
       "inf": {
@@ -5265,7 +5262,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 17.0983,
+        "value": 17.1404,
         "year": 2025
       },
       "tds": {
@@ -5337,7 +5334,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -36.8713,
+        "value": -36.9392,
         "year": 2025
       },
       "tds": {
@@ -5371,15 +5368,15 @@
         "year": 2025
       },
       "res": {
-        "value": 4.5036,
-        "year": 2024
+        "value": 4.3415,
+        "year": 2025
       },
       "inf": {
         "value": 5.151,
         "year": 2025
       },
       "ca": {
-        "value": -2.3179,
+        "value": -2.3269,
         "year": 2025
       },
       "tds": {
@@ -5421,7 +5418,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -1.8993,
+        "value": -1.8927,
         "year": 2025
       },
       "tds": {
@@ -5463,8 +5460,8 @@
         "year": 2025
       },
       "ca": {
-        "value": -3.0034,
-        "year": 2024
+        "value": -2.1672,
+        "year": 2025
       },
       "tds": {
         "value": 15.1932,
@@ -5581,7 +5578,7 @@
         "year": 2025
       },
       "res": {
-        "value": 8.6339,
+        "value": 8.4791,
         "year": 2025
       },
       "inf": {
@@ -5589,7 +5586,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.4786,
+        "value": -0.2772,
         "year": 2025
       },
       "tds": null,
@@ -5617,7 +5614,7 @@
         "year": 2025
       },
       "res": {
-        "value": 13.5932,
+        "value": 13.4629,
         "year": 2025
       },
       "inf": {
@@ -5625,7 +5622,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -3.9055,
+        "value": -3.3817,
         "year": 2025
       },
       "tds": {
@@ -5663,8 +5660,8 @@
         "year": 2016
       },
       "inf": {
-        "value": 254.9485,
-        "year": 2016
+        "value": 252.0402,
+        "year": 2025
       },
       "ca": {
         "value": 0.5709,
@@ -5695,7 +5692,7 @@
         "year": 2025
       },
       "res": {
-        "value": 2.081,
+        "value": 2.0816,
         "year": 2025
       },
       "inf": {
@@ -5703,7 +5700,7 @@
         "year": 2025
       },
       "ca": {
-        "value": 6.4378,
+        "value": 6.4535,
         "year": 2025
       },
       "tds": {
@@ -5737,7 +5734,7 @@
         "year": 2025
       },
       "res": {
-        "value": 1.817,
+        "value": 1.8197,
         "year": 2025
       },
       "inf": {
@@ -5745,7 +5742,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -8.1,
+        "value": -7.9684,
         "year": 2025
       },
       "tds": {
@@ -5829,7 +5826,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -0.4228,
+        "value": -0.4016,
         "year": 2025
       },
       "tds": {
@@ -5871,7 +5868,7 @@
         "year": 2025
       },
       "ca": {
-        "value": -5.4621,
+        "value": -5.0433,
         "year": 2025
       },
       "tds": {
@@ -5913,8 +5910,8 @@
         "year": 2022
       },
       "ca": {
-        "value": 1.2071,
-        "year": 2024
+        "value": 4.36,
+        "year": 2025
       },
       "tds": {
         "value": 18.8559,
